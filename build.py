@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the GeeBee's site. Edit the data below, then run: python3 build.py
 Before launch: set BASE to the live address and PREVIEW to False (see LAUNCH.md)."""
-import json, math, html, os
+import json, math, html, os, hashlib
 
 BASE = "https://7wilite7.github.io/geebees-preview"   # launch: "https://www.geebees.me"
 PREVIEW = True                                       # launch: False
@@ -66,6 +66,8 @@ ALLERGENS = ["Celery", "Cereals containing gluten", "Crustaceans", "Eggs", "Fish
              "Peanuts", "Sesame", "Soybeans", "Sulphur dioxide and sulphites", "Tree nuts"]
 
 e = lambda s: html.escape(str(s), quote=True)
+HERE = os.path.dirname(os.path.abspath(__file__))
+ver = lambda f: hashlib.md5(open(os.path.join(HERE, f), "rb").read()).hexdigest()[:8]
 eur = lambda n: "€" + (str(int(n)) if float(n).is_integer() else f"{n:.2f}")
 
 def km(a, b):
@@ -105,7 +107,7 @@ def head(file, title, desc, extra=""):
 <link rel="icon" href="logo.png">
 <link rel="preload" href="fonts/league-spartan-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/quicksand-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={ver('styles.css')}">
 {extra}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -142,8 +144,8 @@ def foot():
 <div class="sc" id="drBody"></div><div class="ft" id="drFoot"></div></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=DATAVER"></script>
+<script src="app.js?v={ver('app.js')}"></script>
 </body>
 </html>
 """
@@ -356,4 +358,6 @@ write("data.js", "window.GB=" + json.dumps({"phone": PHONE_INTL, "email": EMAIL,
 write("robots.txt", ("User-agent: *\nDisallow: /\n" if PREVIEW else f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n"))
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       "".join(f"  <url><loc>{BASE}/{'' if p=='index.html' else p}</loc></url>\n" for p, _ in PAGES) + "</urlset>\n")
+for f in [p for p, _ in PAGES] + ["404.html"]:
+    fp = os.path.join(HERE, f); t = open(fp).read().replace("DATAVER", ver("data.js")); open(fp, "w").write(t)
 print("built", [p for p, _ in PAGES] + ["404.html", "data.js", "robots.txt", "sitemap.xml"])
