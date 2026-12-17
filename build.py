@@ -99,7 +99,11 @@ REVIEWS = [["One of the best gizdodo I've ever had.", "Dec 2023", 1],
  ["I'm even sad I'm about to finish the soup.", "Nov 2024", 0],
  ["Was even supposed to post it, but once I started eating I couldn't stop.", "Dec 2023", 0],
  ["I don't usually say this about a lot of food businesses, but everyone needs to try this one!", "Jan 2026", 1],
- ["Food was making sense. I'll definitely be ordering again.", "Dec 2023", 0]]
+ ["Food was making sense. I'll definitely be ordering again.", "Dec 2023", 0],
+ ["Honestly thank you for the food!! Everyone really enjoyed it, hoping to order more in the future.", "Dec 2023", 0],
+ ["I seen your catering at the event Winner Stays On in Airlie Park and wanted to say I absolutely loved it!", "Sep 2025", 1],
+ ["The food was amazing wowwww omg!!! You'll deffo be getting orders from me again.", "Mar 2025", 0]]
+# Reviews above are taken word for word (lightly trimmed) from the Reviews highlight on @geebees__.
 
 ALLERGENS = ["Celery", "Cereals containing gluten", "Crustaceans", "Eggs", "Fish", "Lupin", "Milk", "Molluscs", "Mustard",
              "Peanuts", "Sesame", "Soybeans", "Sulphur dioxide and sulphites", "Tree nuts"]
@@ -357,11 +361,11 @@ write("index.html", head("index.html", "GeeBee's | Nigerian food delivery in Dub
 <h2>How ordering works</h2>
 <p class="lead" style="margin:0">We cook for Saturday and Sunday, and every order is prepared fresh.</p>
 {STEPS}
-<p style="margin:20px 0 0;color:var(--mute)">Orders can't be cancelled once confirmed, as we buy ingredients and cook for them. If something isn't right with your food, message us and we'll sort it out.</p>
+<p style="margin:20px 0 0;color:var(--mute)">We don't currently offer refunds, and orders can't be cancelled once confirmed because we buy ingredients and cook for them. If there's ever a problem with your order, get in touch.</p>
 </div></section>
 
 <section class="band dl" id="delivery"><div class="wrap two-col">
-<div><h2>Delivery fees</h2><p style="margin:0">One fee per order, charged by distance from our kitchen and confirmed when we reply. Collection is free. Delivering in Kildare? <a href="kildare.html">See Kildare towns</a>.</p>
+<div><h2>Delivery fees</h2><p style="margin:0">One fee per order, set by distance from our kitchen and confirmed when we reply. Fees aren't negotiable. Collection is free. Delivering in Kildare? <a href="kildare.html">See Kildare towns</a>.</p>
 <div class="fees" id="fees">{fees_block()}</div>
 <p class="small" style="margin:12px 0 0;color:var(--mute)">A distance exactly on a band's limit pays that band's fee: 3 km is {eur(BANDS[1][1])}, 3.1 km is {eur(BANDS[2][1])}.</p></div>
 <div class="check"><label for="area">Check your area</label><select id="area"></select><div class="res" id="areaRes" aria-live="polite"></div>
@@ -391,6 +395,10 @@ def platter_cards():
 <h3>{e(it["n"])}<span>from {eur(it["p"])}</span></h3><p>{e(it["d"])}</p>
 <div class="al{"" if SERVES.get(it["id"]) else " tbc"}">{e(SERVES.get(it["id"]) or "Serving size to be confirmed")}</div>{allergen_line(it["id"])}
 <button class="add" type="button" data-plat="{it["id"]}">Add to my enquiry</button></div></article>""" for it in PLATTERS) + "</div>"
+
+EVENTS = [("Winner Stays On, Airlie Park", "Catering for the tournament, 2025"),
+          ("Maynooth University campus", "Jollof rice and suya wings on campus, Sept 2025"),
+          ("Birthdays and family parties", "Jollof, gizzard dodo and corn trays for parties at home")]
 
 EVENT_TYPES = ["Birthday", "Wedding or engagement", "Naming ceremony or christening", "Family gathering", "Work event", "Church or community event", "Other"]
 
@@ -440,6 +448,9 @@ write("catering.html", head("catering.html", "Nigerian catering in Dublin and Ki
 <section class="band"><div class="wrap"><h2>Party platters</h2><p style="margin:0;color:var(--mute)">Prices are a starting point. Your quote depends on guest numbers, the trays you choose and delivery.</p>
 {platter_cards()}
 {PREVIEW_NOTE("Preview: platter serving sizes, allergens and photos are waiting for the chef to confirm.", ' style="margin-top:16px"')}</div></section>
+<section class="band dl"><div class="wrap"><h2>Where we've cooked</h2><p style="margin:0;color:var(--mute)">Birthdays, family parties and public events across Dublin and Kildare.</p>
+<div class="seen">{''.join(f'<div><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in EVENTS)}</div>
+{PREVIEW_NOTE("Preview: taken from GeeBee&#39;s Instagram. Owner to confirm names, dates and that each event is happy to be named.", ' style="margin-top:14px"')}</div></section>
 <section class="band cat2" id="enquire"><div class="wrap">
 <div><h2>Book in three steps</h2>
 <ol class="flow"><li><b>Send your enquiry</b><span>Takes two minutes. Nothing is booked yet.</span></li><li><b>Get your quote</b><span>Within 24–48 hours, delivery included.</span></li><li><b>Pay a 50% deposit</b><span>Your date is confirmed. The balance is due 48 hours before.</span></li></ol>
@@ -449,7 +460,7 @@ write("catering.html", head("catering.html", "Nigerian catering in Dublin and Ki
 {catering_form()}
 </div></section>
 <section class="band"><div class="wrap"><h2>Questions</h2><div class="faq">{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)}</div></div></section>
-<section class="band dl"><div class="wrap"><h2>What guests say</h2>{quotes([REVIEWS[i] for i in (3, 4, 6)])}</div></section>
+<section class="band dl"><div class="wrap"><h2>What guests say</h2>{quotes([REVIEWS[i] for i in (9, 3, 8)])}</div></section>
 {CONTACT}""" + foot())
 
 # ---------- story ----------

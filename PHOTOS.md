@@ -4,6 +4,17 @@ The site shows drawn illustrations until real photos exist. To add a photo, save
 
 Use only photos of GeeBee's own food, cooked by the chef. Stock or AI-generated food images must not stand in for the real product.
 
+## Photos that already exist on Instagram
+Many of these shots are already on @geebees__. Ask the owner for the original files (not screenshots) of:
+- **The styled plate shoot (Nov 2024, "Which plate are you grabbing first?" and "Pick a plate")**: black plates on a white backdrop with the logo on a tablet. Best source for `hero`, `jollof`, `fried`, `stew` and `plantain`.
+- **Ayamase in a black bowl** (the "which stew is the best?" carousel) → `ayamase`. The red stew bowl from the same series (Apr 2025, "Food for EVERY occasion") → `stew`.
+- **Hot honey suya wings on a black plate with salad** (Sep 2025 reel) → `wings`.
+- **Tee Time Box in foil trays** ("Everyone's favourite Tee Time Box", Aug 2024) → `box`.
+- **Party trays** of jollof, gizzard dodo and corn → `pj`, `pg`, `catering`.
+- **Branded packaging** with the purple "geebees · Bless Your Belly · est 2023" sticker. Good for the story page.
+
+Don't use the "Cooking Mama" style artwork (Mar 2025). The post itself says it's fan-inspired artwork, not the real food.
+
 ## House style (keep every shot consistent)
 - The same background and surface for every dish shot (one table, board or cloth).
 - Daylight from one side, no flash.
