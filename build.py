@@ -78,7 +78,9 @@ POLICIES = {"Terms": "terms.html", "Privacy": "privacy.html", "Cookies": "cookie
 # They don't fully match how this site works yet (see LAUNCH.md). Set True once the owner has updated them.
 POLICIES_REVIEWED = False
 NEWSLETTER = "http://eepurl.com/i3Ja6A"   # Mailchimp sign-up linked from the current geebees.me
-DRS_DEPOSIT = 0.15   # Re-turn deposit per drink, as stated on the current geebees.me
+# Re-turn deposit per drink. The old geebees.me charged 15c, but the Instagram menu (which takes
+# precedence over the old website) lists drinks without it, so it's off. Set to 0.15 to show it again.
+DRS_DEPOSIT = 0
 
 # Business details for the footer and structured data.
 BUSINESS = {"legal_name": None, "address": None}   # trading name/company and a geographic address
@@ -530,7 +532,8 @@ def policy_page(file, title, src):
         if not b: continue
         body += f"<h2>{e(b[3:])}</h2>" if b.startswith("## ") else f"<p>{e(b)}</p>"
     body = body.replace("support@geebees.me", '<a href="mailto:support@geebees.me">support@geebees.me</a>')
-    note = PREVIEW_NOTE("Preview: carried over word for word from the current geebees.me. The owner needs to update it to match this site before launch (see LAUNCH.md).") if not POLICIES_REVIEWED else ""
+    extra = " Section 5 (refunds before dispatch) conflicts with GeeBee&#39;s Instagram policy, which says no refunds and takes precedence." if src == "terms.txt" else ""
+    note = PREVIEW_NOTE("Preview: carried over word for word from the current geebees.me. The owner needs to update it to match this site before launch (see LAUNCH.md)." + extra) if not POLICIES_REVIEWED else ""
     write(file, head(file, f"{title} | GeeBee's", f"GeeBee's {title.lower()}.") + f"""
 <section class="band ph1"><div class="wrap"><p class="crumb"><a href="./">Home</a> / {e(title)}</p><h1>{e(title)}</h1></div></section>
 <section class="band"><div class="wrap legal">{note}{body}</div></section>

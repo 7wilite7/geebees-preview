@@ -17,19 +17,24 @@ The Policy, Menu and Reviews highlights and the posts grid confirm, and the site
 
 ## Found on the current www.geebees.me (checked 17 Dec 2026)
 - **Terms of Service, Privacy Policy and Cookie Policy** (last updated 7 Nov 2024). Now carried over word for word as terms.html, privacy.html and cookies.html, with a preview note.
-- **Re-turn deposit:** "all drinks carry an additional 15c charge". The menu and basket now show this separately.
+- **Re-turn deposit:** "all drinks carry an additional 15c charge". Not used, because the Instagram menu prices drinks without it (see below).
 - **Newsletter:** a Mailchimp sign-up (eepurl.com/i3Ja6A). Now linked from the contact section.
 - **support@geebees.me** is the contact address in the policies.
 - **Address:** "Dublin, Ireland" only.
 
-### Where the two sources disagree (owner to decide)
-| Item | Instagram menu (3 Feb) | geebees.me | Preview site uses |
-|---|---|---|---|
-| Jollof Rice, Fried Rice | €12 | €10 | €12 |
-| Plantain | €4 | €5 | €4 |
-| Coke / other cans / water | €2.20 / €2 / €1.50 | €2.35 / €2.15 / €1.65 (deposit included) | Instagram price + 15c deposit shown separately |
-| Lemon-lime drink | Sprite | Sprite Zero | Sprite |
-| Refunds | "We currently don't offer refunds" | Terms: refund possible if cancelled before dispatch | Instagram wording |
+### Where the two sources disagree
+Rule agreed on 17 Dec 2026: **Instagram overrules anything that contradicts it.** So the site uses:
+| Item | Instagram (used) | Old geebees.me (dropped) |
+|---|---|---|
+| Jollof Rice, Fried Rice | €12 | €10 |
+| Plantain | €4 | €5 |
+| Drinks | Coke €2.20, Diet Coke / Sprite / Fanta €2, Water €1.50 | €2.35 / €2.15 / €1.65 including a 15c deposit |
+| Lemon-lime drink | Sprite | Sprite Zero |
+| Refunds | "We currently don't offer refunds" | Terms section 5: refund if cancelled before dispatch |
+
+Two of these still need the owner's attention:
+- **Re-turn deposit.** Re-turn's rules require the deposit on eligible cans and bottles, so the Instagram drink prices may need updating, not the website. `DRS_DEPOSIT` in build.py switches it back on.
+- **Terms section 5** still says refunds are possible before dispatch. It has to be updated to match the Instagram policy (flagged on the Terms page).
 
 ### Problems on the current geebees.me (worth fixing even before the new site launches)
 - The contact page shows a template "Hotline +44123456789" that isn't GeeBee's number.
@@ -39,7 +44,7 @@ The Policy, Menu and Reviews highlights and the posts grid confirm, and the site
 ### What the carried-over policies get wrong for the new site
 - **Cookies:** the policy describes performance, functional and analytics cookies. The new site sets no cookies and runs no analytics. It only keeps the basket in the visitor's browser.
 - **Privacy:** it mentions accounts and automatically collected data such as IP addresses, which the new site doesn't have. It also lacks things GDPR expects a privacy notice to include: who the data controller is (name and address), the legal basis for using data, how long it's kept, people's rights (access, deletion and so on), and the right to complain to the Data Protection Commission. Orders now go through WhatsApp and email, which the policy doesn't mention.
-- **Terms:** they say orders are "placed on this website". Orders are now sent by WhatsApp or email and confirmed by GeeBee's. The refund section conflicts with Instagram. Catering deposits, late charges and cancellations aren't covered.
+- **Terms:** they say orders are "placed on this website". Orders are now sent by WhatsApp or email and confirmed by GeeBee's. The refund section conflicts with Instagram, which wins. Catering deposits, late charges and cancellations aren't covered.
 These need the owner (ideally with an adviser) to update them. I haven't rewritten legal text.
 
 Not found in either source: kitchen location, per-dish allergens, platter serving sizes, cancellation terms for catering deposits, a full business address.
