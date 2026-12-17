@@ -50,7 +50,7 @@ MENU = [
  {"c": "Party platters", "s": "platters", "d": "For events and big orders, booked through catering with 14 days' notice.", "items": [
   {"id": "pj", "n": "Jollof Rice Platter", "p": 50, "from": True, "a": "platter", "d": "A full tray of jollof for your event."},
   {"id": "pf", "n": "Fried Rice Platter", "p": 50, "from": True, "a": "platter", "d": "A full tray of fried rice."},
-  {"id": "pg", "n": "Gizzard Dodo Platter", "p": 60, "from": True, "a": "gizdodo", "d": "Our most-requested party dish, by the tray."}]}]
+  {"id": "pg", "n": "Gizzard Dodo Platter", "p": 60, "from": True, "a": "gizdodo", "d": "Peppered gizzard and sweet plantain by the tray."}]}]
 BOX = {"main": ["Jollof Rice", "Fried Rice"], "s1": ["Chicken", "Beef", "Gizzard Dodo"], "s2": ["Coleslaw", "Plantain", "Corn"]}
 
 REVIEWS = [["One of the best gizdodo I've ever had.", "Dec 2023", 1],
@@ -114,7 +114,7 @@ def head(file, title, desc, extra=""):
 {'<div class="pv">Website preview for GeeBee&#39;s. Nothing is ordered unless you press send in the WhatsApp or email message this site prepares.</div>' if PREVIEW else ''}
 <header><div class="wrap">
 <a class="logo" href="./" aria-label="GeeBee's home">geebee's</a>
-<nav aria-label="Main">{''.join(f'<a href="{h}"' + (' aria-current="page"' if h == file else '') + f'>{t}</a>' for h, t in [("index.html#menu" if file != "index.html" else "#menu", "Menu"), ("index.html#how" if file != "index.html" else "#how", "How it works"), ("index.html#delivery" if file != "index.html" else "#delivery", "Delivery"), ("catering.html", "Catering"), ("our-story.html", "Our story"), ("index.html#allergens" if file != "index.html" else "#allergens", "Allergens"), ("#contact", "Contact")])}</nav>
+<nav aria-label="Main">{''.join(f'<a href="{h}"' + (' class="dk"' if t.endswith('|dk') else '') + (' aria-current="page"' if h == file else '') + f'>{t.split("|")[0]}</a>' for h, t in [("index.html#menu" if file != "index.html" else "#menu", "Menu"), ("index.html#how" if file != "index.html" else "#how", "How it works|dk"), ("index.html#delivery" if file != "index.html" else "#delivery", "Delivery|dk"), ("catering.html", "Catering"), ("our-story.html", "Our story"), ("index.html#allergens" if file != "index.html" else "#allergens", "Allergens|dk"), ("#contact", "Contact")])}</nav>
 <button class="cartb" id="cartOpen" type="button" aria-label="Open your order">Your order · <span id="cartCount">0</span></button>
 </div></header>
 <main id="main">
@@ -140,7 +140,7 @@ def foot():
 <div class="mbar" id="mbar"><button type="button" id="mbarBtn"><span>View your order</span><span id="mbarTot"></span></button></div>
 <div class="dr" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drT">
 <div class="sh" id="shade"></div>
-<div class="pn"><div class="top"><h2 id="drT">Your order</h2><button class="x" id="cartClose" type="button" aria-label="Close">×</button></div>
+<div class="pn"><div class="top"><div class="dt" id="drT">Your order</div><button class="x" id="cartClose" type="button" aria-label="Close">×</button></div>
 <div class="sc" id="drBody"></div><div class="ft" id="drFoot"></div></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -198,7 +198,7 @@ def catering_block(full):
     return f"""<section class="band cat2" id="enquire"><div class="wrap">
 <div>
 {'<h2>Platters and terms</h2>' if full else '<h2>Catering and party platters</h2>'}
-<p style="margin:0">Birthdays, christenings, office lunches and family gatherings across Dublin and Kildare.</p>
+<p style="margin:0">Parties, family gatherings and work events across Dublin and Kildare.</p>
 <div class="plat"><div>Jollof Rice Platter <span>from €50</span></div><div>Fried Rice Platter <span>from €50</span></div><div>Gizzard Dodo Platter <span>from €60</span></div></div>
 <div class="terms">
 <div><b>14 days</b><span>notice for catering. Later bookings may carry a 25% late charge.</span></div>
@@ -278,7 +278,7 @@ write("index.html", head("index.html", "GeeBee's | Nigerian food delivery in Dub
 {quotes([REVIEWS[i] for i in (0, 2, 3, 6)])}
 </div></section>
 
-<section class="band tease"><div class="wrap"><div><h2 style="margin-bottom:.2em">Catering for 10 to 100+</h2><p>Party platters of jollof, fried rice and gizzard dodo for birthdays, christenings and office lunches. 14 days' notice.</p></div><a class="btn" href="catering.html">Catering and platters</a></div></section>
+<section class="band tease"><div class="wrap"><div><h2 style="margin-bottom:.2em">Catering and party platters</h2><p>Party platters of jollof, fried rice and gizzard dodo for your event. Book with 14 days' notice.</p></div><a class="btn" href="catering.html">Catering and platters</a></div></section>
 {ALG}{CONTACT}""" + foot())
 
 # ---------- catering ----------
@@ -286,12 +286,12 @@ FAQ = [("How much notice do you need?", "At least 14 days. We can sometimes take
        ("How do I book?", "Send an enquiry with your date, guest numbers and area. We reply within 24–48 hours with a quote. A 50% deposit confirms the booking and the balance is due 48 hours before delivery."),
        ("Do you deliver to Kildare?", "Yes, across Co. Dublin and Co. Kildare. Delivery is charged by distance and included in your quote."),
        ("Can you cater for allergies?", "Tell us about every allergy in your enquiry and we'll confirm what's safe before you book."),
-       ("Can I mix dishes?", "Yes. Most events pick a rice platter and a gizzard dodo platter, plus wings or sides from the menu.")]
+       ("Can I order more than one dish?", "Tell us everything you would like in your enquiry and we will put together a quote.")]
 write("catering.html", head("catering.html", "Nigerian catering in Dublin and Kildare | GeeBee's",
  "Nigerian party platters and catering across Dublin and Kildare: jollof, fried rice and gizzard dodo trays from €50. Book with 14 days' notice.") + f"""
 <section class="band ph1"><div class="wrap"><p class="crumb"><a href="./">Home</a> / Catering</p>
 <h1>Nigerian catering for your event, Dublin and Kildare</h1>
-<p class="lead">Trays of the same jollof, fried rice and gizzard dodo our weekend customers order, cooked fresh for your birthday, christening, wedding or office lunch.</p></div></section>
+<p class="lead">Trays of the same jollof, fried rice and gizzard dodo our weekend customers order, cooked fresh for your party, family gathering or work event.</p></div></section>
 {catering_block(True)}
 <section class="band"><div class="wrap two-col">
 <div><h2>How catering works</h2>
@@ -299,7 +299,7 @@ write("catering.html", head("catering.html", "Nigerian catering in Dublin and Ki
 <div class="step"><b>1</b><h3>Send an enquiry</h3><p>Date, guest numbers, area and what you'd like.</p></div>
 <div class="step"><b>2</b><h3>Get a quote</h3><p>We reply within 24–48 hours with a price, including delivery.</p></div>
 <div class="step"><b>3</b><h3>Pay the deposit</h3><p>50% confirms your date. The balance is due 48 hours before delivery.</p></div>
-<div class="step"><b>4</b><h3>Enjoy your event</h3><p>Food arrives hot and ready to serve.</p></div>
+<div class="step"><b>4</b><h3>Enjoy your event</h3><p>Your food is delivered on the date agreed.</p></div>
 </div></div>
 <div><h2>Questions</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)}</div>
 </div></section>

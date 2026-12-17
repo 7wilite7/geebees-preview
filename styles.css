@@ -133,7 +133,7 @@ form.f{background:#fff;color:#22082c;border-radius:22px;padding:22px;display:gri
 .phc{aspect-ratio:4/5;border-radius:24px;background:#3a0f4d;display:grid;place-items:center;text-align:center;padding:20px;color:#d8c6e4;border:2px dashed #6b3585}
 .ab p{font-size:17.5px;max-width:36em}
 .sig{font:30px/1 "Shadows Into Light",cursive;color:var(--yel)}
-@media(max-width:760px){.ab .wrap{grid-template-columns:1fr}.phc{aspect-ratio:16/10}}
+@media(max-width:760px){.ab .wrap{grid-template-columns:1fr}.phc{order:2;aspect-ratio:auto;padding:14px;font-size:14px}.phc svg{width:48px}}
 
 /* allergens */
 .alg .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
@@ -163,7 +163,7 @@ footer a{color:#fff;display:inline-block;padding:12px 6px}
 .dr .sh{position:absolute;inset:0;background:rgba(20,3,28,.55)}
 .dr .pn{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.3)}
 .pn .top{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:var(--pur);color:#fff}
-.pn .top h2{margin:0;font-size:24px}
+.pn .top .dt{font:800 24px/1.05 "League Spartan",sans-serif}
 .x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
 .pn .sc{overflow-y:auto;padding:16px 18px;flex:1;display:grid;gap:14px;align-content:start}
 .line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -185,4 +185,5 @@ footer a{color:#fff;display:inline-block;padding:12px 6px}
 .toast.on{opacity:1}
 .mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
 .mbar button{width:100%;min-height:54px;border:0;border-radius:999px;background:var(--yel);color:#2a0838;font-weight:800;font-size:17px;box-shadow:0 8px 24px rgba(20,3,28,.35);cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:0 22px}
-@media(max-width:760px){.mbar.on{display:block}body.hasbar footer{padding-bottom:96px!important}}
+@media(max-width:760px){.mbar.on{display:block}body.hasbar footer{padding-bottom:96px!important}body.hasbar .menu{padding-bottom:110px}}
+@media(max-width:600px){nav a.dk{display:none}nav{justify-content:space-between}}
