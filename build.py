@@ -77,10 +77,13 @@ POLICIES = {"Terms": "terms.html", "Privacy": "privacy.html", "Cookies": "cookie
 # The three texts in policies/ are carried over word for word from www.geebees.me (last updated 7 Nov 2024).
 # They don't fully match how this site works yet (see LAUNCH.md). Set True once the owner has updated them.
 POLICIES_REVIEWED = False
-NEWSLETTER = "http://eepurl.com/i3Ja6A"   # Mailchimp sign-up linked from the current geebees.me
+NEWSLETTER = "https://eepurl.com/i3Ja6A"   # Mailchimp sign-up linked from the current geebees.me
 # Re-turn deposit per drink. The old geebees.me charged 15c, but the Instagram menu (which takes
 # precedence over the old website) lists drinks without it, so it's off. Set to 0.15 to show it again.
 DRS_DEPOSIT = 0
+# Cookie-free visitor stats for the v2 site. GoatCounter is free and sets no cookies, so no consent banner is
+# needed. Create an account at goatcounter.com and put the site code here, e.g. "geebees".
+ANALYTICS = {"goatcounter": None}
 
 # Business details for the footer and structured data.
 BUSINESS = {"legal_name": None, "address": None}   # trading name/company and a geographic address
@@ -93,6 +96,28 @@ START_HERE = [("jollof", "Our signature dish"),
 
 # Real photographs. Drop files into photos/ named after the dish id (e.g. photos/jollof.jpg)
 # or photos/hero.jpg, photos/chef.jpg, photos/chef-cooking.jpg. See PHOTOS.md.
+def optimise_photos(max_side=1600, quality=80):
+    """Make a compressed .webp next to any photo that doesn't have one. photo() then prefers the .webp."""
+    folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "photos")
+    if not os.path.isdir(folder):
+        return
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        print("Pillow not installed: photos are used as they are, uncompressed.")
+        return
+    for f in sorted(os.listdir(folder)):
+        stem, ext = os.path.splitext(f)
+        out = os.path.join(folder, stem + ".webp")
+        if ext.lower() not in (".jpg", ".jpeg", ".png") or os.path.exists(out):
+            continue
+        im = ImageOps.exif_transpose(Image.open(os.path.join(folder, f)))
+        im.thumbnail((max_side, max_side))
+        im.convert("RGB").save(out, "WEBP", quality=quality, method=6)
+        print(f"Compressed photos/{f} -> photos/{stem}.webp")
+
+optimise_photos()
+
 def photo(name):
     for ext in ("webp", "jpg", "jpeg", "png"):
         if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "photos", f"{name}.{ext}")):
@@ -546,6 +571,25 @@ write("404.html", head("404.html", "Page not found | GeeBee's", "This page doesn
 <section class="band ph1"><div class="wrap"><h1>This page wandered off</h1><p class="lead">It may have moved. Try the menu or catering instead.</p>
 <div class="cta" style="margin:18px 0 0"><a class="btn" href="./">Go to the menu</a><a class="btn alt" href="catering.html">Catering</a></div></div></section>
 """ + foot())
+
+# ---------- content for the v2 design (web/) ----------
+# web/ is the React version of the site. It reads everything from this JSON, so build.py stays the one place to edit.
+def _policy_blocks(src):
+    return [b.strip() for b in open(os.path.join(HERE, "policies", src)).read().split("\n\n") if b.strip()]
+V2 = {
+    "base": BASE, "preview": PREVIEW, "phone": PHONE_INTL, "phoneShow": PHONE_SHOW, "email": EMAIL, "insta": INSTA, "tiktok": TIKTOK,
+    "newsletter": NEWSLETTER, "kitchen": KITCHEN, "kitchenConfirmed": KITCHEN_CONFIRMED, "closed": CLOSED, "bands": BANDS,
+    "bandLabels": BAND_LABELS, "areas": AREAS, "deposit": DRS_DEPOSIT, "menu": MENU, "box": BOX, "reviews": REVIEWS,
+    "allergens": ALLERGENS, "dishAllergens": DISH_ALLERGENS, "serves": SERVES, "startHere": START_HERE, "events": EVENTS,
+    "eventTypes": EVENT_TYPES, "faq": FAQ, "lateText": late_txt, "cancellation": CATERING_CANCELLATION,
+    "lateRule": LATE_CHARGE_RULE, "business": BUSINESS, "policiesReviewed": POLICIES_REVIEWED,
+    "policies": {k: {"title": t, "blocks": _policy_blocks(src)} for k, t, src in [("terms", "Terms of Service", "terms.txt"), ("privacy", "Privacy Policy", "privacy.txt"), ("cookies", "Cookie Policy", "cookies.txt")]},
+    "photos": {k: photo(k) for k in list(ITEMS) + ["hero", "chef", "chef-cooking", "catering"] if photo(k)},
+    "analytics": ANALYTICS, "missing": missing,
+}
+os.makedirs(os.path.join(HERE, "web", "src"), exist_ok=True)
+with open(os.path.join(HERE, "web", "src", "content.json"), "w") as fh:
+    json.dump(V2, fh, ensure_ascii=False, indent=1)
 
 # ---------- shared data for app.js ----------
 write("data.js", "window.GB=" + json.dumps({"phone": PHONE_INTL, "email": EMAIL, "kitchen": KITCHEN, "kitchenConfirmed": KITCHEN_CONFIRMED,

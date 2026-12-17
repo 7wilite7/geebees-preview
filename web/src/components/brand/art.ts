@@ -1,0 +1,30 @@
+// Dish illustrations carried over from the current site. They stand in until GeeBee's own photos arrive.
+/* eslint-disable */
+export const rnd=(seed:number)=>{let s=seed;return()=>(s=(s*9301+49297)%233280)/233280};
+export function art(t: string): string {
+const P=(base:string,hi:string,extra?:string)=>`<svg viewBox="0 0 320 240" aria-hidden="true"><ellipse cx="160" cy="200" rx="130" ry="22" fill="#2a0838" fill-opacity=".16"/><ellipse cx="160" cy="150" rx="128" ry="58" fill="#f3ecf8"/><ellipse cx="160" cy="148" rx="108" ry="45" fill="#e2d4ed"/><path d="M68 146c0-34 42-60 92-60s92 26 92 58c-22 22-58 30-92 30-40 0-80-8-92-28z" fill="${base}"/><path d="M92 128c12-22 40-36 70-36 28 0 52 10 66 26-18-6-40-10-66-10-28 0-52 8-70 20z" fill="${hi}"/>${extra||''}</svg>`;
+const dots=(n:number,c:string,seed:number,rx=5,ry=2)=>{const r=rnd(seed);let o='';for(let i=0;i<n;i++){const x=88+r()*144,y=106+r()*54;o+=`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${rx}" ry="${ry}" fill="${c}" transform="rotate(${(r()*180).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`}return o};
+const plant=(pts:number[][])=>pts.map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="17" ry="9" fill="#c4661c"/><ellipse cx="${x}" cy="${y-2}" rx="14" ry="7" fill="#f2a83a"/>`).join('');
+const chunks=(pts:number[][],c:string)=>pts.map(([x,y])=>`<path d="M${x-12} ${y}c2-10 20-12 26-4 4 8-6 14-14 14s-14-2-12-10z" fill="${c}"/>`).join('');
+const wings=(pts:number[][])=>pts.map(([x,y])=>`<path d="M${x} ${y}c14-20 46-22 56-8 10 14-4 32-30 34-22 2-38-10-26-26z" fill="#83360f"/><path d="M${x+6} ${y-2}c12-12 32-14 42-4" stroke="#f0a043" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('');
+const greens=(seed:number)=>{const r=rnd(seed);let o='';for(let i=0;i<14;i++){const x=92+r()*136,y=108+r()*48;o+=`<path d="M${x} ${y}c6-10 18-12 22-6-8 2-14 4-22 6z" fill="#2f6e26"/>`}return o};
+const can=(c:string,label:string)=>`<svg viewBox="0 0 320 240" aria-hidden="true"><ellipse cx="160" cy="214" rx="70" ry="12" fill="#2a0838" fill-opacity=".16"/><rect x="118" y="44" width="84" height="166" rx="16" fill="${c}"/><rect x="118" y="44" width="22" height="166" rx="10" fill="#fff" opacity=".18"/><rect x="124" y="36" width="72" height="16" rx="7" fill="#d9d2de"/><text x="160" y="136" fill="#fff" font-family="League Spartan,sans-serif" font-weight="800" font-size="20" text-anchor="middle" transform="rotate(-90 160 128)">${label}</text></svg>`;
+switch(t){
+case 'jollof':return P('#d9481f','#f07a3e',dots(60,'#ffb27a',3));
+case 'fried':return P('#e2b64e','#f3d47c',dots(40,'#fff2c2',5)+dots(14,'#3f9b3a',8,4,4)+dots(14,'#f07a2a',9,4,3));
+case 'white':return P('#f8f4ea','#ffffff',dots(70,'#e9e1d0',11));
+case 'egusi':return P('#d7a23f','#ebc068',dots(40,'#f7e0a0',12,4,3)+greens(4)+chunks([[130,130],[190,138]],'#7a2a12'));
+case 'efo':return P('#2f6e26','#4f9a3c',greens(6)+dots(16,'#c8321e',14,4,3)+chunks([[150,134],[200,128]],'#7a2a12'));
+case 'ayamase':return P('#5c7322','#7f9a34',dots(20,'#a8c04a',16,4,3)+chunks([[120,128],[168,138],[210,126],[150,150]],'#6a2610'));
+case 'stew':return P('#b8321f','#d9542e',chunks([[124,130],[176,140],[214,126]],'#8c3417'));
+case 'wings':return P('#efe6f4','#efe6f4',wings([[86,132],[150,122],[176,148]]));
+case 'gizdodo':return P('#9b3412','#c24a1c',plant([[110,130],[160,140],[208,128],[140,152],[190,152]])+chunks([[132,124],[184,124],[160,160]],'#5a1f0a'));
+case 'corn':return P('#efe6f4','#efe6f4',[0,1].map(i=>`<g transform="translate(${96+i*76} ${104+i*14}) rotate(-12)"><rect width="96" height="34" rx="17" fill="#f5c63b"/>${[...Array(7)].map((_:unknown,k:number)=>`<line x1="${14+k*11}" y1="6" x2="${14+k*11}" y2="28" stroke="#d9a21c" stroke-width="2"/>`).join('')}</g>`).join(''));
+case 'slaw':return P('#f3ecd2','#fbf7e8',dots(40,'#f07a2a',18,7,1.4)+dots(30,'#7b3fa0',19,7,1.4));
+case 'plantain':return P('#efe6f4','#efe6f4',plant([[112,128],[150,118],[192,126],[130,150],[174,150],[214,146]]));
+case 'meat':return P('#efe6f4','#efe6f4',chunks([[116,128],[156,120],[198,130],[136,150],[184,152]],'#7a2a12'));
+case 'box':return `<svg viewBox="0 0 320 240" aria-hidden="true"><ellipse cx="160" cy="214" rx="130" ry="16" fill="#2a0838" fill-opacity=".16"/><path d="M40 100h240l-16 104H56z" fill="#f4f1ea"/><path d="M52 104h216l-4 16H56z" fill="#ddd6c8"/><path d="M62 118c20-22 66-26 96-12l-2 70H66z" fill="#d9481f"/>${plant([[180,130],[214,138],[244,126]])}${chunks([[196,160],[232,162]],'#7a2a12')}<path d="M40 100l20-62h200l20 62z" fill="#fbf9f4"/><circle cx="160" cy="70" r="30" fill="#b466e8"/><text x="160" y="76" font-family="League Spartan,sans-serif" font-weight="900" font-size="17" fill="#ffd84d" text-anchor="middle">geebees</text></svg>`;
+case 'platter':case 'platterf':{const f=t==='platterf',r=rnd(21);let g='';for(let i=0;i<90;i++){const x=56+r()*208,y=104+r()*80;g+=`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="5" ry="2" fill="${f?(i%4?'#fff2c2':i%8?'#3f9b3a':'#f07a2a'):'#ffb27a'}" transform="rotate(${(r()*180).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`}return `<svg viewBox="0 0 320 240" aria-hidden="true"><ellipse cx="160" cy="206" rx="140" ry="20" fill="#2a0838" fill-opacity=".16"/><rect x="34" y="88" width="252" height="110" rx="10" fill="#c9cdd3"/><rect x="44" y="96" width="232" height="94" rx="6" fill="${f?'#e2b64e':'#d9481f'}"/>${g}</svg>`}
+case 'coke':return can('#d4142a','Coca-Cola');case 'diet':return can('#b9bcc2','Diet Coke');case 'sprite':return can('#1f8f4e','Sprite');case 'fanta':return can('#f37a17','Fanta');
+case 'water':return `<svg viewBox="0 0 320 240" aria-hidden="true"><ellipse cx="160" cy="214" rx="60" ry="10" fill="#2a0838" fill-opacity=".16"/><path d="M140 30h40v26c18 10 24 24 24 40v104c0 8-6 14-14 14h-60c-8 0-14-6-14-14V96c0-16 6-30 24-40z" fill="#bfe4f5" opacity=".9"/><rect x="138" y="22" width="44" height="14" rx="4" fill="#2b7fc2"/><rect x="116" y="110" width="88" height="44" fill="#2b7fc2"/><text x="160" y="138" font-family="League Spartan,sans-serif" font-weight="800" font-size="18" fill="#fff" text-anchor="middle">Water</text></svg>`;
+}return ''}
