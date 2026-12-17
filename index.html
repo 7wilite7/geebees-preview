@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeeBee's website preview</title>
+<meta name="claude:search" content="A preview of a redesigned website for GeeBee's, a home-cooked Nigerian food business delivering on weekends. Visitors browse a menu of jollof rice, stews and sides, build a Tee-Time Box, check delivery fees by area and send a catering enquiry. Bold purple and yellow takeaway-shop style with illustrated dishes; also a restaurant ordering page mock-up.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&family=Quicksand:wght@500;600;700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pur:#8a1cf2;--deep:light-dark(#2a0838,#1a0524);--yel:#ffd84d;--bg:light-dark(#ffffff,#14031c);--card:light-dark(#f7f1fc,#23082f);--ink:light-dark(#22082c,#f6eefb);--mute:light-dark(#5e4a69,#c7b5d2);--line:light-dark(#e6d9ef,#3b1749);--grn:#25d366}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16.5px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"League Spartan",Quicksand,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(32px,5vw,48px);font-weight:800}h3{font-size:21px;font-weight:800}
+a{color:inherit}img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,select,input,textarea{font:inherit;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:700;cursor:pointer;text-decoration:none;background:var(--yel);color:#2a0838}
+.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn.wa{background:var(--grn);color:#062a12}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.note{font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:10px;padding:6px 10px;display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.pv{background:#14031c;color:#f2e6fa;font-size:13.5px;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:20;background:var(--pur);color:#fff;padding-inline:max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{font:900 30px/1 "League Spartan",sans-serif;color:var(--yel);text-decoration:none;letter-spacing:-.5px;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}nav a{text-decoration:none;font-weight:700;padding:10px 12px;border-radius:999px;white-space:nowrap}nav a:hover{background:rgba(255,255,255,.14)}
+.cartb{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--yel);color:#2a0838;font-weight:800;cursor:pointer;white-space:nowrap}
+@media(max-width:860px){nav{display:none}.cartb{margin-left:auto}}
+</style>
+<div class="pv">Design preview for GeeBee's. Orders and messages on this page are not sent anywhere.</div>
+<header><div class="wrap">
+<a class="logo" href="#top">geebee's</a>
+<nav aria-label="Main"><a href="#menu">Menu</a><a href="#how">How it works</a><a href="#delivery">Delivery</a><a href="#catering">Catering</a><a href="#reviews">Reviews</a><a href="#about">Our story</a><a href="#contact">Contact</a></nav>
+<button class="cartb" id="cartOpen" aria-label="Open your order">Your order · <span id="cartCount">0</span></button>
+</div></header>
+
+<style>
+.hero{background:var(--pur);color:#fff;padding-top:clamp(28px,4vw,56px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:900;margin-bottom:.25em}
+.tag{font:clamp(26px,3vw,34px)/1.1 "Shadows Into Light",cursive;color:var(--yel);margin:0 0 14px}
+.hero p.lead{font-size:18px;max-width:34em;margin:0 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--deep);color:#fff;border-radius:22px 22px 0 0;margin-top:clamp(24px,4vw,40px)}
+.facts div{padding:18px 20px;border-left:1px solid rgba(255,255,255,.12)}.facts div:first-child{border:0}
+.facts b{display:block;font:800 24px/1.1 "League Spartan",sans-serif;color:var(--yel)}.facts span{font-size:14.5px;color:#e5d6ef}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .art{order:-1;max-width:460px;margin:0 auto}.facts{grid-template-columns:1fr}.facts div{border-left:0;border-top:1px solid rgba(255,255,255,.12)}}
+</style>
+<section class="band hero" id="top">
+<div class="wrap">
+<div>
+<h1>Home-cooked Nigerian food, made fresh for your weekend</h1>
+<p class="tag">Bless Your Belly</p>
+<p class="lead">Jollof, stews, gizzard dodo and hot honey suya wings from Chef Mayokun's kitchen. Delivered across Dublin and Kildare, or ready to collect, every Saturday and Sunday.</p>
+<div class="cta"><a class="btn" href="#menu">Order for this weekend</a><a class="btn alt" href="#catering">Plan an event</a></div>
+</div>
+<div class="art">
+<svg viewBox="0 0 600 500" role="img" aria-label="Illustration of a plate of jollof rice with fried plantain, hot honey wings and a bowl of stew">
+<ellipse cx="300" cy="440" rx="270" ry="38" fill="#5c0aa6"/>
+<g><ellipse cx="128" cy="236" rx="96" ry="40" fill="#e9dcf3"/><path d="M32 236a96 40 0 0 0 192 0l-12 56a84 34 0 0 1-168 0z" fill="#d6c3e6"/><ellipse cx="128" cy="236" rx="82" ry="31" fill="#b8321f"/><ellipse cx="114" cy="228" rx="46" ry="14" fill="#d9542e"/><circle cx="96" cy="236" r="9" fill="#7a2a12"/><circle cx="146" cy="230" r="8" fill="#7a2a12"/><circle cx="128" cy="246" r="7" fill="#8c3417"/></g>
+<ellipse cx="318" cy="352" rx="262" ry="100" fill="#2a0838"/>
+<ellipse cx="318" cy="340" rx="262" ry="100" fill="#f3ecf8"/>
+<ellipse cx="318" cy="336" rx="226" ry="80" fill="#e4d7ee"/>
+<path d="M120 330c0-62 80-110 170-110s166 40 172 98c-40 40-110 52-172 52-74 0-150-14-170-40z" fill="#d9481f"/>
+<path d="M160 300c18-40 76-68 140-68 56 0 104 18 128 46-30-12-74-20-122-20-60 0-110 16-146 42z" fill="#f07a3e"/>
+<g id="grains" fill="#ffb27a" opacity=".85"></g>
+<g id="plant"></g>
+<g><path d="M392 330c20-30 66-36 84-14 16 20-4 48-40 54-30 4-58-14-44-40z" fill="#7a3210"/><path d="M402 326c16-20 48-24 62-10" stroke="#e98b34" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M420 370c30-22 74-14 82 12 8 24-22 42-56 38-30-4-48-30-26-50z" fill="#8a3b16"/><path d="M432 372c22-12 50-10 62 4" stroke="#f0a043" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g fill="#3b1406"><circle cx="430" cy="340" r="2.6"/><circle cx="448" cy="350" r="2.6"/><circle cx="462" cy="392" r="2.6"/><circle cx="478" cy="384" r="2.6"/><circle cx="446" cy="398" r="2.6"/></g></g>
+<g fill="#3f9b3a"><path d="M270 236c10-20 34-24 42-12-14 2-26 8-42 12z"/><path d="M286 230c4-18 22-26 34-18-12 4-22 10-34 18z" fill="#57b84a"/></g>
+<g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"><path d="M250 196c-14-22 14-34 0-58s10-36 0-56"/><path d="M310 186c-14-22 14-34 0-58s10-36 0-56"/><path d="M370 196c-14-22 14-34 0-58"/></g>
+</svg>
+</div>
+</div>
+<div class="wrap facts">
+<div><b id="cutoff">Order by Wednesday</b><span>Orders and enquiries open any time. We reply within 24–48 hours.</span></div>
+<div><b>Delivery from €2</b><span>Charged by distance. Free to collect.</span></div>
+<div><b>Cash, card or Revolut</b><span>We send payment details when we confirm your order.</span></div>
+</div>
+</section>
+
+<style>
+.menu{background:var(--deep);color:#fff}
+.menu .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:6px 0 18px;position:sticky;top:64px;z-index:5;background:var(--deep)}
+.cats a{flex:none;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08)}.cats a:hover{background:var(--pur)}
+.cat{margin-top:28px}.cat>h3{font-size:28px;color:var(--yel)}.cat>p{margin:-4px 0 16px;color:#d8c6e4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.item{background:#3a0f4d;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.pic{position:relative;background:#4a1561;aspect-ratio:4/3;display:grid;place-items:center}
+.pic svg{width:100%;height:100%}
+.pic small{position:absolute;left:10px;top:10px;background:rgba(20,3,28,.75);color:#f2e6fa;font-size:12.5px;padding:3px 9px;border-radius:999px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h4{font:800 20px/1.1 "League Spartan",sans-serif;margin:0;display:flex;justify-content:space-between;gap:10px}
+.body h4 span{color:var(--yel);white-space:nowrap}
+.body p{margin:0;color:#e2d3ec;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:13px;padding:2px 9px;border-radius:999px;background:rgba(255,216,77,.16);color:#ffe58c}
+.al{font-size:13px;color:#c7b5d2}
+.opts{display:grid;gap:8px}
+.opts label{font-size:13.5px;color:#d8c6e4;display:grid;gap:3px}
+.opts select{min-height:44px;border-radius:12px;border:1px solid #5d2a74;background:#24082f;color:#fff;padding:0 10px}
+.add{margin-top:auto;min-height:46px;border-radius:999px;border:0;background:var(--yel);color:#2a0838;font-weight:800;cursor:pointer}
+.add.ok{background:#fff}
+.mnote{margin-top:26px}
+.mnote .note{color:#d8c6e4;border-color:#5d2a74}
+</style>
+<section class="band menu" id="menu"><div class="wrap">
+<div class="head"><div><h2>The menu</h2><p style="margin:0;color:#e2d3ec">Everything is cooked to order for the weekend. Prices in euro.</p></div></div>
+<div class="cats" id="cats"></div>
+<div id="menuList"></div>
+<p class="mnote"><span class="note">Preview: dishes are illustrated until GeeBee's own photos are added. Descriptions are drafts for the chef to check. Allergen details for each dish are still to be confirmed.</span></p>
+</div></section>
+
+<style>
+.how .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px;counter-reset:s}
+.step{background:var(--card);border-radius:20px;padding:20px}
+.step b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--pur);color:#fff;font:800 20px "League Spartan",sans-serif;margin-bottom:12px}
+.step h3{font-size:20px}.step p{margin:0;color:var(--mute)}
+.pol{margin-top:20px;color:var(--mute)}
+@media(max-width:900px){.how .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.how .steps{grid-template-columns:1fr}}
+</style>
+<section class="band how" id="how"><div class="wrap">
+<h2>How ordering works</h2>
+<p style="max-width:46em;margin:0">We cook in small batches for Saturday and Sunday, so every order is made fresh rather than kept warm.</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>Order any time</h3><p>Use this site, DM us on Instagram or message us on WhatsApp. Orders received by Wednesday 23:59 go into that weekend's cook.</p></div>
+<div class="step"><b>2</b><h3>We confirm</h3><p>Within 24–48 hours we reply with your total, delivery fee and delivery or collection time.</p></div>
+<div class="step"><b>3</b><h3>You pay</h3><p>By card, Revolut transfer, or cash on delivery or collection.</p></div>
+<div class="step"><b>4</b><h3>Saturday or Sunday</h3><p>Delivered to your door or ready to collect, subject to availability.</p></div>
+</div>
+<p class="pol">Orders can't be cancelled once confirmed, as we buy ingredients and cook for them. If something isn't right with your food, message us and we'll sort it out.</p>
+</div></section>
+
+<style>
+.dl{background:var(--card)}
+.dl .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:start}
+.fees{display:grid;gap:8px;margin-top:18px}
+.fee{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;align-items:center;gap:12px}
+.fee .bar{height:30px;border-radius:8px;background:var(--pur)}
+.fee .bar.on{background:var(--yel);box-shadow:inset 0 0 0 2px #2a0838}
+.fee strong{font:800 19px "League Spartan",sans-serif;text-align:right}
+.check{background:var(--bg);border-radius:22px;padding:22px}
+.check label{display:block;font-weight:700;margin-bottom:6px}
+.check select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+.res{margin-top:16px;font-size:17px}.res b{font:800 40px/1 "League Spartan",sans-serif;color:var(--pur);display:block;margin-top:4px}
+:root[data-theme=dark] .res b{color:var(--yel)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .res b{color:var(--yel)}}
+@media(max-width:820px){.dl .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band dl" id="delivery"><div class="wrap">
+<div>
+<h2>Delivery fees</h2>
+<p style="margin:0">Charged by distance from our kitchen and confirmed when we reply. Collection is free.</p>
+<div class="fees" id="fees"></div>
+</div>
+<div class="check">
+<label for="area">Check your area</label>
+<select id="area"></select>
+<div class="res" id="areaRes" aria-live="polite"></div>
+<p class="note" style="margin-top:14px">Preview: distances are estimated from Dublin city centre until the kitchen location is confirmed.</p>
+</div>
+</div></section>
+
+<style>
+.cat2{background:var(--pur);color:#fff}
+.cat2 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.plat{display:grid;gap:10px;margin:18px 0}
+.plat div{display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;font-weight:700}
+.plat span{color:var(--yel);white-space:nowrap}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.terms div{background:var(--deep);border-radius:14px;padding:14px}
+.terms b{display:block;font:800 26px/1.05 "League Spartan",sans-serif;color:var(--yel)}
+.terms span{font-size:14.5px;color:#e5d6ef}
+form.f{background:#fff;color:#22082c;border-radius:22px;padding:22px;display:grid;gap:12px;align-content:start}
+.f label{display:grid;gap:5px;font-weight:700;font-size:15px}
+.f input,.f select,.f textarea{min-height:46px;border-radius:12px;border:1px solid #d9c8e6;padding:8px 12px;background:#fff;color:#22082c}
+.f .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f .btn{background:var(--pur);color:#fff}
+.sent{background:#f4ecfb;border-radius:14px;padding:14px;font-size:15px}
+@media(max-width:860px){.cat2 .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band cat2" id="catering"><div class="wrap">
+<div>
+<h2>Catering and party platters</h2>
+<p style="margin:0">Birthdays, christenings, office lunches and family gatherings. Big trays of the same food our weekend customers order.</p>
+<div class="plat"><div>Jollof Rice Platter <span>from €50</span></div><div>Fried Rice Platter <span>from €50</span></div><div>Gizzard Dodo Platter <span>from €60</span></div></div>
+<div class="terms">
+<div><b>14 days</b><span>notice for catering. Later bookings may carry a 25% late charge.</span></div>
+<div><b>50% deposit</b><span>confirms your booking.</span></div>
+<div><b>48 hours</b><span>before delivery, the balance is due.</span></div>
+<div><b>WhatsApp</b><span>+353 89 974 9444 or info@geebees.me</span></div>
+</div>
+<p class="note" style="color:#f2e6fa;border-color:rgba(255,255,255,.35);margin-top:14px">Preview: platter serving sizes to be confirmed.</p>
+</div>
+<form class="f" id="catForm">
+<h3 style="font-size:24px;margin:0">Catering enquiry</h3>
+<div class="two"><label>Event date<input type="date" id="cDate" required></label><label>Guests<input type="number" id="cGuests" min="5" inputmode="numeric" placeholder="e.g. 30" required></label></div>
+<label>Area<input id="cArea" placeholder="e.g. Naas, Co. Kildare" required></label>
+<label>What would you like?<textarea id="cWhat" rows="3" placeholder="Jollof platter, gizzard dodo, wings…"></textarea></label>
+<div class="two"><label>Your name<input id="cName" autocomplete="name" required></label><label>Phone or WhatsApp<input id="cPhone" type="tel" autocomplete="tel" required></label></div>
+<button class="btn" type="submit">Send enquiry</button>
+<div id="catMsg" aria-live="polite"></div>
+</form>
+</div></section>
+
+<style>
+.rv .q{columns:3 280px;column-gap:16px;margin-top:22px}
+.rv blockquote{break-inside:avoid;margin:0 0 16px;background:var(--card);border-radius:20px;padding:20px}
+.rv blockquote p{margin:0 0 10px;font-size:18px;font-weight:600}
+.rv cite{font-style:normal;font-size:14px;color:var(--mute)}
+.rv .big{background:var(--yel);color:#2a0838}.rv .big p{font:800 24px/1.15 "League Spartan",sans-serif}.rv .big cite{color:#5b3b00}
+</style>
+<section class="band rv" id="reviews"><div class="wrap">
+<h2>What customers send us</h2>
+<p style="margin:0;color:var(--mute)">Messages from our Instagram, shared without names.</p>
+<div class="q" id="quotes"></div>
+</div></section>
+
+<style>
+.ab{background:var(--deep);color:#fff}
+.ab .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ph{aspect-ratio:4/5;border-radius:24px;background:#3a0f4d;display:grid;place-items:center;text-align:center;padding:20px;color:#d8c6e4;border:2px dashed #6b3585}
+.ab p{font-size:17.5px;max-width:36em}
+.ab .sig{font:30px/1 "Shadows Into Light",cursive;color:var(--yel)}
+@media(max-width:760px){.ab .wrap{grid-template-columns:1fr}.ph{aspect-ratio:16/10}}
+</style>
+<section class="band ab" id="about"><div class="wrap">
+<div class="ph"><div><svg viewBox="0 0 120 120" width="96" aria-hidden="true"><circle cx="60" cy="44" r="24" fill="#6b3585"/><path d="M18 112c4-28 22-42 42-42s38 14 42 42z" fill="#6b3585"/><path d="M38 26c0-14 10-20 22-20s22 6 22 20c-6-4-14-6-22-6s-16 2-22 6z" fill="#fff"/></svg><br>Photo of Chef Mayokun coming</div></div>
+<div>
+<h2>Named after Mum</h2>
+<p>GeeBee's started in 2023, but the idea goes back to Chef Mayokun Alli at nine years old, when he first turned on a stove. The name honours his mother, Gee Bee, who raised him on food and family.</p>
+<p>His favourite dish on the menu is gizzard dodo. The Tee-Time Box, our most-ordered combo, is named after his little sister. Every weekend he cooks the Nigerian food he grew up on for people across Dublin and Kildare.</p>
+<p class="sig">Bless your belly</p>
+</div>
+</div></section>
+
+<style>
+.alg .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.alg ol{columns:2 180px;margin:12px 0 0;padding-left:1.4em}.alg li{padding:3px 0}
+.box{background:var(--card);border-radius:20px;padding:20px}
+@media(max-width:760px){.alg .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band alg" id="allergens"><div class="wrap">
+<div>
+<h2>Allergens</h2>
+<p style="margin:0">Our kitchen handles the 14 major allergens. If you have any allergy, including one not on this list, tell us when you order and we'll check before cooking.</p>
+<ol><li>Celery</li><li>Cereals containing gluten</li><li>Crustaceans</li><li>Eggs</li><li>Fish</li><li>Lupin</li><li>Milk</li><li>Molluscs</li><li>Mustard</li><li>Peanuts</li><li>Sesame</li><li>Soybeans</li><li>Sulphur dioxide and sulphites</li><li>Tree nuts</li></ol>
+</div>
+<div class="box">
+<h3>Allergens by dish</h3>
+<p style="margin:0 0 12px;color:var(--mute)">Each dish will list exactly which of the 14 it contains, on its menu card and here.</p>
+<p class="note">Preview: per-dish allergen table to be added once the chef confirms it. This is a legal requirement for online food orders in Ireland.</p>
+</div>
+</div></section>
+
+<style>
+.ct{background:var(--yel);color:#2a0838}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.ways{display:grid;gap:10px}
+.ways a,.ways div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border-radius:16px;padding:16px 18px;text-decoration:none;font-weight:700}
+.ways span{color:#5e4a69;font-weight:600}
+@media(max-width:760px){.ct .wrap{grid-template-columns:1fr}}
+footer{background:#14031c;color:#d8c6e4;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
+footer img{width:72px;border-radius:14px}
+footer a{color:#fff}
+</style>
+<section class="band ct" id="contact"><div class="wrap">
+<div><h2>Get in touch</h2><p style="font-size:18px;margin:0 0 18px">Message any time. We reply within 24–48 hours, usually sooner.</p><a class="btn wa" href="https://wa.me/353899749444">Message us on WhatsApp</a></div>
+<div class="ways">
+<a href="https://wa.me/353899749444">WhatsApp <span>+353 89 974 9444</span></a>
+<a href="mailto:info@geebees.me">Email <span>info@geebees.me</span></a>
+<a href="https://www.instagram.com/geebees__/">Instagram <span>@geebees__</span></a>
+<a href="https://www.tiktok.com/@geebees__">TikTok <span>@geebees__</span></a>
+<div>Delivering <span>Co. Dublin and Co. Kildare</span></div>
+</div>
+</div></section>
+<footer class="band" style="padding-block:28px"><div class="wrap">
+<div style="display:flex;gap:14px;align-items:center"><img src="logo.png" alt="GeeBee's logo: geebees, Bless Your Belly, est. 2023"><div>© 2026 GeeBee's · Dublin, Ireland<br>Terms, privacy and cookie policies carry over from the live site.</div></div>
+<div><a href="#menu">Menu</a> · <a href="#catering">Catering</a> · <a href="#allergens">Allergens</a> · <a href="#contact">Contact</a></div>
+</div></footer>
+
+<style>
+.dr{position:fixed;inset:0;z-index:50;display:none}
+.dr.open{display:block}
+.dr .sh{position:absolute;inset:0;background:rgba(20,3,28,.55)}
+.dr .pn{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.3)}
+.pn .top{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:var(--pur);color:#fff}
+.pn .top h3{margin:0;font-size:24px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+.pn .sc{overflow-y:auto;padding:16px 18px;flex:1;display:grid;gap:14px;align-content:start}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.line small{color:var(--mute);grid-column:1}
+.qty{display:flex;align-items:center;gap:6px;grid-column:1/-1}
+.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;border:2px solid var(--line);font-weight:700;cursor:pointer}
+.seg input{accent-color:var(--pur)}
+.seg label:has(input:checked){border-color:var(--pur);background:var(--card)}
+.pn .fl{display:grid;gap:5px;font-weight:700;font-size:15px}
+.pn select,.pn input,.pn textarea{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.tot{display:grid;gap:4px;background:var(--card);border-radius:14px;padding:12px 14px}
+.tot div{display:flex;justify-content:space-between}.tot .g{font:800 22px "League Spartan",sans-serif}
+.pn .ft{padding:14px 18px;border-top:1px solid var(--line)}
+.pn .ft .btn{width:100%;background:var(--pur);color:#fff}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a0838;color:#fff;padding:12px 18px;border-radius:999px;z-index:60;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+<div class="dr" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drT">
+<div class="sh" id="shade"></div>
+<div class="pn">
+<div class="top"><h3 id="drT">Your order</h3><button class="x" id="cartClose" aria-label="Close">×</button></div>
+<div class="sc" id="drBody"></div>
+<div class="ft" id="drFoot"></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>'€'+(Number.isInteger(n)?n:n.toFixed(2));
+
+/* grains + plantain on hero */
+{let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;let g='';for(let i=0;i<110;i++){const x=150+r()*290,y=246+r()*96;g+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="2.1" transform="rotate(${(r()*180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}$('grains').innerHTML=g;
+let p='';[[208,352],[246,368],[290,376],[334,372],[176,330]].forEach(([x,y])=>{p+=`<ellipse cx="${x}" cy="${y}" rx="26" ry="14" fill="#c4661c"/><ellipse cx="${x}" cy="${y-3}" rx="22" ry="11" fill="#f2a83a"/><ellipse cx="${x-6}" cy="${y-6}" rx="8" ry="3.5" fill="#ffd27a"/>`});$('plant').innerHTML=p}
+
+/* dish illustrations */
+const rnd=seed=>{let s=seed;return()=>(s=(s*9301+49297)%233280)/233280};
+function art(t){
+const P=(base,hi,extra)=>`<svg viewBox="0 0 320 240" aria-hidden="true"><ellipse cx="160" cy="200" rx="130" ry="22" fill="#2d0a3d"/><ellipse cx="160" cy="150" rx="128" ry="58" fill="#f3ecf8"/><ellipse cx="160" cy="148" rx="108" ry="45" fill="#e2d4ed"/><path d="M68 146c0-34 42-60 92-60s92 26 92 58c-22 22-58 30-92 30-40 0-80-8-92-28z" fill="${base}"/><path d="M92 128c12-22 40-36 70-36 28 0 52 10 66 26-18-6-40-10-66-10-28 0-52 8-70 20z" fill="${hi}"/>${extra||''}</svg>`;
+const dots=(n,c,seed,rx=5,ry=2)=>{const r=rnd(seed);let o='';for(let i=0;i<n;i++){const x=88+r()*144,y=106+r()*54;o+=`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${rx}" ry="${ry}" fill="${c}" transform="rotate(${(r()*180).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`}return o};
+const plant=(pts)=>pts.map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="17" ry="9" fill="#c4661c"/><ellipse cx="${x}" cy="${y-2}" rx="14" ry="7" fill="#f2a83a"/>`).join('');
+const chunks=(pts,c)=>pts.map(([x,y])=>`<path d="M${x-12} ${y}c2-10 20-12 26-4 4 8-6 14-14 14s-14-2-12-10z" fill="${c}"/>`).join('');
+const wings=pts=>pts.map(([x,y])=>`<path d="M${x} ${y}c14-20 46-22 56-8 10 14-4 32-30 34-22 2-38-10-26-26z" fill="#83360f"/><path d="M${x+6} ${y-2}c12-12 32-14 42-4" stroke="#f0a043" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('');
+const greens=(seed)=>{const r=rnd(seed);let o='';for(let i=0;i<14;i++){const x=92+r()*136,y=108+r()*48;o+=`<path d="M${x} ${y}c6-10 18-12 22-6-8 2-14 4-22 6z" fill="#2f6e26"/>`}return o};
+const can=(c,label)=>`<svg viewBox="0 0 320 240" aria-hidden="true"><ellipse cx="160" cy="214" rx="70" ry="12" fill="#2d0a3d"/><rect x="118" y="44" width="84" height="166" rx="16" fill="${c}"/><rect x="118" y="44" width="22" height="166" rx="10" fill="#fff" opacity=".18"/><rect x="124" y="36" width="72" height="16" rx="7" fill="#d9d2de"/><text x="160" y="136" fill="#fff" font-family="League Spartan,sans-serif" font-weight="800" font-size="20" text-anchor="middle" transform="rotate(-90 160 128)">${label}</text></svg>`;
+switch(t){
+case 'jollof':return P('#d9481f','#f07a3e',dots(60,'#ffb27a',3));
+case 'fried':return P('#e2b64e','#f3d47c',dots(40,'#fff2c2',5)+dots(14,'#3f9b3a',8,4,4)+dots(14,'#f07a2a',9,4,3));
+case 'white':return P('#f8f4ea','#ffffff',dots(70,'#e9e1d0',11));
+case 'egusi':return P('#d7a23f','#ebc068',dots(40,'#f7e0a0',12,4,3)+greens(4)+chunks([[130,130],[190,138]],'#7a2a12'));
+case 'efo':return P('#2f6e26','#4f9a3c',greens(6)+dots(16,'#c8321e',14,4,3)+chunks([[150,134],[200,128]],'#7a2a12'));
+case 'ayamase':return P('#5c7322','#7f9a34',dots(20,'#a8c04a',16,4,3)+chunks([[120,128],[168,138],[210,126],[150,150]],'#6a2610'));
+case 'stew':return P('#b8321f','#d9542e',chunks([[124,130],[176,140],[214,126]],'#8c3417'));
+case 'wings':return P('#efe6f4','#efe6f4',wings([[86,132],[150,122],[176,148]]));
+case 'gizdodo':return P('#9b3412','#c24a1c',plant([[110,130],[160,140],[208,128],[140,152],[190,152]])+chunks([[132,124],[184,124],[160,160]],'#5a1f0a'));
+case 'corn':return P('#efe6f4','#efe6f4',[0,1].map(i=>`<g transform="translate(${96+i*76} ${104+i*14}) rotate(-12)"><rect width="96" height="34" rx="17" fill="#f5c63b"/>${[...Array(7)].map((_,k)=>`<line x1="${14+k*11}" y1="6" x2="${14+k*11}" y2="28" stroke="#d9a21c" stroke-width="2"/>`).join('')}</g>`).join(''));
+case 'slaw':return P('#f3ecd2','#fbf7e8',dots(40,'#f07a2a',18,7,1.4)+dots(30,'#7b3fa0',19,7,1.4));
+case 'plantain':return P('#efe6f4','#efe6f4',plant([[112,128],[150,118],[192,126],[130,150],[174,150],[214,146]]));
+case 'meat':return P('#efe6f4','#efe6f4',chunks([[116,128],[156,120],[198,130],[136,150],[184,152]],'#7a2a12'));
+case 'box':return `<svg viewBox="0 0 320 240" aria-hidden="true"><ellipse cx="160" cy="214" rx="130" ry="16" fill="#2d0a3d"/><path d="M40 100h240l-16 104H56z" fill="#f4f1ea"/><path d="M52 104h216l-4 16H56z" fill="#ddd6c8"/><path d="M62 118c20-22 66-26 96-12l-2 70H66z" fill="#d9481f"/>${plant([[180,130],[214,138],[244,126]])}${chunks([[196,160],[232,162]],'#7a2a12')}<path d="M40 100l20-62h200l20 62z" fill="#fbf9f4"/><circle cx="160" cy="70" r="30" fill="#b466e8"/><text x="160" y="76" font-family="League Spartan,sans-serif" font-weight="900" font-size="17" fill="#ffd84d" text-anchor="middle">geebees</text></svg>`;
+case 'platter':return `<svg viewBox="0 0 320 240" aria-hidden="true"><ellipse cx="160" cy="206" rx="140" ry="20" fill="#2d0a3d"/><rect x="34" y="88" width="252" height="110" rx="10" fill="#c9cdd3"/><rect x="44" y="96" width="232" height="94" rx="6" fill="#d9481f"/>${dots(80,'#ffb27a',21).replace(/cx="(\d+)" cy="(\d+)"/g,(m,x,y)=>`cx="${x*1.4-70}" cy="${y*1.3-30}"`)}</svg>`;
+case 'coke':return can('#d4142a','Coca-Cola');case 'diet':return can('#b9bcc2','Diet Coke');case 'sprite':return can('#1f8f4e','Sprite');case 'fanta':return can('#f37a17','Fanta');
+case 'water':return `<svg viewBox="0 0 320 240" aria-hidden="true"><ellipse cx="160" cy="214" rx="60" ry="10" fill="#2d0a3d"/><path d="M140 30h40v26c18 10 24 24 24 40v104c0 8-6 14-14 14h-60c-8 0-14-6-14-14V96c0-16 6-30 24-40z" fill="#bfe4f5" opacity=".9"/><rect x="138" y="22" width="44" height="14" rx="4" fill="#2b7fc2"/><rect x="116" y="110" width="88" height="44" fill="#2b7fc2"/><text x="160" y="138" font-family="League Spartan,sans-serif" font-weight="800" font-size="18" fill="#fff" text-anchor="middle">Water</text></svg>`;
+}}
+
+const MENU=[
+{c:'Tee-Time Box',s:'box',d:'Our most-ordered combo, named after the chef\'s little sister. Build your own.',items:[
+{id:'box',n:'Tee-Time Box',p:20,a:'box',d:'One main and two sides in one box.',box:1,tags:['Bestseller']}]},
+{c:'Rice',s:'rice',items:[
+{id:'jollof',n:'Jollof Rice',p:12,a:'jollof',d:'Long-grain rice slow-cooked in a smoky tomato and pepper base.',tags:['Signature']},
+{id:'fried',n:'Fried Rice',p:12,a:'fried',d:'Nigerian-style fried rice with mixed vegetables.'},
+{id:'white',n:'White Rice',p:3,a:'white',d:'Plain long-grain rice. Add it to any stew.'}]},
+{c:'Stews',s:'stews',d:'Order White Rice (€3) on the side if you want something to go with it.',items:[
+{id:'egusi',n:'Egusi',p:12,a:'egusi',d:'Ground melon seed soup with leafy greens.'},
+{id:'efo',n:'Efo Riro',p:12,a:'efo',d:'Rich Yoruba spinach stew cooked down with peppers.'},
+{id:'ayamase',n:'Ayamase',p:12,a:'ayamase',d:'Green pepper "designer stew". A party favourite.',tags:['Hot']},
+{id:'stew',n:'Red Stew',p:10,a:'stew',d:'Classic Nigerian tomato and pepper stew.'}]},
+{c:'Sides',s:'sides',items:[
+{id:'wings',n:'Hot Honey Suya Chicken Wings',p:5,a:'wings',d:'Suya-spiced wings finished with hot honey.',var:[['3 wings',5],['5 wings',8]],tags:['Spicy']},
+{id:'gizdodo',n:'Gizzard Dodo',p:6,a:'gizdodo',d:'Peppered gizzard tossed with sweet fried plantain. The chef\'s own favourite.',tags:['Chef\'s pick']},
+{id:'plantain',n:'Plantain',p:4,a:'plantain',d:'Sweet fried plantain (dodo).'},
+{id:'corn',n:'Corn',p:5,a:'corn',d:'Corn on the cob.'},
+{id:'slaw',n:'Coleslaw',p:5,a:'slaw',d:'Creamy homemade coleslaw.'},
+{id:'meat',n:'Chicken or Beef',p:3,a:'meat',d:'An extra portion of protein.',var:[['Chicken',3],['Beef',3]]}]},
+{c:'Drinks',s:'drinks',items:[
+{id:'coke',n:'Coke',p:2.2,a:'coke'},{id:'diet',n:'Diet Coke',p:2,a:'diet'},{id:'sprite',n:'Sprite',p:2,a:'sprite'},{id:'fanta',n:'Fanta',p:2,a:'fanta'},{id:'water',n:'Water',p:1.5,a:'water'}]},
+{c:'Party platters',s:'platters',d:'For events and big orders. Booked through catering, with 14 days\' notice.',items:[
+{id:'pj',n:'Jollof Rice Platter',p:50,from:1,a:'platter',d:'A full tray of jollof for your event.'},
+{id:'pf',n:'Fried Rice Platter',p:50,from:1,a:'platter',d:'A full tray of fried rice.'},
+{id:'pg',n:'Gizzard Dodo Platter',p:60,from:1,a:'gizdodo',d:'Our most-requested party dish, by the tray.'}]}];
+const BOX={main:['Jollof Rice','Fried Rice'],s1:['Chicken','Beef','Gizzard Dodo'],s2:['Coleslaw','Plantain','Corn']};
+
+$('cats').innerHTML=MENU.map(m=>`<a href="#m-${m.s}">${m.c}</a>`).join('');
+const sel=(id,lab,opts)=>`<label>${lab}<select id="${id}"><option value="">Choose…</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select></label>`;
+$('menuList').innerHTML=MENU.map(m=>`<div class="cat" id="m-${m.s}"><h3>${m.c}</h3>${m.d?`<p>${m.d}</p>`:''}<div class="grid">${m.items.map(it=>`
+<article class="item"><div class="pic">${art(it.a)}${m.s!=='drinks'?'<small>Photo coming</small>':''}</div><div class="body">
+<h4>${it.n}<span>${it.var?it.var.map(v=>eur(v[1])).filter((v,i,a)=>a.indexOf(v)===i).join(' / '):(it.from?'from ':'')+eur(it.p)}</span></h4>
+${it.d?`<p>${it.d}</p>`:''}${it.tags?`<div class="chips">${it.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div>`:''}
+${m.s!=='drinks'?'<div class="al">Allergens: to be confirmed</div>':''}
+${it.box?`<div class="opts">${sel('bx-main','Main',BOX.main)}${sel('bx-s1','First side',BOX.s1)}${sel('bx-s2','Second side',BOX.s2)}</div>`:''}
+${it.var?`<div class="opts"><label>Choose<select id="v-${it.id}">${it.var.map(v=>`<option value="${v[0]}">${v[0]} · ${eur(v[1])}</option>`).join('')}</select></label></div>`:''}
+<button class="add" data-id="${it.id}">${it.from?'Enquire about this platter':'Add to order'}</button>
+</div></article>`).join('')}</div></div>`).join('');
+const ITEMS={};MENU.forEach(m=>m.items.forEach(i=>ITEMS[i.id]=i));
+
+/* weekend + cut-off */
+function weekend(){const d=new Date();d.setHours(0,0,0,0);const day=d.getDay();let add=(6-day+7)%7;if(day===4||day===5)add+=7;if(day===6||day===0)add=day===6?7:6;const sat=new Date(d);sat.setDate(d.getDate()+add);const sun=new Date(sat);sun.setDate(sat.getDate()+1);return[sat,sun]}
+const fmt=d=>d.toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'short'});
+const [SAT,SUN]=weekend();
+$('cutoff').textContent='Order by Wednesday';
+
+/* delivery */
+const BASE=[53.3473,-6.2591];
+const BANDS=[[1,2],[3,3],[5,4],[10,5],[15,8],[20,10],[1e9,15]];
+const LAB=['Up to 1 km','1–3 km','3–5 km','5–10 km','10–15 km','15–20 km','Over 20 km'];
+const AREAS=[['Dublin 1 / city centre',53.352,-6.26],['Dublin 2',53.338,-6.255],['Phibsborough (D7)',53.36,-6.273],['Drumcondra (D9)',53.37,-6.255],['Ballsbridge (D4)',53.329,-6.231],['Rathmines (D6)',53.322,-6.265],['Clontarf (D3)',53.365,-6.205],['Crumlin (D12)',53.323,-6.31],['Finglas (D11)',53.39,-6.3],['Coolock (D17)',53.392,-6.2],['Sandyford (D18)',53.277,-6.215],['Clondalkin (D22)',53.32,-6.395],['Tallaght (D24)',53.288,-6.373],['Blanchardstown (D15)',53.388,-6.377],['Dún Laoghaire',53.294,-6.135],['Lucan',53.357,-6.449],['Swords',53.46,-6.218],['Leixlip',53.366,-6.496],['Celbridge',53.34,-6.539],['Maynooth',53.381,-6.592],['Balbriggan',53.612,-6.182],['Naas',53.216,-6.666],['Newbridge',53.181,-6.797],['Kildare town',53.157,-6.911],['Athy',52.991,-6.987]];
+const km=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,h=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))*1.3};
+const band=k=>BANDS.findIndex(b=>k<=b[0]);
+const feeTxt=i=>(i===6?'from ':'')+eur(BANDS[i][1]);
+function drawFees(on){$('fees').innerHTML=BANDS.map((b,i)=>`<div class="fee"><span>${LAB[i]}</span><div class="bar${i===on?' on':''}" style="width:${b[1]/15*100}%"></div><strong>${feeTxt(i)}</strong></div>`).join('')}
+const areaOpts='<option value="">Choose your area…</option>'+AREAS.map((a,i)=>`<option value="${i}">${a[0]}</option>`).join('');
+$('area').innerHTML=areaOpts;
+function showArea(){const v=$('area').value;if(v===''){$('areaRes').innerHTML='';drawFees(-1);return}const k=km(BASE,AREAS[v].slice(1)),i=band(k);drawFees(i);$('areaRes').innerHTML=`About ${Math.max(1,Math.round(k))} km by road<b>${feeTxt(i)} delivery</b>`}
+$('area').addEventListener('change',showArea);drawFees(-1);
+
+/* reviews */
+const Q=[['One of the best gizdodo I\'ve ever had.','Dec 2023',1],['The food was fantastic, bursting with delicious flavours in every bite. The communication during the meal was smooth too. You really went above and beyond.','Dec 2023'],['Food was absolutely amazing, so fresh, nothing to fault at all! I will definitely be ordering again.','Dec 2023'],['Everyone loved the ayamase. The food was 10/10, no lie.','Jul 2025',1],['I\'m even sad I\'m about to finish the soup.','Nov 2024'],['Was even supposed to post it, but once I started eating I couldn\'t stop.','Dec 2023'],['I don\'t usually say this about a lot of food businesses, but everyone needs to try this one!','Jan 2026',1],['Food was making sense. I\'ll definitely be ordering again.','Dec 2023']];
+$('quotes').innerHTML=Q.map(q=>`<blockquote class="${q[2]?'big':''}"><p>“${q[0]}”</p><cite>Instagram customer · ${q[1]}</cite></blockquote>`).join('');
+
+/* cart */
+let cart=[],form={method:'delivery',area:'',day:'sat',pay:'Card',name:'',phone:'',notes:''},done=null;
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+function addItem(id){const it=ITEMS[id];if(it.from){const w=$('cWhat');w.value=(w.value?w.value+', ':'')+it.n;location.hash='catering';$('cDate').focus();return}
+let opts='',price=it.p;
+if(it.box){const a=$('bx-main').value,b=$('bx-s1').value,c=$('bx-s2').value;if(!a||!b||!c){toast('Choose a main and two sides first');(!a?$('bx-main'):!b?$('bx-s1'):$('bx-s2')).focus();return}opts=`${a}, ${b}, ${c}`}
+if(it.var){const v=$('v-'+it.id).value;const f=it.var.find(x=>x[0]===v);opts=v;price=f[1]}
+const key=id+'|'+opts,ex=cart.find(c=>c.key===key);ex?ex.q++:cart.push({key,id,n:it.n,o:opts,p:price,q:1});done=null;render();toast(it.n+' added');save()}
+document.addEventListener('click',e=>{const b=e.target.closest('.add');if(b)addItem(b.dataset.id)});
+const sub=()=>cart.reduce((s,c)=>s+c.p*c.q,0);
+function delFee(){if(form.method!=='delivery'||form.area==='')return null;return BANDS[band(km(BASE,AREAS[form.area].slice(1)))]}
+function render(){
+$('cartCount').textContent=cart.reduce((s,c)=>s+c.q,0);
+if(done){$('drBody').innerHTML=`<div class="sent"><h3>Preview: order not sent</h3><p>On the live site, GeeBee's would receive this and reply within 24–48 hours to confirm the total and payment.</p><p style="white-space:pre-line;margin:0">${esc(done)}</p></div>`;$('drFoot').innerHTML='<button class="btn" id="newOrder">Start a new order</button>';return}
+if(!cart.length){$('drBody').innerHTML='<p class="empty">Nothing here yet.<br>Add a Tee-Time Box or anything from the menu.</p>';$('drFoot').innerHTML='<a class="btn" href="#menu" id="toMenu">Browse the menu</a>';return}
+const f=delFee(),s=sub();
+$('drBody').innerHTML=cart.map((c,i)=>`<div class="line"><b>${esc(c.n)}</b><b>${eur(c.p*c.q)}</b>${c.o?`<small>${esc(c.o)}</small>`:''}<div class="qty"><button data-q="${i}" data-d="-1" aria-label="One less">−</button><span>${c.q}</span><button data-q="${i}" data-d="1" aria-label="One more">+</button></div></div>`).join('')+`
+<div class="seg" role="radiogroup" aria-label="Delivery or collection"><label><input type="radio" name="m" value="delivery" ${form.method==='delivery'?'checked':''}>Delivery</label><label><input type="radio" name="m" value="collect" ${form.method==='collect'?'checked':''}>Collection</label></div>
+${form.method==='delivery'?`<label class="fl">Your area<select id="oArea">${areaOpts}</select></label>`:'<p style="margin:0;color:var(--mute)">Collection point is confirmed with your order.</p>'}
+<label class="fl">Day<select id="oDay"><option value="sat">${fmt(SAT)}</option><option value="sun">${fmt(SUN)}</option></select></label>
+<label class="fl">How you'll pay<select id="oPay"><option>Card</option><option>Revolut transfer</option><option>Cash</option></select></label>
+<div class="seg"><label class="fl" style="display:grid;border:0;min-height:0;justify-content:stretch">Name<input id="oName" autocomplete="name"></label><label class="fl" style="display:grid;border:0;min-height:0;justify-content:stretch">Phone<input id="oPhone" type="tel" autocomplete="tel"></label></div>
+<label class="fl">Allergies or notes<textarea id="oNotes" rows="2" placeholder="Tell us about any allergy"></textarea></label>
+<div class="tot"><div><span>Food</span><span>${eur(s)}</span></div><div><span>Delivery</span><span>${form.method==='collect'?'Free':f?(f[0]>1e8?'from ':'')+eur(f[1]):'Choose your area'}</span></div><div class="g"><span>Estimated total</span><span>${eur(s+(form.method==='delivery'&&f?f[1]:0))}</span></div></div>
+<p style="margin:0;font-size:13.5px;color:var(--mute)">Nothing is charged now. We confirm the final total and send payment details within 24–48 hours.</p>`;
+if($('oArea'))$('oArea').value=form.area;$('oDay').value=form.day;$('oPay').value=form.pay;$('oName').value=form.name;$('oPhone').value=form.phone;$('oNotes').value=form.notes;
+$('drFoot').innerHTML='<button class="btn" id="place">Send order request</button>'}
+$('drBody').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart[b.dataset.q];c.q+=+b.dataset.d;if(c.q<1)cart.splice(b.dataset.q,1);render();save()});
+$('drBody').addEventListener('change',e=>{const t=e.target;if(t.name==='m'){form.method=t.value;render()}if(t.id==='oArea'){form.area=t.value;render()}if(t.id==='oDay')form.day=t.value;if(t.id==='oPay')form.pay=t.value;save()});
+$('drBody').addEventListener('input',e=>{const t=e.target;if(t.id==='oName')form.name=t.value;if(t.id==='oPhone')form.phone=t.value;if(t.id==='oNotes')form.notes=t.value;save()});
+$('drFoot').addEventListener('click',e=>{
+if(e.target.id==='toMenu')close();
+if(e.target.id==='newOrder'){done=null;cart=[];render();save()}
+if(e.target.id==='place'){if(form.method==='delivery'&&form.area===''){toast('Choose your area for delivery');$('oArea').focus();return}if(!form.name.trim()||!form.phone.trim()){toast('Add your name and phone');(form.name.trim()?$('oPhone'):$('oName')).focus();return}
+const f=delFee();done=cart.map(c=>`${c.q} × ${c.n}${c.o?' ('+c.o+')':''}`).join('\n')+`\n${form.method==='delivery'?'Delivery to '+AREAS[form.area][0]:'Collection'}, ${fmt(form.day==='sat'?SAT:SUN)}\nPaying by ${form.pay}\nEstimated total ${eur(sub()+(f&&form.method==='delivery'?f[1]:0))}`;render();save()}});
+function open(){$('drawer').classList.add('open');document.body.style.overflow='hidden';$('cartClose').focus()}
+function close(){$('drawer').classList.remove('open');document.body.style.overflow=''}
+$('cartOpen').addEventListener('click',open);$('cartClose').addEventListener('click',close);$('shade').addEventListener('click',close);
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+/* catering form */
+$('catForm').addEventListener('submit',e=>{e.preventDefault();const d=$('cDate').value;let late='';if(d){const t=new Date();t.setHours(0,0,0,0);const ev=new Date(d+'T00:00');if((ev-t)/864e5<14)late=' Your date is under 14 days away, so a 25% late charge may apply.'}
+$('catMsg').innerHTML=`<div class="sent">Preview only: this enquiry was not sent. On the live site GeeBee's would reply within 24–48 hours.${late}</div>`;e.target.reset()});
+
+/* keep state across republish */
+const FIELDS=['area','cDate','cGuests','cArea','cWhat','cName','cPhone','bx-main','bx-s1','bx-s2'];
+function save(){window.claude?.hot?.snapshot?.(()=>({cart,form,done,f:Object.fromEntries(FIELDS.map(i=>[i,$(i)?.value||'']))}))}
+document.addEventListener('input',e=>{if(FIELDS.includes(e.target.id))save()});document.addEventListener('change',e=>{if(FIELDS.includes(e.target.id))save()});
+function start(d){if(d&&d.cart){cart=d.cart;form=d.form||form;done=d.done||null;Object.entries(d.f||{}).forEach(([k,v])=>{if($(k))$(k).value=v});showArea()}render()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
