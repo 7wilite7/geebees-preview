@@ -38,7 +38,7 @@ nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}nav a{text-decoration:
 .cartb{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--yel);color:#2a0838;font-weight:800;cursor:pointer;white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--yel);color:#2a0838;padding:10px 16px;border-radius:999px;font-weight:700}.skip:focus{left:12px}
 @media(max-width:860px){header .wrap{flex-wrap:wrap;gap:0 12px;padding-top:8px}.cartb{margin-left:auto}nav{order:3;width:100%;margin:0 -12px;padding:2px 0 8px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:none;padding:10px 12px}}
-nav a,.cats a{flex:none}
+nav a,.cats a{flex:0 0 auto;min-width:max-content;white-space:nowrap}
 </style>
 <a class="skip" href="#menu">Skip to the menu</a>
 <div class="pv">Design preview for GeeBee's. Orders and messages on this page are not sent anywhere.</div>
