@@ -1,0 +1,39 @@
+This Cookie Policy explains what cookies are and how we use them. You should read this policy to understand what type of cookies we use, the information we collect using cookies, and how that information is used.
+
+## What Are Cookies?
+
+Cookies are small text files that are used to store small pieces of information. They are stored on your device when the website is loaded on your browser. These cookies help us make the website function properly, make it more secure, provide better user experience, and understand how the website performs to analyze what works and where it needs improvement.
+
+## How We Use Cookies
+
+We use cookies to:
+
+Understand and analyze how you use our website.
+
+Enhance your experience on our site.
+
+Maintain the security of our website.
+
+Provide essential functionalities to improve website usability.
+
+## Types of Cookies We Use
+
+Essential Cookies: These cookies are necessary to provide you with services available through our website and to enable you to use some of its features.
+
+Performance Cookies: These cookies collect information about how you use our website, helping us understand which areas are of interest.
+
+Functional Cookies: These cookies allow us to remember choices you make when you use our website, providing a more personalized experience.
+
+Analytics Cookies: These cookies help us track usage and performance statistics on our website.
+
+## Your Choices
+
+If you prefer to avoid cookies, you can adjust your browser settings to refuse cookies or notify you when cookies are being used. Please note, however, that disabling cookies may impact your ability to use certain features of our website.
+
+## Updates to This Policy
+
+We may update this Cookie Policy from time to time. Any changes will be reflected on this page, so please review it periodically.
+
+If you have any questions about our use of cookies, please contact us at support@geebees.me .
+
+Last updated: 7th November 2024

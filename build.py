@@ -73,7 +73,12 @@ CATERING_CANCELLATION = None   # e.g. "Deposits are refundable up to ... days be
 LATE_CHARGE_RULE = None        # e.g. "Bookings made inside 14 days carry a 25% charge on the food total."
 
 # Policy pages: a URL or page path for each, once the owner supplies the text.
-POLICIES = {"Terms": None, "Privacy": None, "Cookies": None}
+POLICIES = {"Terms": "terms.html", "Privacy": "privacy.html", "Cookies": "cookies.html"}
+# The three texts in policies/ are carried over word for word from www.geebees.me (last updated 7 Nov 2024).
+# They don't fully match how this site works yet (see LAUNCH.md). Set True once the owner has updated them.
+POLICIES_REVIEWED = False
+NEWSLETTER = "http://eepurl.com/i3Ja6A"   # Mailchimp sign-up linked from the current geebees.me
+DRS_DEPOSIT = 0.15   # Re-turn deposit per drink, as stated on the current geebees.me
 
 # Business details for the footer and structured data.
 BUSINESS = {"legal_name": None, "address": None}   # trading name/company and a geographic address
@@ -143,6 +148,7 @@ if not KITCHEN_CONFIRMED: missing.append("Kitchen location (KITCHEN, then KITCHE
 missing += [f"Allergens: {ITEMS[i]['n']}" for i, a in DISH_ALLERGENS.items() if a is None]
 missing += [f"Serving size: {ITEMS[i]['n']}" for i, v in SERVES.items() if not v]
 missing += [f"Policy page: {k}" for k, v in POLICIES.items() if not v]
+if not POLICIES_REVIEWED: missing.append("Policies updated to match this site (POLICIES_REVIEWED = True)")
 if not CATERING_CANCELLATION: missing.append("Catering cancellation and refund terms")
 if not LATE_CHARGE_RULE: missing.append("Exact rule for the 25% late-booking charge")
 missing += [f"Business detail: {k}" for k, v in BUSINESS.items() if not v]
@@ -194,7 +200,8 @@ def head(file, title, desc, extra=""):
 """
 
 CONTACT = f"""<section class="band ct" id="contact"><div class="wrap">
-<div><h2>Get in touch</h2><p class="lead" style="margin:0 0 18px">Message any time. We reply within 24–48 hours, usually sooner.</p><a class="btn wa" href="https://wa.me/{PHONE_INTL}">Message us on WhatsApp</a></div>
+<div><h2>Get in touch</h2><p class="lead" style="margin:0 0 18px">Message any time. We reply within 24–48 hours, usually sooner.</p><a class="btn wa" href="https://wa.me/{PHONE_INTL}">Message us on WhatsApp</a>
+<p style="margin:18px 0 0">New dishes and offers first? <a href="{NEWSLETTER}" rel="noopener">Join the newsletter</a>.</p></div>
 <div class="ways">
 <a href="https://wa.me/{PHONE_INTL}">WhatsApp <span>{PHONE_SHOW}</span></a>
 <a href="mailto:{EMAIL}">Email <span>{EMAIL}</span></a>
@@ -211,8 +218,9 @@ def policies_line():
     out = ""
     if biz: out += "<br>" + biz
     if links: out += "<br>" + links
-    if len(have) < len(POLICIES) and PREVIEW:
-        out += '<br><span class="tbc">Preview: terms, privacy and cookie policies and business details still to be supplied.</span>'
+    todo = [t for t, gap in (("business name and address", not biz), ("updated policies", not POLICIES_REVIEWED or len(have) < len(POLICIES))) if gap]
+    if todo and PREVIEW:
+        out += f'<br><span class="tbc">Preview: {" and ".join(todo)} still to come from the owner.</span>'
     return out
 
 def foot():
@@ -260,6 +268,8 @@ def card(m, it):
     if it.get("var"):
         opts = f'<div class="opts"><label>Choose<select id="v-{it["id"]}">' + "".join(f'<option value="{e(v[0])}" data-p="{v[1]}">{e(v[0])} · {eur(v[1])}</option>' for v in it["var"]) + "</select></label></div>"
     serves = ""
+    if m["s"] == "drinks" and DRS_DEPOSIT:
+        serves = f'<div class="al">+ {int(DRS_DEPOSIT*100)}c Re-turn deposit</div>'
     if it.get("from"):
         serves = f'<div class="al{"" if SERVES.get(it["id"]) else " tbc"}">{e(SERVES.get(it["id"]) or "Serving size to be confirmed")}</div>'
     btn = (f'<a class="add" href="catering.html?platter={it["id"]}#enquire">Enquire about this platter</a>' if it.get("from") else add_btn(it))
@@ -512,6 +522,22 @@ write("kildare.html", head("kildare.html", "Nigerian food delivery and catering 
 <section class="band"><div class="wrap"><h2>What customers say</h2>{quotes([REVIEWS[i] for i in (0, 2, 6)])}</div></section>
 {CONTACT}""" + foot())
 
+# ---------- policies (carried over from www.geebees.me) ----------
+def policy_page(file, title, src):
+    body = ""
+    for block in open(os.path.join(HERE, "policies", src)).read().split("\n\n"):
+        b = block.strip()
+        if not b: continue
+        body += f"<h2>{e(b[3:])}</h2>" if b.startswith("## ") else f"<p>{e(b)}</p>"
+    body = body.replace("support@geebees.me", '<a href="mailto:support@geebees.me">support@geebees.me</a>')
+    note = PREVIEW_NOTE("Preview: carried over word for word from the current geebees.me. The owner needs to update it to match this site before launch (see LAUNCH.md).") if not POLICIES_REVIEWED else ""
+    write(file, head(file, f"{title} | GeeBee's", f"GeeBee's {title.lower()}.") + f"""
+<section class="band ph1"><div class="wrap"><p class="crumb"><a href="./">Home</a> / {e(title)}</p><h1>{e(title)}</h1></div></section>
+<section class="band"><div class="wrap legal">{note}{body}</div></section>
+""" + foot())
+for f, t, src in [("terms.html", "Terms of Service", "terms.txt"), ("privacy.html", "Privacy Policy", "privacy.txt"), ("cookies.html", "Cookie Policy", "cookies.txt")]:
+    policy_page(f, t, src)
+
 # ---------- 404 ----------
 write("404.html", head("404.html", "Page not found | GeeBee's", "This page doesn't exist. See GeeBee's menu, catering and delivery.").replace(f'<link rel="canonical" href="{BASE}/404.html">', '' if PREVIEW else '<meta name="robots" content="noindex">') + """
 <section class="band ph1"><div class="wrap"><h1>This page wandered off</h1><p class="lead">It may have moved. Try the menu or catering instead.</p>
@@ -520,7 +546,7 @@ write("404.html", head("404.html", "Page not found | GeeBee's", "This page doesn
 
 # ---------- shared data for app.js ----------
 write("data.js", "window.GB=" + json.dumps({"phone": PHONE_INTL, "email": EMAIL, "kitchen": KITCHEN, "kitchenConfirmed": KITCHEN_CONFIRMED,
-      "closed": CLOSED, "bands": BANDS, "areas": [a[:3] for a in AREAS], "preview": PREVIEW,
+      "closed": CLOSED, "bands": BANDS, "deposit": DRS_DEPOSIT, "areas": [a[:3] for a in AREAS], "preview": PREVIEW,
       "menu": {i: {"n": it["n"], "p": it["p"], "c": it["cat"], **({"v": dict(it["var"])} if it.get("var") else {})} for i, it in ITEMS.items() if not it.get("from")}},
       ensure_ascii=False) + ";\n")
 
@@ -528,7 +554,7 @@ write("data.js", "window.GB=" + json.dumps({"phone": PHONE_INTL, "email": EMAIL,
 write("robots.txt", ("User-agent: *\nDisallow: /\n" if PREVIEW else f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n"))
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       "".join(f"  <url><loc>{BASE}/{'' if p=='index.html' else p}</loc></url>\n" for p, _ in PAGES) + "</urlset>\n")
-for f in [p for p, _ in PAGES] + ["404.html"]:
+for f in [p for p, _ in PAGES] + ["404.html", "terms.html", "privacy.html", "cookies.html"]:
     fp = os.path.join(HERE, f); t = open(fp).read().replace("DATAVER", ver("data.js")); open(fp, "w").write(t)
 print("built", [p for p, _ in PAGES] + ["404.html", "data.js", "robots.txt", "sitemap.xml"])
 

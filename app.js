@@ -2,7 +2,7 @@
 const G=window.GB||{};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const eur=n=>'€'+(Number.isInteger(n)?n:n.toFixed(2));
+const eur=n=>{n=Math.round(n*100)/100;return '€'+(Number.isInteger(n)?n:n.toFixed(2))};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
@@ -76,7 +76,8 @@ cart=cart.filter(c=>c&&M[c.id]&&c.q>0).map(c=>{const m=M[c.id];const p=m.v?m.v[c
 let form=Object.assign({method:'delivery',area:'',day:0,pay:'Card',name:'',notes:''},store.get('gb-form',{}));
 let msg=null;
 const save=()=>{store.set('gb-cart',cart);store.set('gb-form',{method:form.method,area:form.area,pay:form.pay,name:form.name})};
-const sub=()=>cart.reduce((s,c)=>s+c.p*c.q,0);
+const dep=()=>(G.deposit||0)*cart.filter(c=>(M[c.id]||{}).c==='drinks').reduce((s,c)=>s+c.q,0);
+const sub=()=>cart.reduce((s,c)=>s+c.p*c.q,0)+dep();
 const count=()=>cart.reduce((s,c)=>s+c.q,0);
 function delFee(){if(form.method!=='delivery'||form.area===''||!AREAS[form.area])return null;return feeOf(band(km(G.kitchen,AREAS[form.area].slice(1))))}
 function marks(){document.querySelectorAll('button.add[data-id]').forEach(b=>{const q=cart.filter(c=>c.id===b.dataset.id).reduce((s,c)=>s+c.q,0);q?b.dataset.count=q:delete b.dataset.count})}
@@ -97,7 +98,7 @@ if(!has('drinks'))out.push(['water','Add a drink'],['coke','']);
 return out.filter(([i])=>M[i]).slice(0,3)}
 
 function orderText(){const f=delFee();const lines=cart.map(c=>`${c.q} × ${c.n}${c.o?' ('+c.o+')':''} – ${eur(c.p*c.q)}`);
-return `Hi GeeBee's, I'd like to order for ${fmt(DAYS[form.day])}:\n\n${lines.join('\n')}\n\n${form.method==='delivery'?`Delivery to ${AREAS[form.area][0]} (estimated fee ${f?(f[0]>1e8?'from ':'')+eur(f[1]):''})`:'Collection'}\nPaying by ${form.pay}\nEstimated total ${eur(sub()+(f&&form.method==='delivery'?f[1]:0))}${form.notes.trim()?`\nAllergies or notes: ${form.notes.trim()}`:''}\n\nName: ${form.name.trim()}`}
+return `Hi GeeBee's, I'd like to order for ${fmt(DAYS[form.day])}:\n\n${lines.join('\n')}${dep()?`\nRe-turn deposit on drinks – ${eur(dep())}`:''}\n\n${form.method==='delivery'?`Delivery to ${AREAS[form.area][0]} (estimated fee ${f?(f[0]>1e8?'from ':'')+eur(f[1]):''})`:'Collection'}\nPaying by ${form.pay}\nEstimated total ${eur(sub()+(f&&form.method==='delivery'?f[1]:0))}${form.notes.trim()?`\nAllergies or notes: ${form.notes.trim()}`:''}\n\nName: ${form.name.trim()}`}
 const waLink=t=>`https://wa.me/${G.phone}?text=${encodeURIComponent(t)}`;
 const mailLink=(s,t)=>`mailto:${G.email}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(t)}`;
 function sendBlock(t,subject){return `<a class="btn wa" href="${waLink(t)}" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn alt" href="${mailLink(subject,t)}">Send by email instead</a><button class="btn alt" type="button" data-copy>Copy message</button><p class="small">WhatsApp: ${G.phone.replace(/^353(\d{2})(\d{3})(\d{4})$/,'+353 $1 $2 $3')} · Email: ${G.email}</p>`}
@@ -116,7 +117,7 @@ ${form.method==='delivery'?`<label class="fl">Your area<select id="oArea">${area
 <label class="fl">How you'll pay<select id="oPay"><option>Card</option><option>Revolut transfer</option><option>Cash</option></select></label>
 <label class="fl">Your name<input id="oName" autocomplete="name"></label>
 <label class="fl">Allergies or notes<textarea id="oNotes" rows="2" placeholder="Tell us about any allergy"></textarea></label>
-<div class="tot"><div><span>Food</span><span>${eur(s)}</span></div><div><span>Delivery</span><span>${form.method==='collect'?'Free':f?(f[0]>1e8?'from ':'')+eur(f[1]):'Choose your area'}</span></div><div class="g"><span>Estimated total</span><span>${eur(s+(form.method==='delivery'&&f?f[1]:0))}</span></div></div>
+<div class="tot"><div><span>Food and drinks</span><span>${eur(s-dep())}</span></div>${dep()?`<div><span>Re-turn deposit on drinks</span><span>${eur(dep())}</span></div>`:''}<div><span>Delivery</span><span>${form.method==='collect'?'Free':f?(f[0]>1e8?'from ':'')+eur(f[1]):'Choose your area'}</span></div><div class="g"><span>Estimated total</span><span>${eur(s+(form.method==='delivery'&&f?f[1]:0))}</span></div></div>
 <p class="small">Nothing is charged now. We confirm the final total and send payment details within 24–48 hours.</p>`;
 if($('oArea'))$('oArea').value=form.area;$('oDay').value=form.day;$('oPay').value=form.pay;$('oName').value=form.name;$('oNotes').value=form.notes;
 $('drFoot').innerHTML='<button class="btn pur" type="button" id="place">Review and send order</button>'}

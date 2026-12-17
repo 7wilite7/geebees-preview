@@ -296,3 +296,4 @@ footer a{color:#fff;display:inline-block;padding:12px 6px}
 }
 .dl .q blockquote:not(.big){background:var(--bg)}
 .seen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}.seen div{background:var(--bg);border-radius:18px;padding:16px 18px;display:grid;gap:4px}.seen b{font:800 20px/1.15 "League Spartan",sans-serif}.seen span{color:var(--mute);font-size:15px}@media(max-width:760px){.seen{grid-template-columns:1fr}}
+.legal{max-width:760px}.legal h2{font-size:24px;margin:1.4em 0 .4em}.legal p{margin:0 0 1em}.legal .note{margin-bottom:18px}

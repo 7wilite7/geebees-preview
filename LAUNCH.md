@@ -15,14 +15,41 @@ The Policy, Menu and Reviews highlights and the posts grid confirm, and the site
 - "Everyone's favourite Tee Time Box" (Instagram caption), which backs the "Popular" tag.
 - Events: Winner Stays On at Airlie Park (customer DM, Sep 2025) and Maynooth University campus (post, Sep 2025). Both are on the catering page, marked for the owner to confirm.
 
-Not found on Instagram: kitchen location, per-dish allergens, platter serving sizes, cancellation terms for catering deposits, policy pages, business address.
+## Found on the current www.geebees.me (checked 17 Dec 2026)
+- **Terms of Service, Privacy Policy and Cookie Policy** (last updated 7 Nov 2024). Now carried over word for word as terms.html, privacy.html and cookies.html, with a preview note.
+- **Re-turn deposit:** "all drinks carry an additional 15c charge". The menu and basket now show this separately.
+- **Newsletter:** a Mailchimp sign-up (eepurl.com/i3Ja6A). Now linked from the contact section.
+- **support@geebees.me** is the contact address in the policies.
+- **Address:** "Dublin, Ireland" only.
+
+### Where the two sources disagree (owner to decide)
+| Item | Instagram menu (3 Feb) | geebees.me | Preview site uses |
+|---|---|---|---|
+| Jollof Rice, Fried Rice | €12 | €10 | €12 |
+| Plantain | €4 | €5 | €4 |
+| Coke / other cans / water | €2.20 / €2 / €1.50 | €2.35 / €2.15 / €1.65 (deposit included) | Instagram price + 15c deposit shown separately |
+| Lemon-lime drink | Sprite | Sprite Zero | Sprite |
+| Refunds | "We currently don't offer refunds" | Terms: refund possible if cancelled before dispatch | Instagram wording |
+
+### Problems on the current geebees.me (worth fixing even before the new site launches)
+- The contact page shows a template "Hotline +44123456789" that isn't GeeBee's number.
+- It lists ordering hours (weekdays 08:00–13:00, weekends 09:00–13:00) that contradict the weekend-only cooking and Wednesday cut-off.
+- The menu has leftover template links ("Menu Style One/Two/Three", Login, Create Account).
+
+### What the carried-over policies get wrong for the new site
+- **Cookies:** the policy describes performance, functional and analytics cookies. The new site sets no cookies and runs no analytics. It only keeps the basket in the visitor's browser.
+- **Privacy:** it mentions accounts and automatically collected data such as IP addresses, which the new site doesn't have. It also lacks things GDPR expects a privacy notice to include: who the data controller is (name and address), the legal basis for using data, how long it's kept, people's rights (access, deletion and so on), and the right to complain to the Data Protection Commission. Orders now go through WhatsApp and email, which the policy doesn't mention.
+- **Terms:** they say orders are "placed on this website". Orders are now sent by WhatsApp or email and confirmed by GeeBee's. The refund section conflicts with Instagram. Catering deposits, late charges and cancellations aren't covered.
+These need the owner (ideally with an adviser) to update them. I haven't rewritten legal text.
+
+Not found in either source: kitchen location, per-dish allergens, platter serving sizes, cancellation terms for catering deposits, a full business address.
 
 ## Owner must supply
 
 ### Legal and food safety
 - [ ] **Allergens for every dish**, from the 14 major allergens, as `DISH_ALLERGENS` in build.py. The Tee-Time Box entry should cover every main and side it can contain. Platters too. Irish law requires this information for food sold at a distance.
 - [ ] **Refund wording.** Instagram says "we currently don't offer refunds". Irish consumer law doesn't let a business take away a customer's statutory rights (for example, if food is faulty or not as described), so the final wording is worth checking with the CCPC guidance or an adviser. The site uses a softer version for now.
-- [ ] **Terms, Privacy and Cookies** policy text, or links to the pages on the current site → `POLICIES`. For reference: this site sets no cookies and runs no analytics. It keeps the basket and the name typed at checkout in the visitor's own browser (localStorage), and fonts are self-hosted.
+- [ ] **Update the carried-over Terms, Privacy and Cookies** (in `policies/`) for the points above, then set `POLICIES_REVIEWED = True`.
 - [ ] **Business name and a geographic address** for the footer → `BUSINESS`.
 - [ ] **Catering cancellation and refund terms** → `CATERING_CANCELLATION`.
 - [ ] **The exact 25% late-booking rule**: does it apply to every booking inside 14 days, or only some? On the food total or the whole bill? → `LATE_CHARGE_RULE`.
