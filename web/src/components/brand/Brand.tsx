@@ -2,27 +2,54 @@ import { useId, type CSSProperties, type ReactElement } from 'react';
 import { cn } from '@/lib/utils';
 import { art } from './art';
 
-/** The GeeBee's packaging sticker: a purple disc, yellow wordmark, and the "Bless Your Belly" ring turning slowly. */
+const DOTS = 56;
+// Fixed pseudo-random delays so the server-rendered HTML and the browser agree.
+const delay = (i: number, span: number) => ((i * 7919) % 97) / 97 * span;
+const SPARK = 'M0,-10 C1.2,-2 2,-1.2 10,0 C2,1.2 1.2,2 0,10 C-1.2,2 -2,1.2 -10,0 C-2,-1.2 -1.2,-2 0,-10 Z';
+
+/**
+ * The GeeBee's packaging sticker: a purple disc, yellow wordmark and the "Bless Your Belly" ring.
+ * Animated: the ring turns, the stars in it twinkle, the dotted border shimmers, sparkles flash at
+ * the edge and a shine sweeps across the wordmark. All of it stops under "reduce motion".
+ */
 export function Sticker({ size = 160, className, spin = true, decorative = false, tone = 'purple', text = "BLESS YOUR BELLY ✦ EST 2023 ✦ GEEBEE'S ✦ " }: {
   size?: number; className?: string; spin?: boolean; decorative?: boolean; tone?: 'purple' | 'yellow'; text?: string;
 }) {
   const id = useId().replace(/:/g, '');
-  const [disc, ink, dots] = tone === 'yellow' ? ['#ffd84d', '#2a0838', '#2a0838'] : ['#8a1cf2', '#fff', '#ffd84d'];
+  const [disc, ink, dots, glint] = tone === 'yellow' ? ['#ffd84d', '#2a0838', '#2a0838', '#8a1cf2'] : ['#8a1cf2', '#fff', '#ffd84d', '#ffd84d'];
+  const parts = text.split('✦');
   return (
-    <div className={cn('relative shrink-0 select-none', className)} style={{ width: size, height: size }} {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': "GeeBee's sticker: Bless Your Belly, established 2023" })}>
-      <svg viewBox="0 0 200 200" className="absolute inset-0 size-full" aria-hidden>
+    <div className={cn('gb-sticker relative shrink-0 select-none', className)} style={{ width: size, height: size, '--glint': glint, '--ink': ink } as CSSProperties}
+      {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': "GeeBee's sticker: Bless Your Belly, established 2023" })}>
+      <svg viewBox="0 0 200 200" className="absolute inset-0 size-full overflow-visible" aria-hidden>
         <circle cx="100" cy="100" r="98" fill={disc} />
         <circle cx="100" cy="100" r="62" fill="#2a0838" />
-        <circle cx="100" cy="100" r="96" fill="none" stroke={dots} strokeWidth="2" strokeDasharray="2 5" />
+        <g fill={dots}>
+          {Array.from({ length: DOTS }, (_, i) => {
+            const a = (i / DOTS) * Math.PI * 2;
+            return <circle key={i} className="gb-dot" cx={(100 + 95.5 * Math.cos(a)).toFixed(2)} cy={(100 + 95.5 * Math.sin(a)).toFixed(2)} r="1.25" style={{ animationDelay: `${delay(i, 3).toFixed(2)}s` }} />;
+          })}
+        </g>
       </svg>
       <svg viewBox="0 0 200 200" className={cn('absolute inset-0 size-full', spin && 'animate-[spin-slow_22s_linear_infinite] motion-reduce:animate-none')} aria-hidden>
         <defs><path id={id} d="M100,100 m-79,0 a79,79 0 1,1 158,0 a79,79 0 1,1 -158,0" /></defs>
         <text fill={ink} fontFamily="League Spartan, sans-serif" fontWeight="800" fontSize="17">
-          <textPath href={`#${id}`} textLength="494" lengthAdjust="spacing">{text}</textPath>
+          <textPath href={`#${id}`} textLength="494" lengthAdjust="spacing">
+            {parts.map((t, i) => (
+              <tspan key={i}>{t}{i < parts.length - 1 && <tspan className="gb-star" style={{ animationDelay: `${(i * 0.9).toFixed(1)}s` }}>✦</tspan>}</tspan>
+            ))}
+          </textPath>
         </text>
       </svg>
-      <svg viewBox="0 0 200 200" className="absolute inset-0 size-full" aria-hidden>
+      <svg viewBox="0 0 200 200" className="absolute inset-0 size-full overflow-visible" aria-hidden>
+        <defs>
+          <clipPath id={`${id}w`}><text x="100" y="108" textAnchor="middle" fontFamily="League Spartan, sans-serif" fontWeight="900" fontSize="27" letterSpacing="-0.5">geebees</text></clipPath>
+        </defs>
         <text x="100" y="108" textAnchor="middle" fill="#ffd84d" fontFamily="League Spartan, sans-serif" fontWeight="900" fontSize="27" letterSpacing="-0.5">geebees</text>
+        <g clipPath={`url(#${id}w)`}><rect className="gb-shine" x="40" y="70" width="16" height="60" fill="#fff" opacity=".85" /></g>
+        {[[166, 30, 0], [24, 150, 1.4], [178, 150, 2.6]].map(([x, y, d]) => (
+          <path key={x} className="gb-spark" d={SPARK} transform={`translate(${x} ${y})`} fill="#fff" style={{ animationDelay: `${d}s` }} />
+        ))}
       </svg>
     </div>
   );

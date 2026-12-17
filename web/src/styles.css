@@ -96,3 +96,13 @@ html.lenis, html.lenis body { height: auto; }
 .sel { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a1cf2' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-size: 18px; background-position: right 14px center; background-repeat: no-repeat; }
 .dark .sel { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd84d' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
 @keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Sticker animation. Each animation ends on its resting look, so "reduce motion" (one 0.01ms run) leaves it still and tidy. */
+.gb-dot { transform-box: fill-box; transform-origin: center; animation: gb-dot 3s ease-in-out infinite; }
+@keyframes gb-dot { 0%, 60%, 100% { opacity: .7; transform: scale(1); } 75% { opacity: 1; transform: scale(1.9); fill: #fff; } }
+.gb-star { animation: gb-star 2.7s ease-in-out infinite; }
+@keyframes gb-star { 0%, 55%, 100% { fill: var(--ink); } 70% { fill: var(--glint); } }
+.gb-spark { transform-box: fill-box; transform-origin: center; scale: 0; animation: gb-spark 4s ease-in-out infinite; }
+@keyframes gb-spark { 0%, 30%, 100% { scale: 0; rotate: 0deg; } 40% { scale: 1; rotate: 45deg; } 50% { scale: 0; rotate: 90deg; } }
+.gb-shine { transform: skewX(-20deg) translateX(-40px); animation: gb-shine 5s ease-in-out infinite 1s; }
+@keyframes gb-shine { 0% { transform: skewX(-20deg) translateX(-40px); } 25%, 100% { transform: skewX(-20deg) translateX(160px); } }
