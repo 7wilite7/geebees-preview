@@ -31,7 +31,7 @@ header .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
 nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 nav a{flex:0 0 auto;min-width:max-content;white-space:nowrap;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:999px}nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.16)}
 .cartb{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--yel);color:#2a0838;font-weight:800;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
-@media(max-width:900px){header .wrap{flex-wrap:wrap;gap:0 12px;padding-top:8px}.cartb{margin-left:auto}nav{order:3;width:calc(100% + 24px);margin:0 -12px;padding:2px 0 8px}}
+@media(max-width:1120px){header .wrap{flex-wrap:wrap;gap:0 12px;padding-top:8px}.cartb{margin-left:auto}nav{order:3;width:calc(100% + 24px);margin:0 -12px;padding:2px 0 8px}}
 
 /* page hero (inner pages) */
 .ph1{background:var(--pur);color:#fff}

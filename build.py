@@ -323,7 +323,7 @@ write("our-story.html", head("our-story.html", "Our story | GeeBee's, Nigerian h
 {CONTACT}""" + foot())
 
 # ---------- kildare ----------
-krows = "".join(f'<tr><td>{a[0]}</td><td class="n">about {max(1, round(km(KITCHEN, a[1:3])))} km</td><td class="n">{fee_txt(band(km(KITCHEN, a[1:3])))}</td></tr>' for a in AREAS if a[3] == "K")
+krows = "".join(f'<tr><td>{a[0]}</td><td class="n">about {max(1, round(km(KITCHEN, a[1:3])))} km</td><td class="n">{fee_txt(band(km(KITCHEN, a[1:3])))}</td></tr>' for a in sorted((a for a in AREAS if a[3] == "K"), key=lambda a: km(KITCHEN, a[1:3])))
 write("kildare.html", head("kildare.html", "Nigerian food delivery and catering in Kildare | GeeBee's",
  "Home-cooked Nigerian food delivered to Naas, Newbridge, Maynooth, Celbridge, Leixlip and across Co. Kildare every weekend, plus party platters and catering.") + f"""
 <section class="band ph1"><div class="wrap"><p class="crumb"><a href="./">Home</a> / Kildare</p>
