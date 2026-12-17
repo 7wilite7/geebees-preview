@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>GeeBee's website preview</title>
 <meta name="claude:search" content="A preview of a redesigned website for GeeBee's, a home-cooked Nigerian food business delivering on weekends. Visitors browse a menu of jollof rice, stews and sides, build a Tee-Time Box, check delivery fees by area and send a catering enquiry. Bold purple and yellow takeaway-shop style with illustrated dishes; also a restaurant ordering page mock-up.">
 <link rel="icon" href="logo.png">
@@ -35,8 +36,10 @@ header .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
 .logo{font:900 30px/1 "League Spartan",sans-serif;color:var(--yel);text-decoration:none;letter-spacing:-.5px;text-shadow:0 2px 0 rgba(0,0,0,.18)}
 nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}nav a{text-decoration:none;font-weight:700;padding:10px 12px;border-radius:999px;white-space:nowrap}nav a:hover{background:rgba(255,255,255,.14)}
 .cartb{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--yel);color:#2a0838;font-weight:800;cursor:pointer;white-space:nowrap}
-@media(max-width:860px){nav{display:none}.cartb{margin-left:auto}}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--yel);color:#2a0838;padding:10px 16px;border-radius:999px;font-weight:700}.skip:focus{left:12px}
+@media(max-width:860px){header .wrap{flex-wrap:wrap;gap:0 12px;padding-top:8px}.cartb{margin-left:auto}nav{order:3;width:100%;margin:0 -12px;padding:2px 0 8px}nav a{padding:10px 12px}}
 </style>
+<a class="skip" href="#menu">Skip to the menu</a>
 <div class="pv">Design preview for GeeBee's. Orders and messages on this page are not sent anywhere.</div>
 <header><div class="wrap">
 <a class="logo" href="#top">geebee's</a>
@@ -54,8 +57,9 @@ nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}nav a{text-decoration:
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--deep);color:#fff;border-radius:22px 22px 0 0;margin-top:clamp(24px,4vw,40px)}
 .facts div{padding:18px 20px;border-left:1px solid rgba(255,255,255,.12)}.facts div:first-child{border:0}
 .facts b{display:block;font:800 24px/1.1 "League Spartan",sans-serif;color:var(--yel)}.facts span{font-size:14.5px;color:#e5d6ef}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .art{order:-1;max-width:460px;margin:0 auto}.facts{grid-template-columns:1fr}.facts div{border-left:0;border-top:1px solid rgba(255,255,255,.12)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .art{order:-1;width:100%;max-width:420px;margin:0 auto}.hero .art svg{display:block;width:100%;height:auto}.facts{grid-template-columns:1fr}.facts div{border-left:0;border-top:1px solid rgba(255,255,255,.12)}}
 </style>
+<main id="main">
 <section class="band hero" id="top">
 <div class="wrap">
 <div>
@@ -93,7 +97,8 @@ nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}nav a{text-decoration:
 <style>
 .menu{background:var(--deep);color:#fff}
 .menu .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:10px}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:6px 0 18px;position:sticky;top:64px;z-index:5;background:var(--deep)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:6px 0 18px;position:sticky;top:var(--hh,64px);z-index:5;background:var(--deep)}
+.cat{scroll-margin-top:calc(var(--hh,64px) + 80px)}
 .cats a{flex:none;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08)}.cats a:hover{background:var(--pur)}
 .cat{margin-top:28px}.cat>h3{font-size:28px;color:var(--yel)}.cat>p{margin:-4px 0 16px;color:#d8c6e4}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
@@ -239,7 +244,7 @@ form.f{background:#fff;color:#22082c;border-radius:22px;padding:22px;display:gri
 <div>
 <h2>Named after Mum</h2>
 <p>GeeBee's started in 2023, but the idea goes back to Chef Mayokun Alli at nine years old, when he first turned on a stove. The name honours his mother, Gee Bee, who raised him on food and family.</p>
-<p>His favourite dish on the menu is gizzard dodo. The Tee-Time Box, our most-ordered combo, is named after his little sister. Every weekend he cooks the Nigerian food he grew up on for people across Dublin and Kildare.</p>
+<p>His favourite dish on the menu is gizzard dodo. The Tee-Time Box, our popular combo, is named after his little sister. Every weekend he cooks the Nigerian food he grew up on for people across Dublin and Kildare.</p>
 <p class="sig">Bless your belly</p>
 </div>
 </div></section>
@@ -273,7 +278,7 @@ form.f{background:#fff;color:#22082c;border-radius:22px;padding:22px;display:gri
 footer{background:#14031c;color:#d8c6e4;font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
 footer img{width:72px;border-radius:14px}
-footer a{color:#fff}
+footer a{color:#fff;display:inline-block;padding:12px 6px}
 </style>
 <section class="band ct" id="contact"><div class="wrap">
 <div><h2>Get in touch</h2><p style="font-size:18px;margin:0 0 18px">Message any time. We reply within 24–48 hours, usually sooner.</p><a class="btn wa" href="https://wa.me/353899749444">Message us on WhatsApp</a></div>
@@ -285,6 +290,7 @@ footer a{color:#fff}
 <div>Delivering <span>Co. Dublin and Co. Kildare</span></div>
 </div>
 </div></section>
+</main>
 <footer class="band" style="padding-block:28px"><div class="wrap">
 <div style="display:flex;gap:14px;align-items:center"><img src="logo.png" alt="GeeBee's logo: geebees, Bless Your Belly, est. 2023"><div>© 2026 GeeBee's · Dublin, Ireland<br>Terms, privacy and cookie policies carry over from the live site.</div></div>
 <div><a href="#menu">Menu</a> · <a href="#catering">Catering</a> · <a href="#allergens">Allergens</a> · <a href="#contact">Contact</a></div>
@@ -368,8 +374,8 @@ case 'water':return `<svg viewBox="0 0 320 240" aria-hidden="true"><ellipse cx="
 }}
 
 const MENU=[
-{c:'Tee-Time Box',s:'box',d:'Our most-ordered combo, named after the chef\'s little sister. Build your own.',items:[
-{id:'box',n:'Tee-Time Box',p:20,a:'box',d:'One main and two sides in one box.',box:1,tags:['Bestseller']}]},
+{c:'Tee-Time Box',s:'box',d:'Our popular combo, named after the chef\'s little sister. Build your own.',items:[
+{id:'box',n:'Tee-Time Box',p:20,a:'box',d:'One main and two sides in one box.',box:1,tags:['Popular']}]},
 {c:'Rice',s:'rice',items:[
 {id:'jollof',n:'Jollof Rice',p:12,a:'jollof',d:'Long-grain rice slow-cooked in a smoky tomato and pepper base.',tags:['Signature']},
 {id:'fried',n:'Fried Rice',p:12,a:'fried',d:'Nigerian-style fried rice with mixed vegetables.'},
@@ -408,9 +414,13 @@ ${it.var?`<div class="opts"><label>Choose<select id="v-${it.id}">${it.var.map(v=
 const ITEMS={};MENU.forEach(m=>m.items.forEach(i=>ITEMS[i.id]=i));
 
 /* weekend + cut-off */
-function weekend(){const d=new Date();d.setHours(0,0,0,0);const day=d.getDay();let add=(6-day+7)%7;if(day===4||day===5)add+=7;if(day===6||day===0)add=day===6?7:6;const sat=new Date(d);sat.setDate(d.getDate()+add);const sun=new Date(sat);sun.setDate(sat.getDate()+1);return[sat,sun]}
+/* closed dates (placeholder: owner to confirm), as local YYYY-MM-DD */
+const CLOSED=['2026-12-25','2026-12-26','2027-01-01'];
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function weekend(){const d=new Date();d.setHours(0,0,0,0);const day=d.getDay();let add=(6-day+7)%7;if(day===4||day===5)add+=7;if(day===6||day===0)add=day===6?7:6;
+for(let w=0;w<6;w++){const sat=new Date(d);sat.setDate(d.getDate()+add+w*7);const sun=new Date(sat);sun.setDate(sat.getDate()+1);const open=[sat,sun].filter(x=>!CLOSED.includes(ymd(x)));if(open.length)return open}return[]}
 const fmt=d=>d.toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'short'});
-const [SAT,SUN]=weekend();
+const DAYS=weekend();
 $('cutoff').textContent='Order by Wednesday';
 
 /* delivery */
@@ -432,7 +442,7 @@ const Q=[['One of the best gizdodo I\'ve ever had.','Dec 2023',1],['The food was
 $('quotes').innerHTML=Q.map(q=>`<blockquote class="${q[2]?'big':''}"><p>“${q[0]}”</p><cite>Instagram customer · ${q[1]}</cite></blockquote>`).join('');
 
 /* cart */
-let cart=[],form={method:'delivery',area:'',day:'sat',pay:'Card',name:'',phone:'',notes:''},done=null;
+let cart=[],form={method:'delivery',area:'',day:0,pay:'Card',name:'',phone:'',notes:''},done=null;
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
 function addItem(id){const it=ITEMS[id];if(it.from){const w=$('cWhat');w.value=(w.value?w.value+', ':'')+it.n;location.hash='catering';$('cDate').focus();return}
 let opts='',price=it.p;
@@ -450,30 +460,38 @@ const f=delFee(),s=sub();
 $('drBody').innerHTML=cart.map((c,i)=>`<div class="line"><b>${esc(c.n)}</b><b>${eur(c.p*c.q)}</b>${c.o?`<small>${esc(c.o)}</small>`:''}<div class="qty"><button data-q="${i}" data-d="-1" aria-label="One less">−</button><span>${c.q}</span><button data-q="${i}" data-d="1" aria-label="One more">+</button></div></div>`).join('')+`
 <div class="seg" role="radiogroup" aria-label="Delivery or collection"><label><input type="radio" name="m" value="delivery" ${form.method==='delivery'?'checked':''}>Delivery</label><label><input type="radio" name="m" value="collect" ${form.method==='collect'?'checked':''}>Collection</label></div>
 ${form.method==='delivery'?`<label class="fl">Your area<select id="oArea">${areaOpts}</select></label>`:'<p style="margin:0;color:var(--mute)">Collection point is confirmed with your order.</p>'}
-<label class="fl">Day<select id="oDay"><option value="sat">${fmt(SAT)}</option><option value="sun">${fmt(SUN)}</option></select></label>
+<label class="fl">Day<select id="oDay">${DAYS.map((d,i)=>`<option value="${i}">${fmt(d)}</option>`).join('')}</select></label>
 <label class="fl">How you'll pay<select id="oPay"><option>Card</option><option>Revolut transfer</option><option>Cash</option></select></label>
 <div class="seg"><label class="fl" style="display:grid;border:0;min-height:0;justify-content:stretch">Name<input id="oName" autocomplete="name"></label><label class="fl" style="display:grid;border:0;min-height:0;justify-content:stretch">Phone<input id="oPhone" type="tel" autocomplete="tel"></label></div>
 <label class="fl">Allergies or notes<textarea id="oNotes" rows="2" placeholder="Tell us about any allergy"></textarea></label>
 <div class="tot"><div><span>Food</span><span>${eur(s)}</span></div><div><span>Delivery</span><span>${form.method==='collect'?'Free':f?(f[0]>1e8?'from ':'')+eur(f[1]):'Choose your area'}</span></div><div class="g"><span>Estimated total</span><span>${eur(s+(form.method==='delivery'&&f?f[1]:0))}</span></div></div>
 <p style="margin:0;font-size:13.5px;color:var(--mute)">Nothing is charged now. We confirm the final total and send payment details within 24–48 hours.</p>`;
-if($('oArea'))$('oArea').value=form.area;$('oDay').value=form.day;$('oPay').value=form.pay;$('oName').value=form.name;$('oPhone').value=form.phone;$('oNotes').value=form.notes;
+if(!DAYS[form.day])form.day=0;if($('oArea'))$('oArea').value=form.area;$('oDay').value=form.day;$('oPay').value=form.pay;$('oName').value=form.name;$('oPhone').value=form.phone;$('oNotes').value=form.notes;
 $('drFoot').innerHTML='<button class="btn" id="place">Send order request</button>'}
 $('drBody').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart[b.dataset.q];c.q+=+b.dataset.d;if(c.q<1)cart.splice(b.dataset.q,1);render();save()});
-$('drBody').addEventListener('change',e=>{const t=e.target;if(t.name==='m'){form.method=t.value;render()}if(t.id==='oArea'){form.area=t.value;render()}if(t.id==='oDay')form.day=t.value;if(t.id==='oPay')form.pay=t.value;save()});
+$('drBody').addEventListener('change',e=>{const t=e.target;if(t.name==='m'){form.method=t.value;render()}if(t.id==='oArea'){form.area=t.value;render()}if(t.id==='oDay')form.day=+t.value;if(t.id==='oPay')form.pay=t.value;save()});
 $('drBody').addEventListener('input',e=>{const t=e.target;if(t.id==='oName')form.name=t.value;if(t.id==='oPhone')form.phone=t.value;if(t.id==='oNotes')form.notes=t.value;save()});
 $('drFoot').addEventListener('click',e=>{
 if(e.target.id==='toMenu')close();
 if(e.target.id==='newOrder'){done=null;cart=[];render();save()}
 if(e.target.id==='place'){if(form.method==='delivery'&&form.area===''){toast('Choose your area for delivery');$('oArea').focus();return}if(!form.name.trim()||!form.phone.trim()){toast('Add your name and phone');(form.name.trim()?$('oPhone'):$('oName')).focus();return}
-const f=delFee();done=cart.map(c=>`${c.q} × ${c.n}${c.o?' ('+c.o+')':''}`).join('\n')+`\n${form.method==='delivery'?'Delivery to '+AREAS[form.area][0]:'Collection'}, ${fmt(form.day==='sat'?SAT:SUN)}\nPaying by ${form.pay}\nEstimated total ${eur(sub()+(f&&form.method==='delivery'?f[1]:0))}`;render();save()}});
-function open(){$('drawer').classList.add('open');document.body.style.overflow='hidden';$('cartClose').focus()}
-function close(){$('drawer').classList.remove('open');document.body.style.overflow=''}
+const f=delFee();done=cart.map(c=>`${c.q} × ${c.n}${c.o?' ('+c.o+')':''}`).join('\n')+`\n${form.method==='delivery'?'Delivery to '+AREAS[form.area][0]:'Collection'}, ${fmt(DAYS[form.day])}\nPaying by ${form.pay}\nEstimated total ${eur(sub()+(f&&form.method==='delivery'?f[1]:0))}`+(form.notes.trim()?`\nAllergies or notes: ${form.notes.trim()}`:'');render();save()}});
+const BEHIND=()=>[...document.body.children].filter(e=>e.id!=='drawer'&&e.id!=='toast'&&e.tagName!=='SCRIPT');
+function open(){$('drawer').classList.add('open');document.body.style.overflow='hidden';BEHIND().forEach(e=>e.inert=true);$('cartClose').focus()}
+function close(){if(!$('drawer').classList.contains('open'))return;$('drawer').classList.remove('open');document.body.style.overflow='';BEHIND().forEach(e=>e.inert=false);$('cartOpen').focus()}
 $('cartOpen').addEventListener('click',open);$('cartClose').addEventListener('click',close);$('shade').addEventListener('click',close);
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 
 /* catering form */
-$('catForm').addEventListener('submit',e=>{e.preventDefault();const d=$('cDate').value;let late='';if(d){const t=new Date();t.setHours(0,0,0,0);const ev=new Date(d+'T00:00');if((ev-t)/864e5<14)late=' Your date is under 14 days away, so a 25% late charge may apply.'}
-$('catMsg').innerHTML=`<div class="sent">Preview only: this enquiry was not sent. On the live site GeeBee's would reply within 24–48 hours.${late}</div>`;e.target.reset()});
+{const t=new Date();t.setDate(t.getDate()+1);$('cDate').min=ymd(t)}
+const lateNote=()=>{const d=$('cDate').value;if(!d)return'';const t=new Date();t.setHours(0,0,0,0);return(new Date(d+'T00:00')-t)/864e5<14?'This date is under 14 days away, so a 25% late charge may apply.':''};
+$('cDate').addEventListener('change',()=>{const l=lateNote();$('catMsg').innerHTML=l?`<div class="sent">${l}</div>`:''});
+$('catForm').addEventListener('submit',e=>{e.preventDefault();const l=lateNote();
+$('catMsg').innerHTML=`<div class="sent">Preview only: this enquiry was not sent. On the live site GeeBee's would reply within 24–48 hours.${l?' '+l:''}</div>`;e.target.reset()});
+
+/* sticky offsets follow the header's real height */
+const setHH=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');
+const hro=new ResizeObserver(setHH);hro.observe(document.querySelector('header'));
 
 /* keep state across republish */
 const FIELDS=['area','cDate','cGuests','cArea','cWhat','cName','cPhone','bx-main','bx-s1','bx-s2'];
