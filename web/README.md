@@ -1,16 +1,16 @@
-# GeeBee's v2 (React redesign)
+# GeeBee's site (React)
 
-This folder holds the redesigned site. It builds into `../v2/`, so the current preview keeps working at the main address and the new design is at `/v2/` beside it.
+This folder holds the site. It builds into the repo root, which GitHub Pages serves. The earlier static design was retired on 17 Dec 2026 and is still in the git history; `/v2/` now redirects to the main address.
 
 ## Content comes from build.py
 
-Menu, prices, delivery bands, areas, reviews, policies and the owner checklist are still edited in `../build.py`. Running it writes `src/content.json`, which v2 reads. Nothing about the business is typed into the React code.
+Menu, prices, delivery bands, areas, reviews, policies and the owner checklist are still edited in `../build.py`. Running it writes `src/content.json`, which the site reads, and then runs `npm run build` if dependencies are installed. Nothing about the business is typed into the React code.
 
 ```
 cd web
 npm install
-npm run content     # runs ../build.py, refreshes src/content.json
-npm run build       # client build, server build, then prerenders every page into ../v2
+npm run content     # runs ../build.py: refreshes src/content.json and builds
+npm run build       # client build, server build, then prerenders every page into the repo root
 npm run dev         # local dev server
 npm run typecheck
 ```

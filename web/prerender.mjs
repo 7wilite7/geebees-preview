@@ -1,24 +1,26 @@
 // Renders every page to static HTML with its own title, description, canonical and social tags,
-// then writes the finished site to ../v2 so it sits beside the current preview for comparison.
+// then writes the finished site to the repo root, which GitHub Pages serves.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(here, 'dist');
-const out = path.resolve(here, process.env.OUT_DIR || '../v2');
+const out = path.resolve(here, process.env.OUT_DIR || '..');
 const ssr = await import(pathToFileURL(path.join(here, 'dist-ssr', 'entry-server.js')).href);
 const { PAGES, FILES, TITLES, C, render } = ssr;
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
-const base = (process.env.SITE_URL || C.base + '/v2').replace(/\/$/, '');
+const base = (process.env.SITE_URL || C.base).replace(/\/$/, '');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-fs.rmSync(out, { recursive: true, force: true });
+// The output folder is the repo root, so only the files this build makes are cleared, never the folder itself.
+fs.mkdirSync(out, { recursive: true });
+fs.rmSync(path.join(out, 'assets'), { recursive: true, force: true });
 fs.cpSync(dist, out, { recursive: true });
 fs.rmSync(path.join(out, 'index.html'));
-// Owner photos live in the repo's photos/ folder; v2 needs its own copy because links are relative.
+// Owner photos live in the repo's photos/ folder. Copy them only when building somewhere else.
 const photos = path.resolve(here, '../photos');
-if (fs.existsSync(photos)) fs.cpSync(photos, path.join(out, 'photos'), { recursive: true });
+if (fs.existsSync(photos) && path.resolve(out, 'photos') !== photos) fs.cpSync(photos, path.join(out, 'photos'), { recursive: true });
 
 const ld = {
   '@context': 'https://schema.org', '@type': 'FoodEstablishment', name: "GeeBee's", servesCuisine: 'Nigerian',
