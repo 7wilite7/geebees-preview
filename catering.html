@@ -20,7 +20,7 @@
 <link rel="icon" href="logo.png">
 <link rel="preload" href="fonts/league-spartan-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/quicksand-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=039b0b6a">
+<link rel="stylesheet" href="styles.css?v=a26b44de">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,44 +32,63 @@
 </div></header>
 <main id="main">
 
-<section class="band ph1"><div class="wrap"><p class="crumb"><a href="./">Home</a> / Catering</p>
+<section class="band ph1 chero"><div class="wrap"><div><p class="crumb"><a href="./">Home</a> / Catering</p>
 <h1>Nigerian catering for your event, Dublin and Kildare</h1>
-<p class="lead">Trays of the same jollof, fried rice and gizzard dodo our weekend customers order, cooked fresh for your party, family gathering or work event.</p></div></section>
+<p class="lead">Trays of the same jollof, fried rice and gizzard dodo our weekend customers order, cooked fresh for your party, family gathering or work event.</p>
+<div class="cta" style="margin:20px 0 0"><a class="btn big" href="#enquire">Get a quote</a><a class="btn alt" href="https://wa.me/353899749444">Ask on WhatsApp</a></div></div>
+<div class="art"><div class="cpic" data-art="platter"></div></div></div></section>
+<section class="band"><div class="wrap"><h2>Party platters</h2><p style="margin:0;color:var(--mute)">Prices are a starting point. Your quote depends on guest numbers, the trays you choose and delivery.</p>
+<div class="pgrid"><article class="pc"><div class="pic" data-art="platter"><small>Illustration</small></div><div class="body">
+<h3>Jollof Rice Platter<span>from €50</span></h3><p>A full tray of jollof for your event.</p>
+<div class="al tbc">Serving size to be confirmed</div><div class="al tbc">Allergens not yet confirmed. Ask us before ordering.</div>
+<button class="add" type="button" data-plat="pj">Add to my enquiry</button></div></article><article class="pc"><div class="pic" data-art="platterf"><small>Illustration</small></div><div class="body">
+<h3>Fried Rice Platter<span>from €50</span></h3><p>A full tray of fried rice.</p>
+<div class="al tbc">Serving size to be confirmed</div><div class="al tbc">Allergens not yet confirmed. Ask us before ordering.</div>
+<button class="add" type="button" data-plat="pf">Add to my enquiry</button></div></article><article class="pc"><div class="pic" data-art="gizdodo"><small>Illustration</small></div><div class="body">
+<h3>Gizzard Dodo Platter<span>from €60</span></h3><p>Peppered gizzard and sweet plantain by the tray.</p>
+<div class="al tbc">Serving size to be confirmed</div><div class="al tbc">Allergens not yet confirmed. Ask us before ordering.</div>
+<button class="add" type="button" data-plat="pg">Add to my enquiry</button></div></article></div>
+<p class="note" style="margin-top:16px">Preview: platter serving sizes, allergens and photos are waiting for the chef to confirm.</p></div></section>
 <section class="band cat2" id="enquire"><div class="wrap">
-<div>
-<h2>Platters and terms</h2>
-<p style="margin:0">Parties, family gatherings and work events across Dublin and Kildare.</p>
-<div class="plat"><div>Jollof Rice Platter <span>from €50</span></div><div>Fried Rice Platter <span>from €50</span></div><div>Gizzard Dodo Platter <span>from €60</span></div></div>
+<div><h2>Book in three steps</h2>
+<ol class="flow"><li><b>Send your enquiry</b><span>Takes two minutes. Nothing is booked yet.</span></li><li><b>Get your quote</b><span>Within 24–48 hours, delivery included.</span></li><li><b>Pay a 50% deposit</b><span>Your date is confirmed. The balance is due 48 hours before.</span></li></ol>
 <div class="terms">
-<div><b>14 days</b><span>notice for catering. Later bookings may carry a 25% late charge.</span></div>
-<div><b>50% deposit</b><span>confirms your booking.</span></div>
+<div><b>14 days</b><span>notice for catering. Bookings made inside 14 days may carry a 25% late charge. We&#x27;ll tell you in your quote.</span></div>
+<div><b>50% deposit</b><span>confirms your date once you accept our quote.</span></div>
 <div><b>48 hours</b><span>before delivery, the balance is due.</span></div>
-<div><b>WhatsApp</b><span>+353 89 974 9444 or info@geebees.me</span></div>
+<div><b>Cancellation</b><span>Terms to be confirmed. Ask us before you pay a deposit.</span></div>
 </div>
-<p class="note" style="color:#f2e6fa;border-color:rgba(255,255,255,.35);margin-top:14px">Preview: platter serving sizes to be confirmed.</p>
+<p class="small" style="margin:14px 0 0;color:#ecdcf8">Prefer to talk? WhatsApp +353 89 974 9444 or email <a href="mailto:info@geebees.me">info@geebees.me</a>.</p>
 </div>
 <form class="f" id="catForm" novalidate>
-<h3 style="font-size:24px;margin:0">Catering enquiry</h3>
-<div class="two"><label>Event date<input type="date" id="cDate" required></label><label>Guests<input type="number" id="cGuests" min="5" inputmode="numeric" placeholder="e.g. 30" required></label></div>
-<label>Area<input id="cArea" placeholder="e.g. Naas, Co. Kildare" required></label>
-<label>What would you like?<textarea id="cWhat" rows="3" placeholder="Jollof platter, gizzard dodo, wings…"></textarea></label>
-<label>Your name<input id="cName" autocomplete="name" required></label>
+<h3 style="font-size:26px;margin:0">Catering enquiry</h3>
+<p class="fhint">Fields marked * are needed for a quote. We reply within 24–48 hours.</p>
+<fieldset><legend>Your event</legend>
+<div class="two"><label>Event type<select id="cType"><option value="">Choose…</option><option>Birthday</option><option>Wedding or engagement</option><option>Naming ceremony or christening</option><option>Family gathering</option><option>Work event</option><option>Church or community event</option><option>Other</option></select></label>
+<label>Number of guests *<input type="number" id="cGuests" min="1" step="1" inputmode="numeric" placeholder="e.g. 30" required></label></div>
+<div class="two"><label>Event date *<input type="date" id="cDate" required></label>
+<label>Preferred delivery time<input type="time" id="cTime" step="900"></label></div>
+<label>Delivery area or Eircode *<input id="cArea" placeholder="e.g. Naas, Co. Kildare" required autocomplete="address-level2"></label>
+<div id="cLate" aria-live="polite"></div>
+</fieldset>
+<fieldset><legend>Food</legend>
+<div class="cks"><label class="ck"><input type="checkbox" name="cPlat" value="pj" data-n="Jollof Rice Platter"><span>Jollof Rice Platter <em>from €50</em></span></label><label class="ck"><input type="checkbox" name="cPlat" value="pf" data-n="Fried Rice Platter"><span>Fried Rice Platter <em>from €50</em></span></label><label class="ck"><input type="checkbox" name="cPlat" value="pg" data-n="Gizzard Dodo Platter"><span>Gizzard Dodo Platter <em>from €60</em></span></label></div>
+<label>Anything else from the menu?<textarea id="cWhat" rows="2" placeholder="e.g. wings, plantain, stews"></textarea></label>
+<label>Allergies or dietary needs<textarea id="cAllergy" rows="2" placeholder="List every allergy among your guests"></textarea></label>
+</fieldset>
+<fieldset><legend>Your details</legend>
+<label>Your name *<input id="cName" autocomplete="name" required></label>
+<div class="two"><label>Phone<input type="tel" id="cPhone" autocomplete="tel" inputmode="tel" placeholder="08X XXX XXXX"></label>
+<label>Email<input type="email" id="cEmail" autocomplete="email" placeholder="you@example.com"></label></div>
+<p class="fhint" style="margin:-4px 0 0">Give a phone number or an email (or both) so we can send your quote.</p>
+<label>Anything else we should know?<textarea id="cNotes" rows="2" placeholder="Venue access, serving set-up, budget…"></textarea></label>
+</fieldset>
 <button class="btn pur" type="submit">Prepare my enquiry</button>
 <div id="catMsg" aria-live="polite"></div>
 </form>
 </div></section>
-
-<section class="band"><div class="wrap two-col">
-<div><h2>How catering works</h2>
-<div class="steps" style="grid-template-columns:1fr">
-<div class="step"><b>1</b><h3>Send an enquiry</h3><p>Date, guest numbers, area and what you'd like.</p></div>
-<div class="step"><b>2</b><h3>Get a quote</h3><p>We reply within 24–48 hours with a price, including delivery.</p></div>
-<div class="step"><b>3</b><h3>Pay the deposit</h3><p>50% confirms your date. The balance is due 48 hours before delivery.</p></div>
-<div class="step"><b>4</b><h3>Enjoy your event</h3><p>Your food is delivered on the date agreed.</p></div>
-</div></div>
-<div><h2>Questions</h2><details><summary>How much notice do you need?</summary><p>At least 14 days. We can sometimes take later bookings, but they may carry a 25% late charge.</p></details><details><summary>How do I book?</summary><p>Send an enquiry with your date, guest numbers and area. We reply within 24–48 hours with a quote. A 50% deposit confirms the booking and the balance is due 48 hours before delivery.</p></details><details><summary>Do you deliver to Kildare?</summary><p>Yes, across Co. Dublin and Co. Kildare. Delivery is charged by distance and included in your quote.</p></details><details><summary>Can you cater for allergies?</summary><p>Tell us about every allergy in your enquiry and we&#x27;ll confirm what&#x27;s safe before you book.</p></details><details><summary>Can I order more than one dish?</summary><p>Tell us everything you would like in your enquiry and we will put together a quote.</p></details></div>
-</div></section>
-<section class="band"><div class="wrap"><h2>What guests say</h2><div class="q"><blockquote class="big"><p>“Everyone loved the ayamase. The food was 10/10, no lie.”</p><cite>Instagram customer · Jul 2025</cite></blockquote><blockquote class=""><p>“I&#x27;m even sad I&#x27;m about to finish the soup.”</p><cite>Instagram customer · Nov 2024</cite></blockquote><blockquote class="big"><p>“I don&#x27;t usually say this about a lot of food businesses, but everyone needs to try this one!”</p><cite>Instagram customer · Jan 2026</cite></blockquote></div></div></section>
+<section class="band"><div class="wrap"><h2>Questions</h2><div class="faq"><details><summary>How much notice do you need?</summary><p>At least 14 days. We can sometimes take later bookings. Bookings made inside 14 days may carry a 25% late charge. We&#x27;ll tell you in your quote.</p></details><details><summary>How do I book?</summary><p>Send an enquiry with your date, guest numbers and area. We reply within 24–48 hours with a quote. A 50% deposit confirms the booking and the balance is due 48 hours before delivery.</p></details><details><summary>What if I need to cancel?</summary><p>Our cancellation and refund terms are being finalised. Ask us before paying your deposit and we&#x27;ll explain them.</p></details><details><summary>How many people does a platter feed?</summary><p>It depends on the platter and what else you&#x27;re serving. Tell us your guest numbers and we&#x27;ll recommend how many trays you need in your quote.</p></details><details><summary>Do you deliver to Kildare?</summary><p>Yes, across Co. Dublin and Co. Kildare. Delivery for catering is charged by distance and included in your quote.</p></details><details><summary>Can you cater for allergies?</summary><p>Tell us about every allergy in your enquiry and we&#x27;ll confirm what&#x27;s safe before you book.</p></details><details><summary>Can I order more than one dish?</summary><p>Yes. Tick every platter you&#x27;re interested in and add anything else from the menu in your enquiry, and we&#x27;ll put together one quote.</p></details></div></div></section>
+<section class="band dl"><div class="wrap"><h2>What guests say</h2><div class="q"><blockquote class="big"><p>“Everyone loved the ayamase. The food was 10/10, no lie.”</p><cite>Instagram customer · Jul 2025</cite></blockquote><blockquote class=""><p>“I&#x27;m even sad I&#x27;m about to finish the soup.”</p><cite>Instagram customer · Nov 2024</cite></blockquote><blockquote class="big"><p>“I don&#x27;t usually say this about a lot of food businesses, but everyone needs to try this one!”</p><cite>Instagram customer · Jan 2026</cite></blockquote></div></div></section>
 <section class="band ct" id="contact"><div class="wrap">
 <div><h2>Get in touch</h2><p class="lead" style="margin:0 0 18px">Message any time. We reply within 24–48 hours, usually sooner.</p><a class="btn wa" href="https://wa.me/353899749444">Message us on WhatsApp</a></div>
 <div class="ways">
@@ -81,7 +100,7 @@
 </div></div></section>
 </main>
 <footer class="band"><div class="wrap">
-<div style="display:flex;gap:14px;align-items:center"><img src="logo.png" alt="GeeBee's logo" width="72" height="72"><div>© 2026 GeeBee's · Home-cooked Nigerian food · Dublin and Kildare<br>Terms, privacy and cookie policies to carry over from the current site.</div></div>
+<div style="display:flex;gap:14px;align-items:center"><img src="logo.png" alt="GeeBee's logo" width="72" height="72"><div>© 2026 GeeBee's · Home-cooked Nigerian food · Dublin and Kildare<br><span class="tbc">Preview: terms, privacy and cookie policies and business details still to be supplied.</span></div></div>
 <div><a href="./#menu">Menu</a> · <a href="catering.html">Catering</a> · <a href="our-story.html">Our story</a> · <a href="kildare.html">Kildare</a> · <a href="./#allergens">Allergens</a></div>
 </div></footer>
 <div class="mbar" id="mbar"><button type="button" id="mbarBtn"><span>View your order</span><span id="mbarTot"></span></button></div>
@@ -91,7 +110,7 @@
 <div class="sc" id="drBody"></div><div class="ft" id="drFoot"></div></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="data.js?v=a81af2b3"></script>
-<script src="app.js?v=4c97ffe3"></script>
+<script src="data.js?v=141b0842"></script>
+<script src="app.js?v=26ff41bc"></script>
 </body>
 </html>
