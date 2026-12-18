@@ -16,6 +16,8 @@ export interface Content {
   startHere: [string, string][]; events: [string, string][]; eventTypes: string[]; faq: [string, string][]; lateText: string;
   cancellation: string | null; lateRule: string | null; business: Record<string, string | null>; policiesReviewed: boolean;
   policies: Record<'terms' | 'privacy' | 'cookies', { title: string; pageTitle: string; desc: string; body: string }>; photos: Record<string, string>;
+  /** [left, top, size, photo width, photo height] in pixels: a square crop for round thumbnails. */
+  photoCrops: Record<string, [number, number, number, number, number]>;
   analytics: { goatcounter: string | null }; missing: string[];
 }
 

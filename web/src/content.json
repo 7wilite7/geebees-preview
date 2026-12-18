@@ -737,6 +737,22 @@
   "ayamase": "photos/ayamase.webp",
   "stew": "photos/stew.webp"
  },
+ "photoCrops": {
+  "jollof": [
+   47,
+   55,
+   490,
+   800,
+   600
+  ],
+  "fried": [
+   18,
+   100,
+   500,
+   800,
+   600
+  ]
+ },
  "analytics": {
   "goatcounter": null
  },

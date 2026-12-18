@@ -96,7 +96,17 @@ export function Doodle({ kind, className, style }: { kind: 'chilli' | 'plantain'
 }
 
 /** Dish illustration, or the real photo once one is supplied. */
-export function DishArt({ a, photo, alt, className }: { a: string; photo?: string | null; alt?: string; className?: string }) {
+export function DishArt({ a, photo, alt, className, crop }: { a: string; photo?: string | null; alt?: string; className?: string; crop?: [number, number, number, number, number] }) {
+  if (photo && crop) {
+    // Show just the square [left, top, size] of the photo, scaled to fill the box, so the plate sits in the middle.
+    const [x, y, s, w, h] = crop;
+    return (
+      <div className={cn('relative size-full overflow-hidden', className)}>
+        <img src={photo} alt={alt ?? ''} loading="lazy" decoding="async" className="absolute max-w-none"
+          style={{ width: `${(w / s) * 100}%`, height: `${(h / s) * 100}%`, left: `${(-x / s) * 100}%`, top: `${(-y / s) * 100}%` }} />
+      </div>
+    );
+  }
   if (photo) return <img src={photo} alt={alt ?? ''} loading="lazy" decoding="async" className={cn('size-full object-cover', className)} />;
   return <div className={cn('[&>svg]:size-full', className)} aria-hidden dangerouslySetInnerHTML={{ __html: art(a) }} />;
 }

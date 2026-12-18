@@ -36,7 +36,7 @@ function Row({ it }: { it: Item }) {
   return (
     <li className="group grid grid-cols-[auto_1fr] gap-4 border-b border-dashed border-white/20 py-5 sm:grid-cols-[auto_1fr_auto] sm:items-center">
       <div className={cn('size-[76px] shrink-0 overflow-hidden rounded-full bg-white/8 ring-2 ring-white/10 transition group-hover:ring-yellow sm:size-[88px]', isDrink && 'bg-transparent')}>
-        <DishArt a={it.a} photo={photo(it.id)} alt={it.n} className={photo(it.id) ? '' : 'scale-[1.35] [&>svg]:translate-y-[4%]'} />
+        <DishArt a={it.a} photo={photo(it.id)} alt={it.n} crop={C.photoCrops[it.id]} className={photo(it.id) ? '' : 'scale-[1.35] [&>svg]:translate-y-[4%]'} />
       </div>
       <div className="min-w-0">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">

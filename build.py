@@ -93,6 +93,14 @@ START_HERE = [("jollof", "Our most popular dish"),
               ("ayamase", "“Everyone loved the ayamase” · customer, Jul 2025"),
               ("gizdodo", "Most popular, and Chef Mayokun's own favourite")]
 
+# Square crops for the round menu thumbnails, as [left, top, size] in pixels of the photo, for photos where the
+# plate isn't in the middle. Photos not listed are cropped from the centre.
+PHOTO_CROPS = {"jollof": [47, 55, 490], "fried": [18, 100, 500]}
+def photo_crop(key, box):
+    """The crop plus the photo's own width and height, which the site needs to scale it."""
+    from PIL import Image
+    return box + list(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), photo(key))).size)
+
 # Real photographs. Drop files into photos/ named after the dish id (e.g. photos/jollof.jpg)
 # or photos/hero.jpg, photos/chef.jpg, photos/chef-cooking.jpg. See PHOTOS.md.
 def optimise_photos(max_side=1600, quality=80):
@@ -193,6 +201,7 @@ SITE = {
     "lateRule": LATE_CHARGE_RULE, "business": BUSINESS, "policiesReviewed": POLICIES_REVIEWED,
     "policies": {k: {"title": v[0], "pageTitle": v[1], "desc": v[2], "body": v[3]} for k, v in LEGAL.items()},
     "photos": {k: photo(k) for k in list(ITEMS) + ["hero", "chef", "chef-cooking", "catering"] if photo(k)},
+    "photoCrops": {k: photo_crop(k, v) for k, v in PHOTO_CROPS.items() if photo(k)},
     "analytics": ANALYTICS, "missing": missing,
 }
 os.makedirs(os.path.join(HERE, "web", "src"), exist_ok=True)
