@@ -44,8 +44,9 @@ Apply these to the live React site. Anything marked TBC stays a placeholder.
 - Still missing (keep illustrations/placeholders): Efo Riro, White Rice, wings, gizzard dodo, plantain, corn, coleslaw, Tee-Time Box, a platter, Chef Mayokun.
 
 ## Legal
-- Reuse the current site's Terms, Privacy and Cookie text unchanged: handoff/legal.json (dated 7 Nov 2024, contact support@geebees.me).
-- Note for the owner: the old Terms allow refunds before dispatch, while his newer order info says no refunds. Ask him which wins; don't change the text yourself.
+- Use the Terms, Privacy and Cookie text in handoff/legal.json word for word (contact support@geebees.me).
+- Refund policy confirmed by the owner: NO REFUNDS. Terms section 5 has been updated in legal.json ("No Refunds" replaces "Refunds Before Dispatch"; Terms dated 18 Dec 2026). Privacy and Cookie text unchanged (7 Nov 2024).
+- Anywhere the site mentions refunds or cancellations, say: no refunds; orders can't be cancelled once confirmed; if something is wrong with the food, contact us.
 
 ## Still TBC
 - Allergens for each dish (legal requirement before launch).
