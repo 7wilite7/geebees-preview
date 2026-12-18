@@ -23,7 +23,7 @@ function daysAway(d: string) {
   return Math.round((new Date(d + 'T00:00').getTime() - n.getTime()) / 864e5);
 }
 const lateNote = (a: number | null) => a !== null && a >= 0 && a < 14
-  ? `Your date is ${a} day${a === 1 ? '' : 's'} away, under our 14 days' notice. We'll tell you in your quote whether we can take it and if the 25% late charge applies.` : '';
+  ? `Your date is ${a} day${a === 1 ? '' : 's'} away, under our 14 days' notice. We'll tell you if we can take it. If we can, a 25% late charge applies to the whole bill.` : '';
 
 function EnquiryForm({ plats, setPlats }: { plats: string[]; setPlats: (f: (p: string[]) => string[]) => void }) {
   const { toast } = useCart();
@@ -182,7 +182,7 @@ export function CateringPage() {
               </AnimatedContent>
             ))}
           </div>
-          {C.preview && <p className="mt-6 text-[13.5px] text-muted">Preview: platter serving sizes, allergens and photos are waiting for the chef to confirm.</p>}
+          {C.preview && <p className="mt-6 text-[13.5px] text-muted">Preview: platter allergens and photos are waiting for the chef to confirm.</p>}
         </div>
       </section>
 
@@ -196,7 +196,6 @@ export function CateringPage() {
                 <li key={t} className="rounded-2xl border-2 border-white/15 p-5"><b className="font-display text-[21px] uppercase">{t}</b><p className="mt-1 text-white/75">{d}</p></li>
               ))}
             </ul>
-            {C.preview && <p className="mt-4 text-[13px] text-white/60">Preview: taken from GeeBee's Instagram. Owner to confirm names, dates and that each event is happy to be named.</p>}
           </div>
           <div>
             <h2 className="poster text-[clamp(40px,6vw,76px)] text-yellow">Book in three steps</h2>
@@ -209,7 +208,7 @@ export function CateringPage() {
               <div><dt className="inline font-bold text-yellow">14 days' notice. </dt><dd className="inline">{C.lateText}</dd></div>
               <div><dt className="inline font-bold text-yellow">50% deposit </dt><dd className="inline">confirms your date once you accept our quote.</dd></div>
               <div><dt className="inline font-bold text-yellow">48 hours before </dt><dd className="inline">your event, the balance is due.</dd></div>
-              <div><dt className="inline font-bold text-yellow">€50 minimum. </dt><dd className="inline">Portions and price are set for your event.</dd></div>
+              <div><dt className="inline font-bold text-yellow">Minimum order. </dt><dd className="inline">The platter's listed price: €50 for Jollof or Fried Rice, €60 for Gizzard Dodo. Portions and price are set for your event.</dd></div>
               <div><dt className="inline font-bold text-yellow">Cancellation. </dt><dd className="inline">{C.cancellation ?? <span className="tbc">Terms to be confirmed. Ask us before you pay a deposit.</span>}</dd></div>
             </dl>
           </div>

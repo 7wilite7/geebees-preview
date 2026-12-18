@@ -71,11 +71,12 @@ SERVES = {k: "Portions set for your event" for k in ("pj", "pf", "pg")}
 
 # Catering terms the owner still has to confirm (shown as "to be confirmed" in the preview).
 CATERING_CANCELLATION = "We don't offer refunds, and bookings can't be cancelled once confirmed. If something is wrong with the food, contact us."
-LATE_CHARGE_RULE = None        # Owner: later bookings "may carry" 25%. Still open: when it applies, and on what total.
+LATE_CHARGE_RULE = "Bookings made less than 14 days before your event carry a 25% late charge on the whole bill."   # owner, 18 Dec 2026
 
 # Policy pages: a URL or page path for each, once the owner supplies the text.
 POLICIES = {"Terms": "terms.html", "Privacy": "privacy.html", "Cookies": "cookies.html"}
-# policies/legal.json holds the owner's Terms, Privacy and Cookie text, used word for word (supplied 18 Dec 2026).
+# policies/legal.json holds the Terms, Privacy and Cookie text. It started as the owner's text (handoff, 18 Dec 2026) and was
+# corrected the same day to match how this site works and to add what GDPR and consumer law expect. The owner should sign it off.
 POLICIES_REVIEWED = True
 NEWSLETTER = "https://eepurl.com/i3Ja6A"   # Mailchimp sign-up linked from the current geebees.me
 # Re-turn deposit per drink. The old geebees.me charged 15c, but the Instagram menu (which takes
@@ -166,7 +167,7 @@ late_txt = LATE_CHARGE_RULE or "Bookings made inside 14 days may carry a 25% lat
 FAQ = [("How much notice do you need?", "At least 14 days. We can sometimes take later bookings. " + late_txt),
        ("How do I book?", "Send an enquiry with your date, guest numbers and area. We reply within 24 hours with a quote. A 50% deposit confirms the booking and the balance is due 48 hours before delivery."),
        ("What if I need to cancel?", CATERING_CANCELLATION or "Our cancellation and refund terms are being finalised. Ask us before paying your deposit and we'll explain them."),
-       ("How many people does a platter feed?", "We set portions and price for each event, with a €50 minimum. Tell us your guest numbers and what else you're serving, and we'll recommend how many trays you need in your quote."),
+       ("How many people does a platter feed?", "We set portions and price for each event. The minimum order is the platter's listed price: €50 for Jollof or Fried Rice, €60 for Gizzard Dodo. Tell us your guest numbers and what else you're serving, and we'll recommend how many trays you need in your quote."),
        ("What kind of events do you cater?", "All kinds, from birthdays and family gatherings to bridal showers. Tell us about yours in the enquiry."),
        ("Do you deliver to Kildare?", "Yes, across Co. Dublin and Co. Kildare. Delivery for catering is charged by distance and included in your quote."),
        ("Can you cater for allergies?", "Tell us about every allergy in your enquiry and we'll confirm what's safe before you book."),

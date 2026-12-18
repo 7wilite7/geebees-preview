@@ -59,13 +59,13 @@ Owner's answers of 18 Dec 2026 (branch `owner-answers`, handoff/OWNER-ANSWERS.md
 - [x] **Update the carried-over Terms, Privacy and Cookies** (in `policies/`) for the points above, then set `POLICIES_REVIEWED = True`.
 - [ ] **Business name and a geographic address** for the footer → `BUSINESS`.
 - [x] **Catering cancellation and refund terms** → `CATERING_CANCELLATION`.
-- [ ] **The exact 25% late-booking rule**: does it apply to every booking inside 14 days, or only some? On the food total or the whole bill? → `LATE_CHARGE_RULE`.
+- [x] **The exact 25% late-booking rule** (applies to bookings made less than 14 days ahead, on the whole bill): does it apply to every booking inside 14 days, or only some? On the food total or the whole bill? → `LATE_CHARGE_RULE`.
 
 ### Menu
 - [x] Check every drafted dish description, and the "Signature", "Hot" and "Spicy" tags.
 - [x] Platter sizes: prices say "from €50/€60" and a 2024 post teased "XL platters". What sizes exist, and what does each cost?
 - [ ] Wings: are they always served with the tomato, onion and cucumber shown in the photos? If so, the description can say so.
-- [ ] Is the Mcino water partnership (Jan 2024) still running? It is not on the site.
+- [x] Is the Mcino water partnership (Jan 2024) still running? No (owner, 18 Dec 2026).
 - [x] Platter serving estimates (e.g. "Serves 10–12") → `SERVES`.
 - [x] Bestsellers: the "Start here" picks (Jollof, Ayamase, Gizzard Dodo) are based on what the site already says. Swap them for real top sellers if the order numbers say otherwise → `START_HERE`.
 - [x] Holiday and closed dates → `CLOSED`.
@@ -73,7 +73,7 @@ Owner's answers of 18 Dec 2026 (branch `owner-answers`, handoff/OWNER-ANSWERS.md
 ### Delivery
 - [x] **Kitchen location** (area or Eircode routing key) → set `KITCHEN` to its coordinates and `KITCHEN_CONFIRMED = True`. Until then, every fee is an estimate from Dublin city centre, and the site says so.
 - [x] Review the bands once the real origin is in. From city centre, every Kildare town lands in the top "from €15" band, so the Kildare page shows the same open-ended fee for the whole county.
-- [ ] Decide on a minimum order or a larger-order delivery rule. Today one fee covers any size of weekend order.
+- [x] Minimum order: for catering, the platter's listed price (€50, or €60 for Gizzard Dodo). No minimum is set for weekend orders.
 - [x] Distances are straight-line × 1.3, a rough guide to road distance. Confirm you're happy to quote from that, or give fixed fees per area.
 
 ### Photos
