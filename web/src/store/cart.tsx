@@ -29,9 +29,11 @@ function reconcile(saved: Line[]): Line[] {
     if (!it || it.cat === 'platters') return [];
     let p = it.p;
     if (it.var) {
-      const v = it.var.find((x) => x[0] === l.o);
+      // A line saved before this dish had options gets its first option (e.g. "On its own").
+      const v = it.var.find((x) => x[0] === l.o) ?? (l.o === '' ? it.var[0] : undefined);
       if (!v) return [];
       p = v[1];
+      l = { ...l, o: v[0], key: `${l.id}|${v[0]}` };
     }
     return [{ ...l, n: it.n, p, q: Math.max(1, Math.min(99, Math.round(l.q) || 1)) }];
   });
@@ -89,6 +91,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const subtotal = lines.reduce((a, l) => a + l.p * l.q, 0) + C.deposit * lines.filter((l) => ITEMS[l.id]?.cat === 'drinks').reduce((a, l) => a + l.q, 0);
     const bi = form.area === '' ? -1 : band(areaKm(+form.area));
     const fee = form.method === 'collect' ? 0 : bi < 0 ? null : C.bands[bi][1];
+    const agreed = form.method === 'delivery' && bi >= 0 && C.bands[bi][1] === null;
     const feeLabel = form.method === 'collect' ? 'Free' : bi < 0 ? 'Choose your area' : feeTxt(bi);
     const total = subtotal + (fee ?? 0);
     const message = () => {
@@ -96,9 +99,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return [
         `Hi GeeBee's, I'd like to order for ${day ? fmtLong(day) : 'the weekend'}:`, '',
         ...lines.map((l) => `${l.q} × ${l.n}${l.o ? ` (${l.o})` : ''} – ${eur(l.p * l.q)}`), '',
-        form.method === 'delivery' ? `Delivery to ${C.areas[+form.area]?.[0]} (estimated fee ${feeLabel})` : 'Collection',
+        form.method === 'delivery' ? `Delivery to ${C.areas[+form.area]?.[0]} (${agreed ? 'over 20 km, fee to agree with you' : `estimated fee ${feeLabel}`})` : 'Collection',
         `Paying by ${form.pay}`,
-        `Estimated total ${eur(total)}`,
+        agreed ? `Estimated total ${eur(total)} plus delivery` : `Estimated total ${eur(total)}`,
         ...(form.notes.trim() ? [`Allergies or notes: ${form.notes.trim()}`] : []), '',
         `Name: ${form.name.trim()}`
       ].join('\n');

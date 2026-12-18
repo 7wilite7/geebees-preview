@@ -12,7 +12,7 @@ export function Footer({ page }: { page: Page }) {
         <div>
           <p className="kicker text-yellow">Get in touch</p>
           <h2 className="poster mt-3 text-[clamp(44px,7vw,92px)]">Hungry?<br />Message us.</h2>
-          <p className="mt-5 max-w-[46ch] text-white/80">Message any time. We reply within 24–48 hours, usually sooner.</p>
+          <p className="mt-5 max-w-[46ch] text-white/80">Message any time. We reply within 24 hours.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild variant="wa" size="lg"><a href={waLink()} target="_blank" rel="noopener"><MessageCircle />WhatsApp us</a></Button>
             <Button asChild variant="ghost" size="lg" className="text-white"><a href={`mailto:${C.email}`}><Mail />Email</a></Button>
@@ -55,8 +55,8 @@ export function Footer({ page }: { page: Page }) {
             <a href={href('cookies')} className="hover:text-yellow">Cookies</a>
           </nav>
         </div>
-        {C.preview && (!C.policiesReviewed || !C.business.legal_name) && (
-          <p className="wrap pb-5 text-[13px] text-white/85">Preview: business name and address and updated policies still to come from the owner.</p>
+        {C.preview && !C.business.legal_name && (
+          <p className="wrap pb-5 text-[13px] text-white/85">Preview: business name and address still to come from the owner.</p>
         )}
       </div>
     </footer>

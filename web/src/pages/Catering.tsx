@@ -135,7 +135,7 @@ export function CateringPage() {
     toast(`${PLATTERS.find((p) => p.id === id)!.n} added to your enquiry`);
     scrollToId('enquire');
   };
-  const steps: [string, string][] = [['Send your enquiry', 'Takes two minutes. Nothing is booked yet.'], ['Get your quote', 'Within 24–48 hours, delivery included.'], ['Pay a 50% deposit', 'Your date is confirmed. The balance is due 48 hours before.']];
+  const steps: [string, string][] = [['Send your enquiry', 'Takes two minutes. Nothing is booked yet.'], ['Get your quote', 'Within 24 hours, delivery included.'], ['Pay a 50% deposit', 'Your date is confirmed. The balance is due 48 hours before.']];
 
   return (
     <>
@@ -173,7 +173,7 @@ export function CateringPage() {
                   <h3 className="mt-5 font-display text-[26px] font-extrabold uppercase leading-tight">{p.n}</h3>
                   <p className="poster mt-1 text-[30px] text-purple dark:text-yellow">from {eur(p.p)}</p>
                   <p className="mt-2 text-muted">{p.d}</p>
-                  <p className="mt-3 text-[14px]">{C.serves[p.id] ? <b>Serves {C.serves[p.id]}</b> : <span className="tbc">Serving size to be confirmed</span>}</p>
+                  <p className="mt-3 text-[14px]">{C.serves[p.id] ? <b>{C.serves[p.id]}</b> : <span className="tbc">Serving size to be confirmed</span>}</p>
                   <p className="text-[14px]">{C.dishAllergens[p.id] ? `Contains: ${C.dishAllergens[p.id]!.join(', ')}` : <span className="tbc">Allergens not yet confirmed</span>}</p>
                   <Button variant={plats.includes(p.id) ? 'soft' : 'purple'} className="mt-5" data-plat={p.id} onClick={() => addPlat(p.id)}>
                     {plats.includes(p.id) ? <><Check />In your enquiry</> : <><Plus />Add to my enquiry</>}
@@ -208,7 +208,8 @@ export function CateringPage() {
             <dl className="on-dark mt-8 grid gap-2 rounded-2xl bg-white/8 p-5 text-[15px]">
               <div><dt className="inline font-bold text-yellow">14 days' notice. </dt><dd className="inline">{C.lateText}</dd></div>
               <div><dt className="inline font-bold text-yellow">50% deposit </dt><dd className="inline">confirms your date once you accept our quote.</dd></div>
-              <div><dt className="inline font-bold text-yellow">48 hours before </dt><dd className="inline">delivery, the balance is due.</dd></div>
+              <div><dt className="inline font-bold text-yellow">48 hours before </dt><dd className="inline">your event, the balance is due.</dd></div>
+              <div><dt className="inline font-bold text-yellow">€50 minimum. </dt><dd className="inline">Portions and price are set for your event.</dd></div>
               <div><dt className="inline font-bold text-yellow">Cancellation. </dt><dd className="inline">{C.cancellation ?? <span className="tbc">Terms to be confirmed. Ask us before you pay a deposit.</span>}</dd></div>
             </dl>
           </div>
@@ -219,7 +220,7 @@ export function CateringPage() {
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <h2 id="qh" className="poster text-[clamp(44px,7vw,88px)]">Catering enquiry</h2>
-            <p className="mt-4 text-muted">Fields marked * are needed for a quote. We reply within 24–48 hours.</p>
+            <p className="mt-4 text-muted">Fields marked * are needed for a quote. We reply within 24 hours.</p>
             <p className="mt-4 text-muted">Prefer to talk? WhatsApp <a className="font-bold underline" href={waLink()} target="_blank" rel="noopener">{C.phoneShow}</a> or email <a className="font-bold underline" href={`mailto:${C.email}`}>{C.email}</a>.</p>
           </div>
           <EnquiryForm plats={plats} setPlats={setPlats} />

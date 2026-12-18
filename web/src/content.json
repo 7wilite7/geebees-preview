@@ -8,10 +8,10 @@
  "tiktok": "https://www.tiktok.com/@geebees__",
  "newsletter": "https://eepurl.com/i3Ja6A",
  "kitchen": [
-  53.3473,
-  -6.2591
+  53.34,
+  -6.539
  ],
- "kitchenConfirmed": false,
+ "kitchenConfirmed": true,
  "closed": [
   "2026-12-25",
   "2026-12-26",
@@ -44,7 +44,7 @@
   ],
   [
    1000000000.0,
-   15
+   null
   ]
  ],
  "bandLabels": [
@@ -231,7 +231,7 @@
   {
    "c": "Tee-Time Box",
    "s": "box",
-   "d": "Our popular combo, named after the chef's little sister. Build your own.",
+   "d": "Our combo, named after the chef's little sister. Build your own.",
    "items": [
     {
      "id": "box",
@@ -239,10 +239,7 @@
      "p": 20,
      "a": "box",
      "d": "One main and two sides in one box.",
-     "box": true,
-     "tags": [
-      "Popular"
-     ]
+     "box": true
     }
    ]
   },
@@ -253,19 +250,47 @@
     {
      "id": "jollof",
      "n": "Jollof Rice",
-     "p": 12,
+     "p": 10,
      "a": "jollof",
-     "d": "Long-grain rice slow-cooked in a smoky tomato and pepper base.",
+     "d": "Long-grain rice slow-cooked in a smoky tomato and pepper base. Add chicken or beef for €2.",
+     "var": [
+      [
+       "On its own",
+       10
+      ],
+      [
+       "With chicken",
+       12
+      ],
+      [
+       "With beef",
+       12
+      ]
+     ],
      "tags": [
-      "Signature"
+      "Most popular"
      ]
     },
     {
      "id": "fried",
      "n": "Fried Rice",
-     "p": 12,
+     "p": 10,
      "a": "fried",
-     "d": "Nigerian-style fried rice with mixed vegetables."
+     "d": "Nigerian-style fried rice with mixed vegetables. Add chicken or beef for €2.",
+     "var": [
+      [
+       "On its own",
+       10
+      ],
+      [
+       "With chicken",
+       12
+      ],
+      [
+       "With beef",
+       12
+      ]
+     ]
     },
     {
      "id": "white",
@@ -279,38 +304,77 @@
   {
    "c": "Stews",
    "s": "stews",
-   "d": "Add White Rice (€3) if you want something to go with your stew.",
+   "d": "Stews come without meat: add chicken or beef for €2 (Ayamase already has meat and egg). Add White Rice (€3) if you want something to go with your stew.",
    "items": [
     {
      "id": "egusi",
      "n": "Egusi",
      "p": 12,
      "a": "egusi",
-     "d": "Ground melon seed soup with leafy greens."
+     "d": "Ground melon seed soup with leafy greens.",
+     "var": [
+      [
+       "On its own",
+       12
+      ],
+      [
+       "With chicken",
+       14
+      ],
+      [
+       "With beef",
+       14
+      ]
+     ]
     },
     {
      "id": "efo",
      "n": "Efo Riro",
      "p": 12,
      "a": "efo",
-     "d": "Rich Yoruba spinach stew cooked down with peppers."
+     "d": "Rich Yoruba spinach stew cooked down with peppers.",
+     "var": [
+      [
+       "On its own",
+       12
+      ],
+      [
+       "With chicken",
+       14
+      ],
+      [
+       "With beef",
+       14
+      ]
+     ]
     },
     {
      "id": "ayamase",
      "n": "Ayamase",
      "p": 12,
      "a": "ayamase",
-     "d": "Green pepper \"designer stew\". A party favourite.",
-     "tags": [
-      "Hot"
-     ]
+     "d": "Green pepper \"designer stew\" with meat and boiled egg. A party favourite."
     },
     {
      "id": "stew",
      "n": "Red Stew",
      "p": 10,
      "a": "stew",
-     "d": "Classic Nigerian tomato and pepper stew."
+     "d": "Classic Nigerian tomato and pepper stew.",
+     "var": [
+      [
+       "On its own",
+       10
+      ],
+      [
+       "With chicken",
+       12
+      ],
+      [
+       "With beef",
+       12
+      ]
+     ]
     }
    ]
   },
@@ -333,9 +397,6 @@
        "5 wings",
        8
       ]
-     ],
-     "tags": [
-      "Spicy"
      ]
     },
     {
@@ -345,7 +406,7 @@
      "a": "gizdodo",
      "d": "Peppered gizzard tossed with sweet fried plantain. The chef's own favourite.",
      "tags": [
-      "Chef's pick"
+      "Most popular"
      ]
     },
     {
@@ -565,14 +626,14 @@
   "pg": null
  },
  "serves": {
-  "pj": null,
-  "pf": null,
-  "pg": null
+  "pj": "Portions set for your event",
+  "pf": "Portions set for your event",
+  "pg": "Portions set for your event"
  },
  "startHere": [
   [
    "jollof",
-   "Our signature dish"
+   "Our most popular dish"
   ],
   [
    "ayamase",
@@ -580,7 +641,7 @@
   ],
   [
    "gizdodo",
-   "Chef Mayokun's own favourite"
+   "Most popular, and Chef Mayokun's own favourite"
   ]
  ],
  "events": [
@@ -599,6 +660,7 @@
  ],
  "eventTypes": [
   "Birthday",
+  "Bridal shower",
   "Wedding or engagement",
   "Naming ceremony or christening",
   "Family gathering",
@@ -613,15 +675,19 @@
   ],
   [
    "How do I book?",
-   "Send an enquiry with your date, guest numbers and area. We reply within 24–48 hours with a quote. A 50% deposit confirms the booking and the balance is due 48 hours before delivery."
+   "Send an enquiry with your date, guest numbers and area. We reply within 24 hours with a quote. A 50% deposit confirms the booking and the balance is due 48 hours before delivery."
   ],
   [
    "What if I need to cancel?",
-   "Our cancellation and refund terms are being finalised. Ask us before paying your deposit and we'll explain them."
+   "We don't offer refunds, and bookings can't be cancelled once confirmed. If something is wrong with the food, contact us."
   ],
   [
    "How many people does a platter feed?",
-   "It depends on the platter and what else you're serving. Tell us your guest numbers and we'll recommend how many trays you need in your quote."
+   "We set portions and price for each event, with a €50 minimum. Tell us your guest numbers and what else you're serving, and we'll recommend how many trays you need in your quote."
+  ],
+  [
+   "What kind of events do you cater?",
+   "All kinds, from birthdays and family gatherings to bridal showers. Tell us about yours in the enquiry."
   ],
   [
    "Do you deliver to Kildare?",
@@ -637,100 +703,44 @@
   ]
  ],
  "lateText": "Bookings made inside 14 days may carry a 25% late charge. We'll tell you in your quote.",
- "cancellation": null,
+ "cancellation": "We don't offer refunds, and bookings can't be cancelled once confirmed. If something is wrong with the food, contact us.",
  "lateRule": null,
  "business": {
   "legal_name": null,
   "address": null
  },
- "policiesReviewed": false,
+ "policiesReviewed": true,
  "policies": {
-  "terms": {
-   "title": "Terms of Service",
-   "blocks": [
-    "## 1. Introduction",
-    "Welcome to the GeeBee's website. By accessing and using our site, you agree to comply with the following terms and conditions. Please review these terms carefully, as they outline your rights and obligations when using our services.",
-    "## 2. Use of Website",
-    "This website is provided for personal, non-commercial use only. You agree to use this site in compliance with all applicable laws and regulations.",
-    "## 3. Intellectual Property",
-    "All content on this website, including text, graphics, images, and logos, is the property of GeeBee's or its content suppliers. Unauthorized use or reproduction of any content on this site is strictly prohibited.",
-    "## 4. Orders",
-    "All orders placed on this website are subject to availability and acceptance by GeeBee's. We reserve the right to refuse or cancel orders at any time. In the event of an error in the order process, we will contact you to address the issue.",
-    "## 5. Order Dispatch, Returns, and Refunds",
-    "No Returns After Dispatch: Once a food order has been dispatched, it cannot be returned. We do not accept returns on any food items after dispatch for health and safety reasons.",
-    "Refunds Before Dispatch: If you wish to cancel your order, please contact us immediately. Refunds may only be issued if the food has not yet been dispatched. Once the food is on its way, cancellation and refunds are no longer possible.",
-    "Order Issues: If there is an issue with your order, such as receiving the wrong items, please reach out to us as soon as possible so we can assist in resolving the matter.",
-    "## 6. Limitation of Liability",
-    "GeeBee's will not be liable for any indirect, incidental, or consequential damages arising from the use of our website or services, including but not limited to delays, inaccuracies, errors, or omissions in the content provided.",
-    "## 7. Changes to Terms and Conditions",
-    "We reserve the right to modify these terms and conditions at any time. Any changes will be posted on this page, and your continued use of the website after changes are posted will constitute acceptance of the modified terms.",
-    "## 8. Contact Us",
-    "If you have any questions or concerns about these terms and conditions, please contact us at support@geebees.me .",
-    "Last updated: 7th November 2024"
-   ]
-  },
   "privacy": {
    "title": "Privacy Policy",
-   "blocks": [
-    "Your privacy is important to us. This Privacy Policy explains how GeeBee's collects, uses, discloses, and safeguards your information when you visit our website, www.geebees.me . Please read this policy carefully to understand our views and practices regarding your personal information.",
-    "## 1. Information We Collect",
-    "## Personal Data",
-    "When you interact with our website, we may collect personal information that you voluntarily provide to us, such as your name, email address, phone number, and any other information you submit via contact forms or order forms.",
-    "## Automatically Collected Data",
-    "We may also collect certain information automatically, including your IP address, browser type, operating system, and usage details. This information helps us improve our website and tailor it to your needs.",
-    "## 2. How We Use Your Information",
-    "We may use the information we collect for various purposes, including:",
-    "To process orders and manage your account.",
-    "To respond to your requests, inquiries, and provide customer support.",
-    "To communicate with you about updates, offers, or news related to GeeBee's.",
-    "To analyze usage patterns and improve our website.",
-    "## 3. Sharing of Information",
-    "We do not sell or rent your personal information to third parties. We may share your information with service providers who assist us in operating our website, conducting business, or servicing you, as long as they agree to keep this information confidential. We may also disclose information as required by law or to protect our rights.",
-    "## 4. Security of Your Information",
-    "We use administrative, technical, and physical security measures to help protect your personal information. However, please note that no transmission of information over the internet or electronic storage method is entirely secure. While we strive to use commercially acceptable means to protect your personal information, we cannot guarantee its absolute security.",
-    "## 5. Cookies and Tracking Technologies",
-    "Our website may use cookies and other tracking technologies to enhance your browsing experience. Cookies are small data files that are stored on your device and help us understand how you interact with our website. You can disable cookies in your browser settings, but please note that this may affect certain functionalities of our site.",
-    "## 6. Third-Party Links",
-    "Our website may contain links to third-party sites. We are not responsible for the privacy practices or the content of these external sites. We encourage you to review the privacy policies of any third-party sites you visit.",
-    "## 7. Changes to This Privacy Policy",
-    "We may update our Privacy Policy from time to time to reflect changes in our practices or legal requirements. We will post any updates on this page, and your continued use of the website after changes are made will constitute acceptance of the updated policy.",
-    "## 8. Contact Us",
-    "If you have any questions about this Privacy Policy or our data practices, please contact us at support@geebees.me .",
-    "Last updated: 7th November 2024"
-   ]
+   "pageTitle": "Privacy policy | GeeBee's",
+   "desc": "How GeeBee's collects, uses and protects your personal information.",
+   "body": "Your privacy is important to us. This Privacy Policy explains how GeeBee's collects, uses, discloses, and safeguards your information when you visit our website, www.geebees.me. Please read this policy carefully to understand our views and practices regarding your personal information.\n# 1. Information We Collect\n## Personal Data\nWhen you interact with our website, we may collect personal information that you voluntarily provide to us, such as your name, email address, phone number, and any other information you submit via contact forms or order forms.\n## Automatically Collected Data\nWe may also collect certain information automatically, including your IP address, browser type, operating system, and usage details. This information helps us improve our website and tailor it to your needs.\n# 2. How We Use Your Information\nWe may use the information we collect for various purposes, including:\n- To process orders and manage your account.\n- To respond to your requests, inquiries, and provide customer support.\n- To communicate with you about updates, offers, or news related to GeeBee's.\n- To analyze usage patterns and improve our website.\n# 3. Sharing of Information\nWe do not sell or rent your personal information to third parties. We may share your information with service providers who assist us in operating our website, conducting business, or servicing you, as long as they agree to keep this information confidential. We may also disclose information as required by law or to protect our rights.\n# 4. Security of Your Information\nWe use administrative, technical, and physical security measures to help protect your personal information. However, please note that no transmission of information over the internet or electronic storage method is entirely secure. While we strive to use commercially acceptable means to protect your personal information, we cannot guarantee its absolute security.\n# 5. Cookies and Tracking Technologies\nOur website may use cookies and other tracking technologies to enhance your browsing experience. Cookies are small data files that are stored on your device and help us understand how you interact with our website. You can disable cookies in your browser settings, but please note that this may affect certain functionalities of our site.\n# 6. Third-Party Links\nOur website may contain links to third-party sites. We are not responsible for the privacy practices or the content of these external sites. We encourage you to review the privacy policies of any third-party sites you visit.\n# 7. Changes to This Privacy Policy\nWe may update our Privacy Policy from time to time to reflect changes in our practices or legal requirements. We will post any updates on this page, and your continued use of the website after changes are made will constitute acceptance of the updated policy.\n# 8. Contact Us\nIf you have any questions about this Privacy Policy or our data practices, please contact us at support@geebees.me.\nLast updated: 7th November 2024"
+  },
+  "terms": {
+   "title": "Terms of Service",
+   "pageTitle": "Terms of service | GeeBee's",
+   "desc": "The terms for using the GeeBee's website and placing orders.",
+   "body": "# 1. Introduction\nWelcome to the GeeBee's website. By accessing and using our site, you agree to comply with the following terms and conditions. Please review these terms carefully, as they outline your rights and obligations when using our services.\n# 2. Use of Website\nThis website is provided for personal, non-commercial use only. You agree to use this site in compliance with all applicable laws and regulations.\n# 3. Intellectual Property\nAll content on this website, including text, graphics, images, and logos, is the property of GeeBee's or its content suppliers. Unauthorized use or reproduction of any content on this site is strictly prohibited.\n# 4. Orders\nAll orders placed on this website are subject to availability and acceptance by GeeBee's. We reserve the right to refuse or cancel orders at any time. In the event of an error in the order process, we will contact you to address the issue.\n# 5. Order Dispatch, Returns, and Refunds\n- **No Returns After Dispatch:** Once a food order has been dispatched, it cannot be returned. We do not accept returns on any food items after dispatch for health and safety reasons.\n- **No Refunds:** We do not offer refunds. Orders cannot be cancelled once confirmed, as ingredients are bought and food is prepared for your order.\n- **Order Issues:** If there is an issue with your order, such as receiving the wrong items, please reach out to us as soon as possible so we can assist in resolving the matter.\n# 6. Limitation of Liability\nGeeBee's will not be liable for any indirect, incidental, or consequential damages arising from the use of our website or services, including but not limited to delays, inaccuracies, errors, or omissions in the content provided.\n# 7. Changes to Terms and Conditions\nWe reserve the right to modify these terms and conditions at any time. Any changes will be posted on this page, and your continued use of the website after changes are posted will constitute acceptance of the modified terms.\n# 8. Contact Us\nIf you have any questions or concerns about these terms and conditions, please contact us at support@geebees.me.\nLast updated: 18th December 2026"
   },
   "cookies": {
    "title": "Cookie Policy",
-   "blocks": [
-    "This Cookie Policy explains what cookies are and how we use them. You should read this policy to understand what type of cookies we use, the information we collect using cookies, and how that information is used.",
-    "## What Are Cookies?",
-    "Cookies are small text files that are used to store small pieces of information. They are stored on your device when the website is loaded on your browser. These cookies help us make the website function properly, make it more secure, provide better user experience, and understand how the website performs to analyze what works and where it needs improvement.",
-    "## How We Use Cookies",
-    "We use cookies to:",
-    "Understand and analyze how you use our website.",
-    "Enhance your experience on our site.",
-    "Maintain the security of our website.",
-    "Provide essential functionalities to improve website usability.",
-    "## Types of Cookies We Use",
-    "Essential Cookies: These cookies are necessary to provide you with services available through our website and to enable you to use some of its features.",
-    "Performance Cookies: These cookies collect information about how you use our website, helping us understand which areas are of interest.",
-    "Functional Cookies: These cookies allow us to remember choices you make when you use our website, providing a more personalized experience.",
-    "Analytics Cookies: These cookies help us track usage and performance statistics on our website.",
-    "## Your Choices",
-    "If you prefer to avoid cookies, you can adjust your browser settings to refuse cookies or notify you when cookies are being used. Please note, however, that disabling cookies may impact your ability to use certain features of our website.",
-    "## Updates to This Policy",
-    "We may update this Cookie Policy from time to time. Any changes will be reflected on this page, so please review it periodically.",
-    "If you have any questions about our use of cookies, please contact us at support@geebees.me .",
-    "Last updated: 7th November 2024"
-   ]
+   "pageTitle": "Cookie policy | GeeBee's",
+   "desc": "What cookies are and how the GeeBee's website uses them.",
+   "body": "This Cookie Policy explains what cookies are and how we use them. You should read this policy to understand what type of cookies we use, the information we collect using cookies, and how that information is used.\n# What Are Cookies?\nCookies are small text files that are used to store small pieces of information. They are stored on your device when the website is loaded on your browser. These cookies help us make the website function properly, make it more secure, provide better user experience, and understand how the website performs to analyze what works and where it needs improvement.\n# How We Use Cookies\nWe use cookies to:\n- Understand and analyze how you use our website.\n- Enhance your experience on our site.\n- Maintain the security of our website.\n- Provide essential functionalities to improve website usability.\n# Types of Cookies We Use\n- **Essential Cookies:** These cookies are necessary to provide you with services available through our website and to enable you to use some of its features.\n- **Performance Cookies:** These cookies collect information about how you use our website, helping us understand which areas are of interest.\n- **Functional Cookies:** These cookies allow us to remember choices you make when you use our website, providing a more personalized experience.\n- **Analytics Cookies:** These cookies help us track usage and performance statistics on our website.\n# Your Choices\nIf you prefer to avoid cookies, you can adjust your browser settings to refuse cookies or notify you when cookies are being used. Please note, however, that disabling cookies may impact your ability to use certain features of our website.\n# Updates to This Policy\nWe may update this Cookie Policy from time to time. Any changes will be reflected on this page, so please review it periodically.\nIf you have any questions about our use of cookies, please contact us at support@geebees.me.\nLast updated: 7th November 2024"
   }
  },
- "photos": {},
+ "photos": {
+  "jollof": "photos/jollof.webp",
+  "fried": "photos/fried.webp",
+  "egusi": "photos/egusi.webp",
+  "ayamase": "photos/ayamase.webp",
+  "stew": "photos/stew.webp"
+ },
  "analytics": {
   "goatcounter": null
  },
  "missing": [
-  "Kitchen location (KITCHEN, then KITCHEN_CONFIRMED = True)",
   "Allergens: Tee-Time Box",
   "Allergens: Jollof Rice",
   "Allergens: Fried Rice",
@@ -748,14 +758,9 @@
   "Allergens: Jollof Rice Platter",
   "Allergens: Fried Rice Platter",
   "Allergens: Gizzard Dodo Platter",
-  "Serving size: Jollof Rice Platter",
-  "Serving size: Fried Rice Platter",
-  "Serving size: Gizzard Dodo Platter",
-  "Policies updated to match this site (POLICIES_REVIEWED = True)",
-  "Catering cancellation and refund terms",
   "Exact rule for the 25% late-booking charge",
   "Business detail: legal_name",
   "Business detail: address",
-  "Photos missing (19): Tee-Time Box, Jollof Rice, Fried Rice, White Rice, Egusi, Efo Riro, Ayamase, Red Stew, Hot Honey Suya Chicken Wings, Gizzard Dodo, Plantain, Corn, Coleslaw, Chicken or Beef, Jollof Rice Platter, Fried Rice Platter, Gizzard Dodo Platter, hero, chef"
+  "Photos missing (14): Tee-Time Box, White Rice, Efo Riro, Hot Honey Suya Chicken Wings, Gizzard Dodo, Plantain, Corn, Coleslaw, Chicken or Beef, Jollof Rice Platter, Fried Rice Platter, Gizzard Dodo Platter, hero, chef"
  ]
 }

@@ -36,7 +36,7 @@ function Row({ it }: { it: Item }) {
   return (
     <li className="group grid grid-cols-[auto_1fr] gap-4 border-b border-dashed border-white/20 py-5 sm:grid-cols-[auto_1fr_auto] sm:items-center">
       <div className={cn('size-[76px] shrink-0 overflow-hidden rounded-full bg-white/8 ring-2 ring-white/10 transition group-hover:ring-yellow sm:size-[88px]', isDrink && 'bg-transparent')}>
-        <DishArt a={it.a} photo={photo(it.id)} alt={it.n} className="scale-[1.35] [&>svg]:translate-y-[4%]" />
+        <DishArt a={it.a} photo={photo(it.id)} alt={it.n} className={photo(it.id) ? '' : 'scale-[1.35] [&>svg]:translate-y-[4%]'} />
       </div>
       <div className="min-w-0">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -51,10 +51,10 @@ function Row({ it }: { it: Item }) {
           {isPlatter && <span className="text-[13px] opacity-75">{C.serves[it.id] ?? 'Serving size to be confirmed'}</span>}
         </div>
         {it.var && (
-          <div role="radiogroup" aria-label={`${it.n} options`} className="mt-3 inline-flex rounded-full bg-white/10 p-1">
+          <div role="radiogroup" aria-label={`${it.n} options`} className="mt-3 inline-flex flex-wrap gap-0.5 rounded-[22px] bg-white/10 p-1">
             {it.var.map(([v, p], i) => (
               <button key={v} type="button" role="radio" aria-checked={vi === i} onClick={() => setVi(i)}
-                className={cn('h-9 rounded-full px-3.5 text-[14px] font-bold transition', vi === i ? 'bg-white text-plum' : 'text-white/85 hover:text-white')}>
+                className={cn('h-9 whitespace-nowrap rounded-full px-3.5 text-[14px] font-bold transition', vi === i ? 'bg-white text-plum' : 'text-white/85 hover:text-white')}>
                 {v} · {eur(p)}
               </button>
             ))}
@@ -86,10 +86,10 @@ export function StartHere() {
                 <article className={cn('relative flex h-full flex-col overflow-hidden rounded-[28px] border-[3px] border-plum p-6 dark:border-white/15',
                   ['bg-yellow text-plum', 'bg-purple text-white', 'bg-plum text-white'][i])}>
                   <p className="kicker">{why}</p>
-                  <div className="relative mx-auto my-4 aspect-[4/3] w-full max-w-[300px]"><DishArt a={it.a} photo={photo(it.id)} alt={it.n} /></div>
+                  <div className={cn('relative mx-auto my-4 aspect-[4/3] w-full max-w-[300px]', photo(it.id) && 'overflow-hidden rounded-2xl ring-[3px] ring-plum/80')}><DishArt a={it.a} photo={photo(it.id)} alt={it.n} /></div>
                   <div className="mt-auto flex items-end justify-between gap-3">
-                    <div><h3 className="poster text-[34px]">{it.n}</h3><p className="poster mt-1 text-[26px] opacity-90">{eur(it.p)}</p></div>
-                    <AddButton id={id} className={i === 0 ? 'bg-plum text-yellow' : ''} />
+                    <div><h3 className="poster text-[34px]">{it.n}</h3><p className="poster mt-1 text-[26px] opacity-90">{it.var ? `from ${eur(it.p)}` : eur(it.p)}</p></div>
+                    <AddButton id={id} o={it.var?.[0][0] ?? ''} p={it.var?.[0][1]} className={i === 0 ? 'bg-plum text-yellow' : ''} />
                   </div>
                 </article>
               </AnimatedContent>
@@ -116,7 +116,7 @@ export function MenuBoard() {
                 <p className="kicker text-yellow">Cooked to order for the weekend</p>
                 <h2 id="menu-h" className="poster mt-2 text-[clamp(56px,9vw,120px)]">The menu</h2>
               </div>
-              <p className="max-w-[34ch] text-[15px] text-white/75">Prices in euro. Everything is made fresh for Saturday and Sunday.</p>
+              <p className="max-w-[34ch] text-[15px] text-white/75">Prices in euro. Everything is homemade, fresh for Saturday and Sunday. Nothing is spicy unless you ask: add it to your order notes.</p>
             </div>
             <div className="rule mt-6 text-yellow" />
 
@@ -136,7 +136,7 @@ export function MenuBoard() {
                 {cur.items.map((it) => <Row key={it.id} it={it} />)}
               </ul>
             </div>
-            {C.preview && <p className="mt-8 text-[13.5px] text-white/65">Preview: dishes are illustrated until GeeBee's own photos are added. Descriptions are drafts for the chef to check.</p>}
+            {C.preview && <p className="mt-8 text-[13.5px] text-white/65">Preview: dishes without a photo yet are illustrated until GeeBee's own photos are added.</p>}
           </div>
         </div>
       </div>

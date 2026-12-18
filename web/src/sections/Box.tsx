@@ -65,7 +65,7 @@ export function BoxBuilder() {
         </div>
 
         <div className="order-1 lg:order-2">
-          <p className="kicker text-purple dark:text-yellow">Our popular combo · named after the chef's little sister</p>
+          <p className="kicker text-purple dark:text-yellow">Our combo · named after the chef's little sister</p>
           <h2 id="box-h" className="poster mt-3 text-[clamp(50px,8vw,104px)]">Tee-Time Box</h2>
           <p className="mt-3 flex items-baseline gap-3 text-[18px]"><span className="poster text-[44px] text-purple dark:text-yellow">{eur(box.p)}</span>One main and two sides, packed in one box.</p>
 

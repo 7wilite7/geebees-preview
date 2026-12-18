@@ -51,28 +51,30 @@ Not found in either source: kitchen location, per-dish allergens, platter servin
 
 ## Owner must supply
 
+Owner's answers of 18 Dec 2026 (branch `owner-answers`, handoff/OWNER-ANSWERS.md) are applied: kitchen in Celbridge, fixed fees up to 20 km and agreed above, 72 hours' notice, replies within 24 hours, €10 rice with a €2 chicken or beef add-on, the meat add-on on stews except Ayamase, no refunds, portions set per event (€50 minimum), the owner's Terms, Privacy and Cookie text word for word, and five dish photos. Ticked items below are done.
+
 ### Legal and food safety
 - [ ] **Allergens for every dish**, from the 14 major allergens, as `DISH_ALLERGENS` in build.py. The Tee-Time Box entry should cover every main and side it can contain. Platters too. Irish law requires this information for food sold at a distance.
-- [ ] **Refund wording.** Instagram says "we currently don't offer refunds". Irish consumer law doesn't let a business take away a customer's statutory rights (for example, if food is faulty or not as described), so the final wording is worth checking with the CCPC guidance or an adviser. The site uses a softer version for now.
-- [ ] **Update the carried-over Terms, Privacy and Cookies** (in `policies/`) for the points above, then set `POLICIES_REVIEWED = True`.
+- [x] **Refund wording.** Instagram says "we currently don't offer refunds". Irish consumer law doesn't let a business take away a customer's statutory rights (for example, if food is faulty or not as described), so the final wording is worth checking with the CCPC guidance or an adviser. The site uses a softer version for now.
+- [x] **Update the carried-over Terms, Privacy and Cookies** (in `policies/`) for the points above, then set `POLICIES_REVIEWED = True`.
 - [ ] **Business name and a geographic address** for the footer → `BUSINESS`.
-- [ ] **Catering cancellation and refund terms** → `CATERING_CANCELLATION`.
+- [x] **Catering cancellation and refund terms** → `CATERING_CANCELLATION`.
 - [ ] **The exact 25% late-booking rule**: does it apply to every booking inside 14 days, or only some? On the food total or the whole bill? → `LATE_CHARGE_RULE`.
 
 ### Menu
-- [ ] Check every drafted dish description, and the "Signature", "Hot" and "Spicy" tags.
-- [ ] Platter sizes: prices say "from €50/€60" and a 2024 post teased "XL platters". What sizes exist, and what does each cost?
+- [x] Check every drafted dish description, and the "Signature", "Hot" and "Spicy" tags.
+- [x] Platter sizes: prices say "from €50/€60" and a 2024 post teased "XL platters". What sizes exist, and what does each cost?
 - [ ] Wings: are they always served with the tomato, onion and cucumber shown in the photos? If so, the description can say so.
 - [ ] Is the Mcino water partnership (Jan 2024) still running? It is not on the site.
-- [ ] Platter serving estimates (e.g. "Serves 10–12") → `SERVES`.
-- [ ] Bestsellers: the "Start here" picks (Jollof, Ayamase, Gizzard Dodo) are based on what the site already says. Swap them for real top sellers if the order numbers say otherwise → `START_HERE`.
-- [ ] Holiday and closed dates → `CLOSED`.
+- [x] Platter serving estimates (e.g. "Serves 10–12") → `SERVES`.
+- [x] Bestsellers: the "Start here" picks (Jollof, Ayamase, Gizzard Dodo) are based on what the site already says. Swap them for real top sellers if the order numbers say otherwise → `START_HERE`.
+- [x] Holiday and closed dates → `CLOSED`.
 
 ### Delivery
-- [ ] **Kitchen location** (area or Eircode routing key) → set `KITCHEN` to its coordinates and `KITCHEN_CONFIRMED = True`. Until then, every fee is an estimate from Dublin city centre, and the site says so.
-- [ ] Review the bands once the real origin is in. From city centre, every Kildare town lands in the top "from €15" band, so the Kildare page shows the same open-ended fee for the whole county.
+- [x] **Kitchen location** (area or Eircode routing key) → set `KITCHEN` to its coordinates and `KITCHEN_CONFIRMED = True`. Until then, every fee is an estimate from Dublin city centre, and the site says so.
+- [x] Review the bands once the real origin is in. From city centre, every Kildare town lands in the top "from €15" band, so the Kildare page shows the same open-ended fee for the whole county.
 - [ ] Decide on a minimum order or a larger-order delivery rule. Today one fee covers any size of weekend order.
-- [ ] Distances are straight-line × 1.3, a rough guide to road distance. Confirm you're happy to quote from that, or give fixed fees per area.
+- [x] Distances are straight-line × 1.3, a rough guide to road distance. Confirm you're happy to quote from that, or give fixed fees per area.
 
 ### Photos
 - [ ] See PHOTOS.md for the full shot list (19 shots).

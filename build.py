@@ -11,9 +11,10 @@ PHONE_SHOW = "+353 89 974 9444"
 EMAIL = "info@geebees.me"
 INSTA = "https://www.instagram.com/geebees__/"
 TIKTOK = "https://www.tiktok.com/@geebees__"
-KITCHEN = [53.3473, -6.2591]   # placeholder: Dublin city centre until the kitchen area is confirmed
-CLOSED = ["2026-12-25", "2026-12-26", "2027-01-01"]  # placeholder holiday dates
-BANDS = [[1, 2], [3, 3], [5, 4], [10, 5], [15, 8], [20, 10], [1e9, 15]]
+KITCHEN = [53.3400, -6.5390]   # Celbridge, Co. Kildare (owner, 18 Dec 2026). Area only: never publish the address.
+CLOSED = ["2026-12-25", "2026-12-26", "2027-01-01"]  # owner: closed these days; other dates at the caterer's discretion
+# [up to km, fee]. Over 20 km there is no fixed fee (None): the price is agreed with the customer.
+BANDS = [[1, 2], [3, 3], [5, 4], [10, 5], [15, 8], [20, 10], [1e9, None]]
 def _blabel(i):
     if i == 0: return f"Up to {BANDS[0][0]:g} km"
     if BANDS[i][0] > 1e8: return f"Over {BANDS[i-1][0]:g} km"
@@ -30,20 +31,20 @@ AREAS = [["Dublin 1 / city centre", 53.352, -6.26, "D"], ["Dublin 2", 53.338, -6
          ["Newbridge", 53.181, -6.797, "K"], ["Kildare town", 53.157, -6.911, "K"], ["Athy", 52.991, -6.987, "K"]]
 
 MENU = [
- {"c": "Tee-Time Box", "s": "box", "d": "Our popular combo, named after the chef's little sister. Build your own.", "items": [
-  {"id": "box", "n": "Tee-Time Box", "p": 20, "a": "box", "d": "One main and two sides in one box.", "box": True, "tags": ["Popular"]}]},
+ {"c": "Tee-Time Box", "s": "box", "d": "Our combo, named after the chef's little sister. Build your own.", "items": [
+  {"id": "box", "n": "Tee-Time Box", "p": 20, "a": "box", "d": "One main and two sides in one box.", "box": True}]},
  {"c": "Rice", "s": "rice", "items": [
-  {"id": "jollof", "n": "Jollof Rice", "p": 12, "a": "jollof", "d": "Long-grain rice slow-cooked in a smoky tomato and pepper base.", "tags": ["Signature"]},
-  {"id": "fried", "n": "Fried Rice", "p": 12, "a": "fried", "d": "Nigerian-style fried rice with mixed vegetables."},
+  {"id": "jollof", "n": "Jollof Rice", "p": 10, "a": "jollof", "d": "Long-grain rice slow-cooked in a smoky tomato and pepper base. Add chicken or beef for €2.", "var": [["On its own", 10], ["With chicken", 12], ["With beef", 12]], "tags": ["Most popular"]},
+  {"id": "fried", "n": "Fried Rice", "p": 10, "a": "fried", "d": "Nigerian-style fried rice with mixed vegetables. Add chicken or beef for €2.", "var": [["On its own", 10], ["With chicken", 12], ["With beef", 12]]},
   {"id": "white", "n": "White Rice", "p": 3, "a": "white", "d": "Plain long-grain rice. Add it to any stew."}]},
- {"c": "Stews", "s": "stews", "d": "Add White Rice (€3) if you want something to go with your stew.", "items": [
-  {"id": "egusi", "n": "Egusi", "p": 12, "a": "egusi", "d": "Ground melon seed soup with leafy greens."},
-  {"id": "efo", "n": "Efo Riro", "p": 12, "a": "efo", "d": "Rich Yoruba spinach stew cooked down with peppers."},
-  {"id": "ayamase", "n": "Ayamase", "p": 12, "a": "ayamase", "d": "Green pepper \"designer stew\". A party favourite.", "tags": ["Hot"]},
-  {"id": "stew", "n": "Red Stew", "p": 10, "a": "stew", "d": "Classic Nigerian tomato and pepper stew."}]},
+ {"c": "Stews", "s": "stews", "d": "Stews come without meat: add chicken or beef for €2 (Ayamase already has meat and egg). Add White Rice (€3) if you want something to go with your stew.", "items": [
+  {"id": "egusi", "n": "Egusi", "p": 12, "a": "egusi", "d": "Ground melon seed soup with leafy greens.", "var": [["On its own", 12], ["With chicken", 14], ["With beef", 14]]},
+  {"id": "efo", "n": "Efo Riro", "p": 12, "a": "efo", "d": "Rich Yoruba spinach stew cooked down with peppers.", "var": [["On its own", 12], ["With chicken", 14], ["With beef", 14]]},
+  {"id": "ayamase", "n": "Ayamase", "p": 12, "a": "ayamase", "d": "Green pepper \"designer stew\" with meat and boiled egg. A party favourite."},
+  {"id": "stew", "n": "Red Stew", "p": 10, "a": "stew", "d": "Classic Nigerian tomato and pepper stew.", "var": [["On its own", 10], ["With chicken", 12], ["With beef", 12]]}]},
  {"c": "Sides", "s": "sides", "items": [
-  {"id": "wings", "n": "Hot Honey Suya Chicken Wings", "p": 5, "a": "wings", "d": "Suya-spiced wings finished with hot honey.", "var": [["3 wings", 5], ["5 wings", 8]], "tags": ["Spicy"]},
-  {"id": "gizdodo", "n": "Gizzard Dodo", "p": 6, "a": "gizdodo", "d": "Peppered gizzard tossed with sweet fried plantain. The chef's own favourite.", "tags": ["Chef's pick"]},
+  {"id": "wings", "n": "Hot Honey Suya Chicken Wings", "p": 5, "a": "wings", "d": "Suya-spiced wings finished with hot honey.", "var": [["3 wings", 5], ["5 wings", 8]]},
+  {"id": "gizdodo", "n": "Gizzard Dodo", "p": 6, "a": "gizdodo", "d": "Peppered gizzard tossed with sweet fried plantain. The chef's own favourite.", "tags": ["Most popular"]},
   {"id": "plantain", "n": "Plantain", "p": 4, "a": "plantain", "d": "Sweet fried plantain (dodo)."},
   {"id": "corn", "n": "Corn", "p": 5, "a": "corn", "d": "Corn on the cob."},
   {"id": "slaw", "n": "Coleslaw", "p": 5, "a": "slaw", "d": "Creamy homemade coleslaw."},
@@ -60,39 +61,36 @@ BOX = {"main": ["Jollof Rice", "Fried Rice"], "s1": ["Chicken", "Beef", "Gizzard
 # ---------- owner-confirmed information ----------
 # None means "not confirmed yet". The site says so wherever it matters, and the
 # build refuses to make a launch version (PREVIEW = False) until each is filled in.
-KITCHEN_CONFIRMED = False   # True once KITCHEN holds the real kitchen (or Eircode routing area) coordinates
+KITCHEN_CONFIRMED = True    # Celbridge confirmed by the owner, 18 Dec 2026
 
 # Allergens per dish: a list of names from ALLERGENS, [] for "none of the 14", None for "not confirmed".
 DISH_ALLERGENS = {it["id"]: None for m in MENU for it in m["items"] if m["s"] != "drinks"}
 
-# Platter serving estimates, e.g. "Serves 10–12". None until the chef confirms.
-SERVES = {"pj": None, "pf": None, "pg": None}
+# Platter portions. The owner sets portions and price for each event (18 Dec 2026), so there is no fixed serving size.
+SERVES = {k: "Portions set for your event" for k in ("pj", "pf", "pg")}
 
 # Catering terms the owner still has to confirm (shown as "to be confirmed" in the preview).
-CATERING_CANCELLATION = None   # e.g. "Deposits are refundable up to ... days before your event."
-LATE_CHARGE_RULE = None        # e.g. "Bookings made inside 14 days carry a 25% charge on the food total."
+CATERING_CANCELLATION = "We don't offer refunds, and bookings can't be cancelled once confirmed. If something is wrong with the food, contact us."
+LATE_CHARGE_RULE = None        # Owner: later bookings "may carry" 25%. Still open: when it applies, and on what total.
 
 # Policy pages: a URL or page path for each, once the owner supplies the text.
 POLICIES = {"Terms": "terms.html", "Privacy": "privacy.html", "Cookies": "cookies.html"}
-# The three texts in policies/ are carried over word for word from www.geebees.me (last updated 7 Nov 2024).
-# They don't fully match how this site works yet (see LAUNCH.md). Set True once the owner has updated them.
-POLICIES_REVIEWED = False
+# policies/legal.json holds the owner's Terms, Privacy and Cookie text, used word for word (supplied 18 Dec 2026).
+POLICIES_REVIEWED = True
 NEWSLETTER = "https://eepurl.com/i3Ja6A"   # Mailchimp sign-up linked from the current geebees.me
 # Re-turn deposit per drink. The old geebees.me charged 15c, but the Instagram menu (which takes
 # precedence over the old website) lists drinks without it, so it's off. Set to 0.15 to show it again.
 DRS_DEPOSIT = 0
-# Cookie-free visitor stats for the v2 site. GoatCounter is free and sets no cookies, so no consent banner is
-# needed. Create an account at goatcounter.com and put the site code here, e.g. "geebees".
+# Visitor stats: the owner declined (18 Dec 2026), so this stays off. (GoatCounter would need no cookie banner.)
 ANALYTICS = {"goatcounter": None}
 
 # Business details for the footer and structured data.
 BUSINESS = {"legal_name": None, "address": None}   # trading name/company and a geographic address
 
-# "Where to start" picks. Each reason comes from something already on the site.
-# Swap these for real bestsellers once the owner has the order numbers.
-START_HERE = [("jollof", "Our signature dish"),
+# "Where to start" picks. Jollof and Gizzard Dodo are the owner's most popular dishes (18 Dec 2026).
+START_HERE = [("jollof", "Our most popular dish"),
               ("ayamase", "“Everyone loved the ayamase” · customer, Jul 2025"),
-              ("gizdodo", "Chef Mayokun's own favourite")]
+              ("gizdodo", "Most popular, and Chef Mayokun's own favourite")]
 
 # Real photographs. Drop files into photos/ named after the dish id (e.g. photos/jollof.jpg)
 # or photos/hero.jpg, photos/chef.jpg, photos/chef-cooking.jpg. See PHOTOS.md.
@@ -166,9 +164,10 @@ if missing:
 # ---------- catering copy ----------
 late_txt = LATE_CHARGE_RULE or "Bookings made inside 14 days may carry a 25% late charge. We'll tell you in your quote."
 FAQ = [("How much notice do you need?", "At least 14 days. We can sometimes take later bookings. " + late_txt),
-       ("How do I book?", "Send an enquiry with your date, guest numbers and area. We reply within 24–48 hours with a quote. A 50% deposit confirms the booking and the balance is due 48 hours before delivery."),
+       ("How do I book?", "Send an enquiry with your date, guest numbers and area. We reply within 24 hours with a quote. A 50% deposit confirms the booking and the balance is due 48 hours before delivery."),
        ("What if I need to cancel?", CATERING_CANCELLATION or "Our cancellation and refund terms are being finalised. Ask us before paying your deposit and we'll explain them."),
-       ("How many people does a platter feed?", "It depends on the platter and what else you're serving. Tell us your guest numbers and we'll recommend how many trays you need in your quote."),
+       ("How many people does a platter feed?", "We set portions and price for each event, with a €50 minimum. Tell us your guest numbers and what else you're serving, and we'll recommend how many trays you need in your quote."),
+       ("What kind of events do you cater?", "All kinds, from birthdays and family gatherings to bridal showers. Tell us about yours in the enquiry."),
        ("Do you deliver to Kildare?", "Yes, across Co. Dublin and Co. Kildare. Delivery for catering is charged by distance and included in your quote."),
        ("Can you cater for allergies?", "Tell us about every allergy in your enquiry and we'll confirm what's safe before you book."),
        ("Can I order more than one dish?", "Yes. Tick every platter you're interested in and add anything else from the menu in your enquiry, and we'll put together one quote.")]
@@ -177,12 +176,13 @@ EVENTS = [("Winner Stays On, Airlie Park", "Catering for the tournament, 2025"),
           ("Maynooth University campus", "Jollof rice and suya wings on campus, Sept 2025"),
           ("Birthdays and family parties", "Jollof, gizzard dodo and corn trays for parties at home")]
 
-EVENT_TYPES = ["Birthday", "Wedding or engagement", "Naming ceremony or christening", "Family gathering", "Work event", "Church or community event", "Other"]
+EVENT_TYPES = ["Birthday", "Bridal shower", "Wedding or engagement", "Naming ceremony or christening", "Family gathering", "Work event", "Church or community event", "Other"]
 
 # ---------- content for the site (web/) ----------
 # The React site in web/ reads everything from this JSON, so build.py stays the one place to edit.
-def _policy_blocks(src):
-    return [b.strip() for b in open(os.path.join(HERE, "policies", src)).read().split("\n\n") if b.strip()]
+# The owner's legal text, word for word: [heading, page title, description, body]. In the body, "# " and "## "
+# start headings, "- " starts a list item and **bold** marks a label. The site renders these as they are.
+LEGAL = json.load(open(os.path.join(HERE, "policies", "legal.json")))
 SITE = {
     "base": BASE, "preview": PREVIEW, "phone": PHONE_INTL, "phoneShow": PHONE_SHOW, "email": EMAIL, "insta": INSTA, "tiktok": TIKTOK,
     "newsletter": NEWSLETTER, "kitchen": KITCHEN, "kitchenConfirmed": KITCHEN_CONFIRMED, "closed": CLOSED, "bands": BANDS,
@@ -190,7 +190,7 @@ SITE = {
     "allergens": ALLERGENS, "dishAllergens": DISH_ALLERGENS, "serves": SERVES, "startHere": START_HERE, "events": EVENTS,
     "eventTypes": EVENT_TYPES, "faq": FAQ, "lateText": late_txt, "cancellation": CATERING_CANCELLATION,
     "lateRule": LATE_CHARGE_RULE, "business": BUSINESS, "policiesReviewed": POLICIES_REVIEWED,
-    "policies": {k: {"title": t, "blocks": _policy_blocks(src)} for k, t, src in [("terms", "Terms of Service", "terms.txt"), ("privacy", "Privacy Policy", "privacy.txt"), ("cookies", "Cookie Policy", "cookies.txt")]},
+    "policies": {k: {"title": v[0], "pageTitle": v[1], "desc": v[2], "body": v[3]} for k, v in LEGAL.items()},
     "photos": {k: photo(k) for k in list(ITEMS) + ["hero", "chef", "chef-cooking", "catering"] if photo(k)},
     "analytics": ANALYTICS, "missing": missing,
 }

@@ -60,7 +60,7 @@ export function OrderSheet({ menuHref }: { menuHref: string }) {
     body = (
       <div className="rounded-3xl bg-lilac p-5 text-plum dark:bg-white/5 dark:text-fg">
         <h3 className="poster text-[26px]">Ready to send</h3>
-        <p className="mt-2 text-[15px]">Tap WhatsApp to open it with everything typed out. Nothing is sent until you press send there. We'll reply within 24–48 hours to confirm.</p>
+        <p className="mt-2 text-[15px]">Tap WhatsApp to open it with everything typed out. Nothing is sent until you press send there. We'll reply within 24 hours to confirm.</p>
         <pre className="mt-4 whitespace-pre-wrap rounded-2xl bg-card p-4 font-sans text-[14.5px] leading-relaxed text-fg">{msg}</pre>
       </div>
     );
@@ -138,14 +138,14 @@ export function OrderSheet({ menuHref }: { menuHref: string }) {
           </Field>
         </div>
         <Field label="Your name"><Input ref={nameRef} autoComplete="name" value={form.name} aria-invalid={err === 'name'} onChange={(e) => { setErr(null); setForm({ name: e.target.value }); }} /></Field>
-        <Field label="Allergies or notes"><Textarea rows={2} placeholder="Tell us about any allergy" value={form.notes} onChange={(e) => setForm({ notes: e.target.value })} /></Field>
+        <Field label="Allergies or notes" hint="Nothing is spicy unless you ask. Want it spicy? Say so here."><Textarea rows={2} placeholder="Tell us about any allergy, or ask for it spicy" value={form.notes} onChange={(e) => setForm({ notes: e.target.value })} /></Field>
 
         <dl className="grid gap-1.5 rounded-3xl bg-plum p-5 text-white">
           <div className="flex justify-between"><dt>Food and drinks</dt><dd className="tabular-nums">{eur(c.subtotal)}</dd></div>
           <div className="flex justify-between"><dt>Delivery</dt><dd>{c.feeLabel}</dd></div>
           <div className="mt-2 flex items-end justify-between border-t border-white/20 pt-3"><dt className="font-bold">Estimated total</dt><dd className="poster text-[34px] text-yellow tabular-nums">{eur(c.total)}</dd></div>
         </dl>
-        <p className="text-[14px] text-muted">Nothing is charged now. We confirm the final total and send payment details within 24–48 hours.</p>
+        <p className="text-[14px] text-muted">Nothing is charged now. We confirm the final total and send payment details within 24 hours.</p>
       </div>
     );
     footer = <Button size="lg" onClick={place}>Review and send order</Button>;

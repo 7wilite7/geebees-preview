@@ -3,7 +3,7 @@ import SplitText from '@/components/bits/SplitText';
 import ScrollReveal from '@/components/bits/ScrollReveal';
 import AnimatedContent from '@/components/bits/AnimatedContent';
 import { C, PLATTERS, eur, photo } from '@/lib/content';
-import { areaKm, band, feeTxt, kmTxt } from '@/lib/logic';
+import { areaKm, band, distTxt, feeTxt } from '@/lib/logic';
 import { href, type Page } from '@/lib/nav';
 import { Button } from '@/components/ui/button';
 import { Doodle, Sticker } from '@/components/brand/Brand';
@@ -21,7 +21,7 @@ function Crumb({ here }: { here: string }) {
 export function StoryPage() {
   const family: [string, string, string, [string, string] | null][] = [
     ['The name', "GeeBee's", 'Named for his mother, Gee Bee. The cooking is the food she raised him on.', null],
-    ['The combo', 'Tee-Time Box', 'Our popular combo of one main and two sides, named after his little sister.', [href('home', 'box'), 'Build a Tee-Time Box']],
+    ['The combo', 'Tee-Time Box', 'Our combo of one main and two sides, named after his little sister.', [href('home', 'box'), 'Build a Tee-Time Box']],
     ['The favourite', 'Gizzard Dodo', "Peppered gizzard with sweet fried plantain. Chef Mayokun's own favourite on the menu.", [href('home', 'menu'), 'See the menu']]
   ];
   const chef = photo('chef');
@@ -122,11 +122,11 @@ export function KildarePage() {
               <thead className="bg-plum text-white"><tr><th className="px-4 py-3">Town</th><th className="px-4 py-3">Distance</th><th className="px-4 py-3 text-right">Delivery</th></tr></thead>
               <tbody>
                 {towns.map(([a, i]) => { const k = areaKm(i); return (
-                  <tr key={a[0]} className="border-t-2 border-line odd:bg-card"><th scope="row" className="px-4 py-3 font-semibold">{a[0]}</th><td className="px-4 py-3">about {kmTxt(k)} km</td><td className="px-4 py-3 text-right font-bold">{feeTxt(band(k))}</td></tr>
+                  <tr key={a[0]} className="border-t-2 border-line odd:bg-card"><th scope="row" className="px-4 py-3 font-semibold">{a[0]}</th><td className="px-4 py-3">{distTxt(k)}</td><td className="px-4 py-3 text-right font-bold">{feeTxt(band(k))}</td></tr>
                 ); })}
               </tbody>
             </table>
-            {!C.kitchenConfirmed && <p className="mt-3 text-[14px] text-muted">Distances are estimated from Dublin city centre, not our kitchen, until the kitchen location is confirmed. Your exact fee is confirmed when we reply.</p>}
+            <p className="mt-3 text-[14px] text-muted">{C.kitchenConfirmed ? 'Estimated road distances from our kitchen in Celbridge. Over 20 km, we agree the delivery price with you.' : 'Distances are estimated from Dublin city centre, not our kitchen, until the kitchen location is confirmed. Your exact fee is confirmed when we reply.'}</p>
             <ul className="mt-8 grid gap-2">
               {PLATTERS.map((p) => <li key={p.id} className="flex justify-between rounded-xl bg-lilac px-4 py-3 text-plum dark:bg-white/5 dark:text-fg"><span className="font-semibold">{p.n}</span><b>from {eur(p.p)}</b></li>)}
             </ul>
@@ -138,6 +138,33 @@ export function KildarePage() {
       <Bubbles picks={[0, 2, 6]} title="What customers say" />
     </>
   );
+}
+
+/** Inline formatting in the owner's legal text: **bold** labels and the support address as a link. The words are never changed. */
+function Inline({ t }: { t: string }) {
+  return <>{t.split(/(\*\*[^*]+\*\*|support@geebees\.me)/).map((s, j) =>
+    s.startsWith('**') ? <b key={j} className="text-fg">{s.slice(2, -2)}</b>
+      : s === 'support@geebees.me' ? <a key={j} href="mailto:support@geebees.me" className="font-semibold text-purple underline dark:text-yellow">{s}</a>
+      : s)}</>;
+}
+
+/** Renders the owner's text line by line: "# " and "## " are headings, "- " lines form a list, anything else is a paragraph. */
+function LegalBody({ body }: { body: string }) {
+  const out: React.ReactNode[] = [];
+  let list: string[] = [];
+  const flush = () => {
+    if (list.length) out.push(<ul key={`u${out.length}`} className="grid list-disc gap-2 pl-6 text-muted marker:text-purple dark:marker:text-yellow">{list.map((l, i) => <li key={i}><Inline t={l} /></li>)}</ul>);
+    list = [];
+  };
+  for (const line of body.split('\n')) {
+    if (line.startsWith('- ')) { list.push(line.slice(2)); continue; }
+    flush();
+    if (line.startsWith('## ')) out.push(<h3 key={out.length} className="mt-4 font-display text-[21px] font-extrabold uppercase">{line.slice(3)}</h3>);
+    else if (line.startsWith('# ')) out.push(<h2 key={out.length} className="mt-8 font-display text-[28px] font-extrabold uppercase">{line.slice(2)}</h2>);
+    else if (line.trim()) out.push(<p key={out.length} className="text-muted"><Inline t={line} /></p>);
+  }
+  flush();
+  return <>{out}</>;
 }
 
 export function PolicyPage({ which }: { which: 'terms' | 'privacy' | 'cookies' }) {
@@ -152,16 +179,8 @@ export function PolicyPage({ which }: { which: 'terms' | 'privacy' | 'cookies' }
       </section>
       <section className="bg-bg py-16">
         <div className="wrap max-w-[760px]">
-          {C.preview && !C.policiesReviewed && (
-            <p className="mb-10 rounded-2xl bg-yellow p-5 text-[15px] text-plum">
-              <b>Preview:</b> this is the policy from the current geebees.me website, copied word for word. It still needs the owner's review before launch.
-              {which === 'terms' && ' Section 5 (refunds) differs from what GeeBee\'s posts on Instagram, which says refunds are not currently offered.'}
-            </p>
-          )}
           <div className="grid gap-4 text-[17px] leading-relaxed">
-            {p.blocks.map((b, i) => b.startsWith('## ')
-              ? <h2 key={i} className="mt-8 font-display text-[28px] font-extrabold uppercase">{b.slice(3)}</h2>
-              : <p key={i} className="text-muted">{b.split(/(support@geebees\.me)/).map((s, j) => s === 'support@geebees.me' ? <a key={j} href="mailto:support@geebees.me" className="font-semibold text-purple underline dark:text-yellow">{s}</a> : s)}</p>)}
+            <LegalBody body={p.body} />
           </div>
         </div>
       </section>
@@ -193,8 +212,8 @@ export const TITLES: Record<Page, [string, string]> = {
   catering: ["Nigerian catering in Dublin and Kildare | GeeBee's", 'Party platters of jollof, fried rice and gizzard dodo for birthdays, family gatherings and work events. Book with 14 days\' notice.'],
   story: ["Our story | GeeBee's, Nigerian home cooking in Dublin", "How Chef Mayokun Alli started GeeBee's, named after his mother, cooking the Nigerian food he grew up on."],
   kildare: ["Nigerian food delivery and catering in Kildare | GeeBee's", 'Weekend delivery of jollof, egusi, ayamase and suya wings to Leixlip, Celbridge, Maynooth, Naas, Newbridge and across Co. Kildare.'],
-  terms: ["Terms of Service | GeeBee's", "GeeBee's terms of service."],
-  privacy: ["Privacy Policy | GeeBee's", "How GeeBee's handles your personal information."],
-  cookies: ["Cookie Policy | GeeBee's", "How GeeBee's uses cookies."],
+  terms: [C.policies.terms.pageTitle, C.policies.terms.desc],
+  privacy: [C.policies.privacy.pageTitle, C.policies.privacy.desc],
+  cookies: [C.policies.cookies.pageTitle, C.policies.cookies.desc],
   '404': ["Page not found | GeeBee's", 'This page could not be found.']
 };

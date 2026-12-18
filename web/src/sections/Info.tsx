@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, MapPin } from 'lucide-react';
 import AnimatedContent from '@/components/bits/AnimatedContent';
 import { C, eur, PLATTERS } from '@/lib/content';
-import { areaKm, band, feeTxt, kmTxt } from '@/lib/logic';
+import { areaKm, band, distTxt, feeTxt, kmTxt } from '@/lib/logic';
 import { href } from '@/lib/nav';
 import { Button } from '@/components/ui/button';
 import { Field, Select } from '@/components/ui/field';
@@ -10,9 +10,9 @@ import { Doodle, Sticker } from '@/components/brand/Brand';
 import { cn } from '@/lib/utils';
 
 export const STEPS: [string, string][] = [
-  ['Order any time', "Build your order here and send it on WhatsApp or by email, or DM us on Instagram. Orders in by Wednesday 23:59 go into that weekend's cook."],
-  ['We confirm', 'Within 24–48 hours we reply with your total, delivery fee and delivery or collection time.'],
-  ['You pay', 'By card, Revolut transfer, or cash on delivery or collection.'],
+  ['Order any time', "Build your order here and send it on WhatsApp or by email, or DM us on Instagram. Give us at least 72 hours: order by Tuesday night for Saturday, or Wednesday night for Sunday."],
+  ['We confirm', 'Within 24 hours we reply with your total, delivery fee and delivery or collection time.'],
+  ['You pay', 'Once your order is confirmed: by card, Revolut transfer, or cash on delivery or collection.'],
   ['Saturday or Sunday', 'Delivered to your door or ready to collect, subject to availability.']
 ];
 
@@ -31,7 +31,7 @@ export function HowItWorks({ id = 'how' }: { id?: string }) {
           ))}
         </ol>
         <p className="mt-12 max-w-[70ch] rounded-2xl bg-night/25 p-5 text-[15px] text-white">
-          We don't currently offer refunds, and orders can't be cancelled once confirmed because we buy ingredients and cook for them. If there's ever a problem with your order, get in touch.
+          We don't offer refunds, and orders can't be cancelled once confirmed because we buy ingredients and cook for them. If something is wrong with the food, contact us.
         </p>
       </div>
     </section>
@@ -48,7 +48,9 @@ export function Delivery() {
     const hi = C.bands[bi][0] > 1e8 ? lo + 30 : C.bands[bi][0];
     return ((bi + Math.min(1, (k - lo) / (hi - lo))) / C.bands.length) * 100;
   }, [k, bi]);
-  const originNote = C.kitchenConfirmed ? '' : 'Distances are estimated from Dublin city centre, not our kitchen, until the kitchen location is confirmed. Your exact fee is confirmed when we reply.';
+  const originNote = C.kitchenConfirmed
+    ? 'Distances are estimated road distances from our kitchen in Celbridge. Your exact fee is confirmed when we reply.'
+    : 'Distances are estimated from Dublin city centre, not our kitchen, until the kitchen location is confirmed. Your exact fee is confirmed when we reply.';
 
   return (
     <section id="delivery" className="scroll-mt-20 bg-bg py-20 md:py-28" aria-labelledby="del-h">
@@ -59,7 +61,7 @@ export function Delivery() {
             <h2 id="del-h" className="poster mt-3 text-[clamp(44px,7vw,92px)]">Delivery fees</h2>
           </div>
           <p className="text-[17px] text-muted">
-            Set by distance from our kitchen and confirmed when we reply. Fees aren't negotiable. Collection is free. Delivering in Kildare? <a className="font-bold text-purple underline underline-offset-4 dark:text-yellow" href={href('kildare')}>See Kildare towns</a>.
+            Set by distance from our kitchen in Celbridge and confirmed when we reply. Fees aren't negotiable. Over 20 km, we agree the price with you. Collection is free. Delivering in Kildare? <a className="font-bold text-purple underline underline-offset-4 dark:text-yellow" href={href('kildare')}>See Kildare towns</a>.
           </p>
         </div>
 
@@ -67,7 +69,7 @@ export function Delivery() {
           <div className="relative min-w-[640px] pt-12">
             {pos !== null && (
               <div className="absolute top-0 z-10 -translate-x-1/2 transition-[left] duration-500 ease-out" style={{ left: `${pos}%` }} aria-hidden>
-                <span className="flex items-center gap-1 rounded-full bg-plum px-3 py-1.5 text-[13px] font-bold text-yellow whitespace-nowrap"><MapPin className="size-3.5" />{kmTxt(k!)} km</span>
+                <span className="flex items-center gap-1 rounded-full bg-plum px-3 py-1.5 text-[13px] font-bold text-yellow whitespace-nowrap"><MapPin className="size-3.5" />{k! < 1 ? 'under 1' : kmTxt(k!)} km</span>
                 <span className="mx-auto block h-3 w-[3px] bg-plum" />
               </div>
             )}
@@ -75,8 +77,8 @@ export function Delivery() {
               {C.bands.map((b, i) => (
                 <li key={i} className={cn('border-r-[3px] border-plum px-2 py-4 text-center transition-colors last:border-r-0 dark:border-white/20',
                   bi === i ? 'bg-yellow text-plum' : i % 2 ? 'bg-lilac text-plum dark:bg-white/5 dark:text-fg' : 'bg-card')}>
-                  <span className="poster block text-[30px]">{feeTxt(i)}</span>
-                  <span className="mt-1 block text-[12.5px] font-semibold leading-tight opacity-80">{C.bandLabels[i]}</span>
+                  <span className="poster block text-[30px]">{feeTxt(i, true)}</span>
+                  <span className="mt-1 block text-[12.5px] font-semibold leading-tight opacity-80">{C.bandLabels[i]}{C.bands[i][1] === null && ', price agreed with you'}</span>
                 </li>
               ))}
             </ol>
@@ -96,7 +98,7 @@ export function Delivery() {
             </Select>
           </Field>
           <p id="dOut" aria-live="polite" className="text-[17px] md:text-right">
-            {k === null ? 'Pick an area to see the estimated fee.' : <><b>{C.areas[+area][0]}</b> is about {kmTxt(k)} km away: <b className="poster text-[30px] text-purple dark:text-yellow">{feeTxt(bi)}</b></>}
+            {k === null ? 'Pick an area to see the estimated fee.' : <><b>{C.areas[+area][0]}</b> is {distTxt(k)} away: <b className="poster text-[30px] text-purple dark:text-yellow">{feeTxt(bi)}</b></>}
           </p>
           {originNote && <p className="text-[14px] text-muted md:col-span-2">{originNote}</p>}
         </div>

@@ -10,12 +10,12 @@ export type Area = [string, number, number, string];
 
 export interface Content {
   base: string; preview: boolean; phone: string; phoneShow: string; email: string; insta: string; tiktok: string; newsletter: string;
-  kitchen: [number, number]; kitchenConfirmed: boolean; closed: string[]; bands: [number, number][]; bandLabels: string[];
+  kitchen: [number, number]; kitchenConfirmed: boolean; closed: string[]; bands: [number, number | null][]; bandLabels: string[];
   areas: Area[]; deposit: number; menu: Section[]; box: { main: string[]; s1: string[]; s2: string[] }; reviews: Review[];
   allergens: string[]; dishAllergens: Record<string, string[] | null>; serves: Record<string, string | null>;
   startHere: [string, string][]; events: [string, string][]; eventTypes: string[]; faq: [string, string][]; lateText: string;
   cancellation: string | null; lateRule: string | null; business: Record<string, string | null>; policiesReviewed: boolean;
-  policies: Record<'terms' | 'privacy' | 'cookies', { title: string; blocks: string[] }>; photos: Record<string, string>;
+  policies: Record<'terms' | 'privacy' | 'cookies', { title: string; pageTitle: string; desc: string; body: string }>; photos: Record<string, string>;
   analytics: { goatcounter: string | null }; missing: string[];
 }
 

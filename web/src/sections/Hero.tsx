@@ -13,6 +13,7 @@ export function Availability({ className = '' }: { className?: string }) {
   useEffect(() => {
     const d = weekendDays();
     if (!d.length) return setT('Message us for the next open weekend');
+    // The deadline that keeps every listed day open is the earliest one: Saturday's if Saturday is listed.
     const c = cutoff(d[0]);
     setT(`Now taking orders for ${d.map(fmtShort).join(' & ')} · order by ${c.toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' })}, 23:59`);
   }, []);
@@ -62,9 +63,9 @@ export function Hero() {
       <div className="relative border-t border-white/10 bg-night/40">
         <dl className="wrap grid gap-6 py-7 sm:grid-cols-3">
           {[
-            ['Order by Wednesday', "Orders in by Wednesday 23:59 go into that weekend's cook. We reply within 24–48 hours."],
+            ['72 hours\' notice', 'Order by Tuesday night for Saturday, or Wednesday night for Sunday. We reply within 24 hours.'],
             ['Delivery from €2', 'Charged by distance. Free to collect.'],
-            ['Cash, card or Revolut', 'Nothing to pay now. We send payment details when we confirm.']
+            ['Cash, card or Revolut', 'Nothing to pay now. You pay once we confirm your order.']
           ].map(([k, v]) => (
             <div key={k}><dt className="poster text-[24px] text-yellow">{k}</dt><dd className="mt-1.5 text-[15px] text-white/80">{v}</dd></div>
           ))}
