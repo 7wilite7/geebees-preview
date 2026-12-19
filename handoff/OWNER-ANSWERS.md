@@ -52,3 +52,14 @@ Apply these to the live React site. Anything marked TBC stays a placeholder.
 - Allergens for each dish (legal requirement before launch).
 - Google Business Profile link.
 - No visitor statistics/analytics: owner declined.
+
+## Extra photos from GeeBee's own Instagram (19 Dec 2026) — handoff/photos/instagram/
+Stand-ins until the owner sends originals. Cleaned up only (cropped, light denoise, sharpening, levels; colour unchanged on video frames); nothing added, removed or AI-upscaled. All 800×600.
+- gizdodo.webp: Gizzard Dodo (from his plated photo post, full resolution) → Gizzard Dodo card
+- coleslaw.webp: Coleslaw (same post) → Coleslaw card
+- plantain.webp: Plantain (same post; jollof visible beside it) → Plantain card
+- spread.webp: full plate (jollof, gizzard dodo, coleslaw, plantain) → optional, e.g. catering or "Our story"
+- gizdodo-tray.webp: tray of gizzard dodo (video frame, 720p) → Gizzard Dodo Platter card
+- jollof-tray.webp: tray of jollof (video frame, 720p, caption cropped out) → Jollof Rice Platter card
+- meal-box.webp: jollof + gizzard dodo in a black meal box (video frame, 720p) → Tee-Time Box card (owner to confirm this is the Tee-Time Box container)
+Still no photo for: wings, Efo Riro, White Rice, corn, Fried Rice Platter, Chef Mayokun.
