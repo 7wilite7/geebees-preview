@@ -735,7 +735,12 @@
   "fried": "photos/fried.webp",
   "egusi": "photos/egusi.webp",
   "ayamase": "photos/ayamase.webp",
-  "stew": "photos/stew.webp"
+  "stew": "photos/stew.webp",
+  "coke": "photos/coke.webp",
+  "diet": "photos/diet.webp",
+  "sprite": "photos/sprite.webp",
+  "fanta": "photos/fanta.webp",
+  "water": "photos/water.webp"
  },
  "photoCrops": {
   "jollof": [
