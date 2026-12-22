@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Check, MessageCircle, Plus } from 'lucide-react';
 import SplitText from '@/components/bits/SplitText';
 import AnimatedContent from '@/components/bits/AnimatedContent';
-import { C, PLATTERS, eur, photo, waLink } from '@/lib/content';
+import { C, PLATTERS, eur, photo, photoNote, waLink } from '@/lib/content';
 import { ymd } from '@/lib/logic';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select, Textarea } from '@/components/ui/field';
@@ -169,12 +169,12 @@ export function CateringPage() {
             {PLATTERS.map((p, i) => (
               <AnimatedContent key={p.id} distance={40} delay={i * 0.08}>
                 <article className="flex h-full flex-col rounded-[28px] border-[3px] border-plum bg-card p-5 shadow-[8px_8px_0_#2a0838] dark:border-white/15 dark:shadow-[8px_8px_0_#8a1cf2]">
-                  <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-lilac dark:bg-white/5"><DishArt a={p.a} photo={photo(p.id)} alt={p.n} /></div>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-lilac dark:bg-white/5"><DishArt a={p.a} photo={photo(p.id)} alt={p.n} />{photoNote(p.id) && <span className="absolute left-2 top-2 rounded-full bg-plum/85 px-2.5 py-1 text-[12px] font-bold text-white">{photoNote(p.id)}</span>}</div>
                   <h3 className="mt-5 font-display text-[26px] font-extrabold uppercase leading-tight">{p.n}</h3>
                   <p className="poster mt-1 text-[30px] text-purple dark:text-yellow">from {eur(p.p)}</p>
                   <p className="mt-2 text-muted">{p.d}</p>
                   <p className="mt-3 text-[14px]">{C.serves[p.id] ? <b>{C.serves[p.id]}</b> : <span className="tbc">Serving size to be confirmed</span>}</p>
-                  <p className="text-[14px]">{C.dishAllergens[p.id] ? `Contains: ${C.dishAllergens[p.id]!.join(', ')}` : <span className="tbc">Allergens not yet confirmed</span>}</p>
+                  <p className="text-[14px]">{C.dishAllergens[p.id] ? `Contains: ${C.dishAllergens[p.id]!.join(', ')}` : <span className="tbc">{C.placeholders.allergens ?? 'Allergens not yet confirmed'}</span>}</p>
                   <Button variant={plats.includes(p.id) ? 'soft' : 'purple'} className="mt-5" data-plat={p.id} onClick={() => addPlat(p.id)}>
                     {plats.includes(p.id) ? <><Check />In your enquiry</> : <><Plus />Add to my enquiry</>}
                   </Button>

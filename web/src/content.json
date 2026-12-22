@@ -736,11 +736,16 @@
   "egusi": "photos/egusi.webp",
   "ayamase": "photos/ayamase.webp",
   "stew": "photos/stew.webp",
+  "gizdodo": "photos/gizdodo.webp",
+  "plantain": "photos/plantain.webp",
+  "slaw": "photos/slaw.webp",
   "coke": "photos/coke.webp",
   "diet": "photos/diet.webp",
   "sprite": "photos/sprite.webp",
   "fanta": "photos/fanta.webp",
-  "water": "photos/water.webp"
+  "water": "photos/water.webp",
+  "pj": "photos/pj.webp",
+  "pg": "photos/pg.webp"
  },
  "photoCrops": {
   "jollof": [
@@ -781,6 +786,21 @@
   "Allergens: Gizzard Dodo Platter",
   "Business detail: legal_name",
   "Business detail: address",
-  "Photos missing (14): Tee-Time Box, White Rice, Efo Riro, Hot Honey Suya Chicken Wings, Gizzard Dodo, Plantain, Corn, Coleslaw, Chicken or Beef, Jollof Rice Platter, Fried Rice Platter, Gizzard Dodo Platter, hero, chef"
- ]
+  "Photos missing (9): Tee-Time Box, White Rice, Efo Riro, Hot Honey Suya Chicken Wings, Corn, Chicken or Beef, Fried Rice Platter, hero, chef",
+  "Placeholder photos to approve or replace (5): Gizzard Dodo, Coleslaw, Plantain, Jollof Rice Platter, Gizzard Dodo Platter"
+ ],
+ "placeholders": {
+  "legal_name": "[Business name to be added]",
+  "address": "[Business address to be added]",
+  "allergens": "[Allergens to be added]",
+  "google": "[Google reviews link to be added]"
+ },
+ "placeholderPhotos": [
+  "gizdodo",
+  "slaw",
+  "plantain",
+  "pj",
+  "pg"
+ ],
+ "googleProfile": null
 }

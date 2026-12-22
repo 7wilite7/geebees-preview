@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Plus } from 'lucide-react';
 import ClickSpark from '@/components/bits/ClickSpark';
 import AnimatedContent from '@/components/bits/AnimatedContent';
-import { C, ITEMS, eur, photo, priceLabel, type Item } from '@/lib/content';
+import { C, ITEMS, eur, photo, photoNote, priceLabel, type Item } from '@/lib/content';
 import { useCart } from '@/store/cart';
 import { DishArt } from '@/components/brand/Brand';
 import { href } from '@/lib/nav';
@@ -12,7 +12,7 @@ function Allergen({ id }: { id: string }) {
   const a = C.dishAllergens[id];
   if (a === undefined) return null;
   return a ? <span className="text-[13px] opacity-75">Contains: {a.length ? a.join(', ') : 'none of the 14 major allergens'}</span>
-    : <span className="text-[13px] font-semibold text-[#ffcf8a]">Allergens to be confirmed</span>;
+    : <span className="text-[13px] font-semibold text-[#ffcf8a]">{C.placeholders.allergens ?? 'Allergens to be confirmed'}</span>;
 }
 
 function AddButton({ id, label = 'Add', o, p, className }: { id: string; label?: string; o?: string; p?: number; className?: string }) {
@@ -48,6 +48,7 @@ function Row({ it }: { it: Item }) {
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {it.tags?.map((t) => <span key={t} className="rounded-full bg-purple px-2.5 py-0.5 text-[12px] font-bold uppercase tracking-wider">{t}</span>)}
           {!isDrink && <Allergen id={it.id} />}
+          {!isDrink && photoNote(it.id) && <span className="rounded-full border border-dashed border-white/40 px-2 py-0.5 text-[12px] text-white/75">{photoNote(it.id)}</span>}
           {isPlatter && <span className="text-[13px] opacity-75">{C.serves[it.id] ?? 'Serving size to be confirmed'}</span>}
         </div>
         {it.var && (
@@ -86,7 +87,7 @@ export function StartHere() {
                 <article className={cn('relative flex h-full flex-col overflow-hidden rounded-[28px] border-[3px] border-plum p-6 dark:border-white/15',
                   ['bg-yellow text-plum', 'bg-purple text-white', 'bg-plum text-white'][i])}>
                   <p className="kicker">{why}</p>
-                  <div className={cn('relative mx-auto my-4 aspect-[4/3] w-full max-w-[300px]', photo(it.id) && 'overflow-hidden rounded-2xl ring-[3px] ring-plum/80')}><DishArt a={it.a} photo={photo(it.id)} alt={it.n} /></div>
+                  <div className={cn('relative mx-auto my-4 aspect-[4/3] w-full max-w-[300px]', photo(it.id) && 'overflow-hidden rounded-2xl ring-[3px] ring-plum/80')}><DishArt a={it.a} photo={photo(it.id)} alt={it.n} />{photoNote(it.id) && <span className="absolute left-2 top-2 rounded-full bg-plum/85 px-2.5 py-1 text-[12px] font-bold text-white">{photoNote(it.id)}</span>}</div>
                   <div className="mt-auto flex items-end justify-between gap-3">
                     <div><h3 className="poster text-[34px]">{it.n}</h3><p className="poster mt-1 text-[26px] opacity-90">{it.var ? `from ${eur(it.p)}` : eur(it.p)}</p></div>
                     <AddButton id={id} o={it.var?.[0][0] ?? ''} p={it.var?.[0][1]} className={i === 0 ? 'bg-plum text-yellow' : ''} />
@@ -136,7 +137,7 @@ export function MenuBoard() {
                 {cur.items.map((it) => <Row key={it.id} it={it} />)}
               </ul>
             </div>
-            {C.preview && <p className="mt-8 text-[13.5px] text-white/65">Preview: dishes without a photo yet are illustrated until GeeBee's own photos are added.</p>}
+            {C.preview && <p className="mt-8 text-[13.5px] text-white/65">Preview: anything in [brackets] or marked as a placeholder is waiting for the owner. Dishes without a photo are illustrated for now.</p>}
           </div>
         </div>
       </div>

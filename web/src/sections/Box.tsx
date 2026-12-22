@@ -87,7 +87,7 @@ export function BoxBuilder() {
               </fieldset>
             ))}
           </div>
-          <p className="mt-5 text-[14px] text-muted">{C.dishAllergens.box ? `Contains: ${C.dishAllergens.box.join(', ')}` : <span className="tbc">Allergens not yet confirmed. Ask us before ordering.</span>}</p>
+          <p className="mt-5 text-[14px] text-muted">{C.dishAllergens.box ? `Contains: ${C.dishAllergens.box.join(', ')}` : <span className="tbc">{C.placeholders.allergens ?? 'Allergens not yet confirmed.'} Ask us before ordering.</span>}</p>
           <div className="mt-5 flex flex-wrap items-center gap-4">
             <ClickSpark sparkColor={['#ffd84d', '#8a1cf2']} sparkCount={10} sparkRadius={26} className="rounded-full">
               <Button size="lg" onClick={onAdd} data-id="box"><Plus />Add Tee-Time Box · {eur(box.p)}</Button>

@@ -6,6 +6,9 @@ import { Doodle } from '@/components/brand/Brand';
 
 export function Footer({ page }: { page: Page }) {
   const year = new Date().getFullYear();
+  // Real details once the owner sends them; bracketed placeholders in the preview until then.
+  const name = C.business.legal_name ?? C.placeholders.legal_name;
+  const address = C.business.address ?? C.placeholders.address;
   return (
     <footer id="contact" className="relative overflow-hidden bg-night pt-20 text-white">
       <div className="wrap grid gap-12 lg:grid-cols-[1.2fr_1fr]">
@@ -31,6 +34,12 @@ export function Footer({ page }: { page: Page }) {
               <dd className="mt-1"><a href={h} className="group inline-flex items-center gap-1 font-semibold hover:text-yellow" {...(h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{v}<ArrowUpRight className="size-4 opacity-50 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" /></a></dd>
             </div>
           ))}
+          {(C.googleProfile || C.placeholders.google) && (
+            <div className="border-t border-white/15 pt-3 sm:col-span-2">
+              <dt className="kicker text-white/60">Google reviews</dt>
+              <dd className="mt-1 font-semibold">{C.googleProfile ? <a href={C.googleProfile} target="_blank" rel="noopener" className="hover:text-yellow">Read or leave a review</a> : C.placeholders.google}</dd>
+            </div>
+          )}
           <div className="border-t border-white/15 pt-3 sm:col-span-2">
             <dt className="kicker text-white/60">Delivering</dt>
             <dd className="mt-1 font-semibold">Co. Dublin and Co. Kildare, Saturdays and Sundays</dd>
@@ -55,9 +64,7 @@ export function Footer({ page }: { page: Page }) {
             <a href={href('cookies')} className="hover:text-yellow">Cookies</a>
           </nav>
         </div>
-        {C.preview && !C.business.legal_name && (
-          <p className="wrap pb-5 text-[13px] text-white/85">Preview: business name and address still to come from the owner.</p>
-        )}
+        {(name || address) && <p className="wrap pb-5 text-[13px] text-white/85">{[name, address].filter(Boolean).join(' · ')}</p>}
       </div>
     </footer>
   );

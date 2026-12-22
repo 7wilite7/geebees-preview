@@ -88,6 +88,16 @@ ANALYTICS = {"goatcounter": None}
 # Business details for the footer and structured data.
 BUSINESS = {"legal_name": None, "address": None}   # trading name/company and a geographic address
 
+# ---------- placeholders (22 Dec 2026) ----------
+# Stand-ins shown in the preview until the owner sends the real thing. Never put guesses here: they stay in [brackets]
+# so nobody mistakes them for facts. Everything below still counts as missing, so a launch build is refused.
+# To replace one: fill in the real value above (BUSINESS, DISH_ALLERGENS, GOOGLE_PROFILE) and the placeholder disappears.
+PLACEHOLDERS = {"legal_name": "[Business name to be added]", "address": "[Business address to be added]",
+                "allergens": "[Allergens to be added]", "google": "[Google reviews link to be added]"}
+GOOGLE_PROFILE = None   # link to the owner's Google Business Profile (optional: doesn't block launch)
+# Photos taken from GeeBee's own Instagram as stand-ins. Remove an id once the owner sends or approves the photo.
+PLACEHOLDER_PHOTOS = ["gizdodo", "slaw", "plantain", "pj", "pg"]
+
 # "Where to start" picks. Jollof and Gizzard Dodo are the owner's most popular dishes (18 Dec 2026).
 START_HERE = [("jollof", "Our most popular dish"),
               ("ayamase", "“Everyone loved the ayamase” · customer, Jul 2025"),
@@ -165,6 +175,7 @@ if not LATE_CHARGE_RULE: missing.append("Exact rule for the 25% late-booking cha
 missing += [f"Business detail: {k}" for k, v in BUSINESS.items() if not v]
 no_photo = [it["n"] for it in ITEMS.values() if it["cat"] != "drinks" and not photo(it["id"])] + [n for n in ("hero", "chef") if not photo(n)]
 if no_photo: missing.append(f"Photos missing ({len(no_photo)}): " + ", ".join(no_photo))
+if PLACEHOLDER_PHOTOS: missing.append(f"Placeholder photos to approve or replace ({len(PLACEHOLDER_PHOTOS)}): " + ", ".join(ITEMS[i]["n"] for i in PLACEHOLDER_PHOTOS))
 if missing:
     print(f"\nNot ready to launch. {len(missing)} item(s) outstanding:\n  - " + "\n  - ".join(missing))
     if not PREVIEW:
@@ -203,6 +214,7 @@ SITE = {
     "photos": {k: photo(k) for k in list(ITEMS) + ["hero", "chef", "chef-cooking", "catering"] if photo(k)},
     "photoCrops": {k: photo_crop(k, v) for k, v in PHOTO_CROPS.items() if photo(k)},
     "analytics": ANALYTICS, "missing": missing,
+    "placeholders": PLACEHOLDERS if PREVIEW else {}, "placeholderPhotos": PLACEHOLDER_PHOTOS, "googleProfile": GOOGLE_PROFILE,
 }
 os.makedirs(os.path.join(HERE, "web", "src"), exist_ok=True)
 with open(os.path.join(HERE, "web", "src", "content.json"), "w") as fh:

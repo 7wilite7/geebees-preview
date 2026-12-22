@@ -19,6 +19,8 @@ export interface Content {
   /** [left, top, size, photo width, photo height] in pixels: a square crop for round thumbnails. */
   photoCrops: Record<string, [number, number, number, number, number]>;
   analytics: { goatcounter: string | null }; missing: string[];
+  /** Bracketed stand-ins for details the owner still has to send. Empty in a launch build. */
+  placeholders: Record<string, string>; placeholderPhotos: string[]; googleProfile: string | null;
 }
 
 export const C = raw as unknown as Content;
@@ -27,6 +29,9 @@ export const ITEMS: Record<string, Item & { cat: string }> = Object.fromEntries(
 );
 export const PLATTERS = C.menu.find((m) => m.s === 'platters')!.items;
 export const photo = (key: string) => C.photos[key] ?? null;
+/** Preview-only label for a dish picture that isn't final, or null once the owner's own photo is in. */
+export const photoNote = (key: string) =>
+  !C.preview ? null : C.placeholderPhotos.includes(key) ? 'Placeholder photo' : photo(key) ? null : 'Photo to be added';
 
 export const eur = (n: number) => {
   const v = Math.round(n * 100) / 100;

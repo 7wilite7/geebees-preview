@@ -181,7 +181,7 @@ export function Allergens() {
               return (
                 <div key={d.id} className="flex items-center justify-between gap-3 border-b-2 border-line px-4 py-3 text-[15px] odd:bg-card sm:odd:border-r-2">
                   <dt className="font-semibold">{d.n}</dt>
-                  <dd className={cn('text-right', !a && 'tbc')}>{a ? (a.length ? a.join(', ') : 'None of the 14') : 'To be confirmed'}</dd>
+                  <dd className={cn('text-right', !a && 'tbc')}>{a ? (a.length ? a.join(', ') : 'None of the 14') : C.placeholders.allergens ?? 'To be confirmed'}</dd>
                 </div>
               );
             })}
